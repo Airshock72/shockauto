@@ -332,7 +332,7 @@ export const stepRequiredFields: Record<ApplicationStep, Array<keyof Application
     'interiorMaterial',
     'interiorColor'
   ],
-  [ApplicationStep.Location]: [],
+  [ApplicationStep.Location]: ['locationId'],
   [ApplicationStep.Media]: [],
   [ApplicationStep.Price]: [],
   [ApplicationStep.Contact]: []

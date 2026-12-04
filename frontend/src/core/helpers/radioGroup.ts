@@ -64,6 +64,8 @@ export const pulseRadio = (option: Element, repeat = -1) => {
   const pulse = option.querySelector('[data-radio-pulse]')
   if (!pulse) return null
 
+  gsap.getTweensOf(pulse).forEach((tween) => tween.progress(1).kill())
+
   return gsap.fromTo(
     pulse,
     { scale: 1, opacity: 0.6 },

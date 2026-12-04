@@ -1,5 +1,6 @@
 import { type CSSProperties, useId } from 'react'
 import { cn } from 'src/core/lib/utils'
+import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
 import useRadioGroup from 'src/core/hooks/inputs/radioGroup.ts'
 import { defaultRadioAccent, getSwatchBackground } from 'src/core/helpers/radioGroup.ts'
 import type { RadioGroupProps, RadioOption, RadioValue } from 'src/core/types/radioGroup.ts'
@@ -25,13 +26,19 @@ const DefaultIndicator = ({ swatch, checked }: IndicatorProps) => {
   }
 
   return (
-    <span
-      className={cn(
-        'grid size-4 place-items-center rounded-full border-2 bg-card transition-colors duration-300 ease-fluid',
-        checked ? 'border-primary' : 'border-muted-foreground/40 group-hover/radio:border-primary/60'
-      )}
-    >
-      <span className={cn('size-2 rounded-full bg-primary transition-[scale] duration-300 ease-spring', checked ? 'scale-100' : 'scale-0')} />
+    <span className='relative grid size-4 place-items-center'>
+      <span
+        className={cn(
+          'absolute inset-0 rounded-full border-2 bg-card transition-[border-color,opacity,scale] duration-300 ease-fluid',
+          checked ? 'scale-50 border-primary opacity-0' : 'border-muted-foreground/40 group-hover/radio:border-primary/60'
+        )}
+      />
+      <WheelIcon
+        className={cn(
+          'relative size-4 text-primary transition-[opacity,rotate,scale] duration-500 ease-spring',
+          checked ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-180 opacity-0'
+        )}
+      />
     </span>
   )
 }

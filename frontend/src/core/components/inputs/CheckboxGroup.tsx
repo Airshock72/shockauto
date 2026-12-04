@@ -1,6 +1,6 @@
 import { useId } from 'react'
-import { Check } from 'lucide-react'
 import { cn } from 'src/core/lib/utils'
+import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
 import type { CheckboxGroupProps } from 'src/core/types/checkboxGroup.ts'
 
 const CheckboxGroup = <T extends string>({
@@ -71,11 +71,10 @@ const CheckboxGroup = <T extends string>({
                 )}
               >
                 {checked && <span className='absolute inset-0 animate-ring-burst rounded-md' />}
-                <Check
-                  strokeWidth={3.5}
+                <WheelIcon
                   className={cn(
-                    'size-3 text-primary-foreground transition-[scale,opacity] duration-300 ease-spring',
-                    checked ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+                    'size-3.5 text-primary-foreground transition-[scale,opacity,rotate] duration-500 ease-spring',
+                    checked ? 'scale-100 rotate-0 opacity-100' : 'scale-0 -rotate-180 opacity-0'
                   )}
                 />
               </span>

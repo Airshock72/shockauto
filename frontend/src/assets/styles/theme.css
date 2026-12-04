@@ -87,6 +87,12 @@
   --animate-spin-slow: spin 3s linear infinite;
   --animate-shake: shake 0.45s var(--ease-snappy) both;
   --animate-ring-burst: ring-burst 0.9s var(--ease-fluid) both;
+  --animate-wheel-roll-in: wheel-roll-in 0.5s var(--ease-spring) both;
+
+  @keyframes wheel-roll-in {
+    from { opacity: 0; scale: 0.5; rotate: -180deg; }
+    to { opacity: 1; scale: 1; rotate: 0deg; }
+  }
 
   @keyframes ring-burst {
     from { opacity: 1; box-shadow: 0 0 0 0 var(--primary), 0 0 0 0 var(--neon); }

@@ -38,6 +38,8 @@ export interface ApplicationFormValues {
   readonly features: ReadonlyArray<VehicleFeature>
   readonly comment: string
   readonly trim: string
+  readonly locationId: ID | null
+  readonly isCustomsCleared: boolean
 }
 
 export interface CreateOrEditApplicationStore {
@@ -93,7 +95,9 @@ const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
     interiorColor: null,
     features: [],
     comment: '',
-    trim: ''
+    trim: '',
+    locationId: null,
+    isCustomsCleared: false
   }
 }
 

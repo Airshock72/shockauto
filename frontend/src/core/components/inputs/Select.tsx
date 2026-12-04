@@ -1,7 +1,8 @@
 import { Fragment } from 'react'
-import { Check, ChevronDown, LoaderCircle, X } from 'lucide-react'
+import { ChevronDown, LoaderCircle, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from 'src/core/lib/utils'
+import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
 import type { SelectOption } from 'src/core/types/select.ts'
 import useSelect from 'src/core/hooks/inputs/select.ts'
 import InputHint from 'src/core/components/inputs/InputHint.tsx'
@@ -287,7 +288,7 @@ const Select = <T, >({
                         )}
                         <span className='truncate'>{option.label}</span>
                       </span>
-                      {isSelected && <Check aria-hidden='true' className='size-4 shrink-0' />}
+                      {isSelected && <WheelIcon className='size-4 shrink-0 animate-wheel-roll-in' />}
                     </li>
                   </Fragment>
                 )

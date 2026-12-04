@@ -210,6 +210,11 @@ export interface CharacteristicsFieldsProps {
   readonly onValueChange: ApplicationValueChange
 }
 
+export interface LocationFieldsProps {
+  readonly values: ApplicationFormValues
+  readonly onValueChange: ApplicationValueChange
+}
+
 export interface ApplicationStepperProps {
   readonly activeStep: ApplicationStep
   readonly stepProgress: Record<ApplicationStep, StepProgress>

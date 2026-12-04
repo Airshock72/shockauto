@@ -1,7 +1,7 @@
 import { cn } from 'src/core/lib/utils'
 import type { SwitchProps } from 'src/core/types/switch.ts'
 
-const Switch = ({ checked, label, name, disabled = false, className, onCheckedChange }: SwitchProps) => (
+const Switch = ({ checked, label, name, disabled = false, variant = 'field', icon, className, onCheckedChange }: SwitchProps) => (
   <button
     type='button'
     role='switch'
@@ -9,11 +9,16 @@ const Switch = ({ checked, label, name, disabled = false, className, onCheckedCh
     disabled={disabled}
     onClick={() => onCheckedChange(!checked)}
     className={cn(
-      'group flex h-11 items-center justify-between gap-3 rounded-lg border bg-card px-3.5 text-sm font-medium shadow-soft outline-none short:h-10',
-      'transition-[border-color,box-shadow,background-color] duration-300 ease-fluid',
-      'hover:border-primary/40 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15',
-      'disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60 disabled:shadow-none',
-      checked ? 'border-primary/50 bg-primary/5' : 'border-input',
+      'group flex items-center gap-3 text-sm font-medium outline-none',
+      variant === 'field' && [
+        'h-11 justify-between rounded-lg border bg-card px-3.5 shadow-soft short:h-10',
+        'transition-[border-color,box-shadow,background-color] duration-300 ease-fluid',
+        'hover:border-primary/40 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15',
+        'disabled:bg-muted disabled:shadow-none',
+        checked ? 'border-primary/50 bg-primary/5' : 'border-input'
+      ],
+      variant === 'plain' && 'w-fit rounded-md focus-visible:ring-4 focus-visible:ring-primary/15',
+      'disabled:cursor-not-allowed disabled:opacity-60',
       className
     )}
   >
@@ -39,12 +44,23 @@ const Switch = ({ checked, label, name, disabled = false, className, onCheckedCh
           checked ? 'translate-x-5 group-active:translate-x-4' : 'translate-x-0'
         )}
       >
-        <span
-          className={cn(
-            'size-1.5 rounded-full transition-[background-color,scale] duration-300 ease-spring',
-            checked ? 'scale-100 bg-primary' : 'scale-0 bg-muted-foreground'
-          )}
-        />
+        {icon ? (
+          <span
+            className={cn(
+              'flex size-3.5 items-center justify-center transition-[color,rotate,scale] duration-400 ease-spring [&>svg]:size-full',
+              checked ? 'scale-100 rotate-0 text-primary' : 'scale-90 -rotate-180 text-muted-foreground'
+            )}
+          >
+            {icon}
+          </span>
+        ) : (
+          <span
+            className={cn(
+              'size-1.5 rounded-full transition-[background-color,scale] duration-300 ease-spring',
+              checked ? 'scale-100 bg-primary' : 'scale-0 bg-muted-foreground'
+            )}
+          />
+        )}
       </span>
     </span>
   </button>

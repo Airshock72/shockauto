@@ -11,6 +11,7 @@ import ApplicationPreviewCard from 'src/modules/applications/views/ApplicationPr
 import CategoryTabs from 'src/modules/applications/views/CategoryTabs.tsx'
 import ExpandableSection from 'src/modules/applications/views/ExpandableSection.tsx'
 import CharacteristicsFields from 'src/modules/applications/views/CharacteristicsFields.tsx'
+import LocationFields from 'src/modules/applications/views/LocationFields.tsx'
 import { ApplicationStep } from 'src/modules/applications/types'
 
 const CreateOrEditApplication = () => {
@@ -100,6 +101,9 @@ const CreateOrEditApplication = () => {
                     carCategories={carCategories}
                     onValueChange={handleValueChange}
                   />
+                )}
+                {step.value === ApplicationStep.Location && (
+                  <LocationFields values={values} onValueChange={handleValueChange} />
                 )}
               </ExpandableSection>
             ))}
