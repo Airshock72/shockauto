@@ -10,7 +10,8 @@ export const parseGasolineTypes = (response: GlobalResponse): GasolineTypesData 
       data: content.map((gasolineType) => ({
         id: gasolineType.id,
         key: gasolineType.key ?? '',
-        name: gasolineType.name ?? '',
+        nameKa: gasolineType.nameKa ?? '',
+        nameEn: gasolineType.nameEn ?? '',
         type: gasolineType.type ?? GasolineTypeKind.Common
       })),
       status: response.status

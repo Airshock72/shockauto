@@ -1,21 +1,20 @@
 import { type Dispatch, useReducer } from 'react'
-import type { ID } from 'src/api/types/apiGlobalTypes.ts'
-import type { SelectOption } from 'src/core/types/select.ts'
+import type { CarCategoryResponse } from 'src/api/lists/carCategories/types.ts'
 
 export interface CarCategoriesStore {
-  readonly options: Array<SelectOption<ID>>
+  readonly items: Array<CarCategoryResponse>
   readonly isLoading: boolean
 }
 
-export type SET_OPTIONS = 'SET_OPTIONS'
+export type SET_ITEMS = 'SET_ITEMS'
 export type SET_LOADING = 'SET_LOADING'
 
 export type CarCategoriesActions =
-  | { type: SET_OPTIONS, readonly payload: Array<SelectOption<ID>> }
+  | { type: SET_ITEMS, readonly payload: Array<CarCategoryResponse> }
   | { type: SET_LOADING, readonly payload: boolean }
 
 const initialCarCategoriesStore: CarCategoriesStore = {
-  options: [],
+  items: [],
   isLoading: true
 }
 
@@ -28,10 +27,10 @@ export const carCategoriesReducer = (
   action: CarCategoriesActions
 ): CarCategoriesStore => {
   switch (action.type) {
-  case 'SET_OPTIONS':
+  case 'SET_ITEMS':
     return {
       ...state,
-      options: action.payload
+      items: action.payload
     }
   case 'SET_LOADING':
     return {

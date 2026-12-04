@@ -9,8 +9,9 @@ export const parseCarCategories = (response: GlobalResponse): CarCategoriesData 
     return {
       data: content.map((carCategory) => ({
         id: carCategory.id,
-        name: carCategory.name,
-        nameKa: carCategory.nameKa ?? ''
+        key: carCategory.key ?? '',
+        nameKa: carCategory.nameKa ?? '',
+        nameEn: carCategory.nameEn ?? ''
       })),
       status: response.status
     }
