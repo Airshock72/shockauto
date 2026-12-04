@@ -24,6 +24,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<ApplicationEnti
         builder.Property(x => x.EngineDisplacement).HasPrecision(3, 1);
         builder.Property(x => x.Description).HasMaxLength(4000);
         builder.Property(x => x.MobilePhone).HasMaxLength(32);
+        builder.Property(x => x.YoutubeVideoUrl).HasMaxLength(256);
         
         builder.HasOne(x => x.Manufacturer).WithMany().HasForeignKey(x => x.ManufacturerId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(x => x.Model).WithMany().HasForeignKey(x => x.ModelId).OnDelete(DeleteBehavior.Restrict);

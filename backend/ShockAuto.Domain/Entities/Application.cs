@@ -76,6 +76,7 @@ public class Application : AuditableEntity
     
     // ფოტო/ვიდეო
     public virtual ICollection<ApplicationImage> Images { get; set; } = [];
+    public string? YoutubeVideoUrl { get; set; }
     
     // ფასი
     public required int Price { get; set; }
