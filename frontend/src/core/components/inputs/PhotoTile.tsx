@@ -1,4 +1,4 @@
-import { Eye, Trash2 } from 'lucide-react'
+import { Eye, Star, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from 'src/core/lib/utils'
 import usePhotoTile from 'src/core/hooks/inputs/photoTile.ts'
@@ -10,7 +10,7 @@ const actionClassName = cn(
   'focus-visible:ring-2 focus-visible:ring-white/80 disabled:pointer-events-none [&_svg]:size-4.5'
 )
 
-const PhotoTile = ({ file, isCover, disabled, onPreview, onRemove }: PhotoTileProps) => {
+const PhotoTile = ({ file, isCover, disabled, onPreview, onMakeCover, onRemove }: PhotoTileProps) => {
   const { t } = useTranslation()
   const { tileRef, stageRef, hasWebGL, isRemoving, remove } = usePhotoTile({ previewUrl: file.previewUrl, onRemove })
   const isLocked = disabled || isRemoving
@@ -51,6 +51,18 @@ const PhotoTile = ({ file, isCover, disabled, onPreview, onRemove }: PhotoTilePr
         <button type='button' disabled={isLocked} aria-label={t('fileDropzone.view')} onClick={onPreview} className={cn(actionClassName, 'hover:bg-primary')}>
           <Eye aria-hidden='true' />
         </button>
+        {!isCover && (
+          <button
+            type='button'
+            disabled={isLocked}
+            title={t('fileDropzone.makeCoverHint')}
+            aria-label={t('fileDropzone.makeCover')}
+            onClick={onMakeCover}
+            className={cn(actionClassName, 'hover:bg-amber-500 [&:hover_svg]:fill-current')}
+          >
+            <Star aria-hidden='true' />
+          </button>
+        )}
         <button type='button' disabled={isLocked} aria-label={t('fileDropzone.remove')} onClick={remove} className={cn(actionClassName, 'hover:bg-destructive')}>
           <Trash2 aria-hidden='true' />
         </button>

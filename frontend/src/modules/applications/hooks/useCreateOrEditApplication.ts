@@ -102,7 +102,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     category,
     activeStep,
     expandedSteps,
-    preview: { ...preview, title: title ?? preview.title, specs, swatches },
+    preview: { ...preview, imageUrl: values.photos[0]?.previewUrl ?? preview.imageUrl, title: title ?? preview.title, specs, swatches },
     showroom,
     values,
     stepProgress,

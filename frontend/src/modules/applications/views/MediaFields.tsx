@@ -4,14 +4,18 @@ import FileDropzone from 'src/core/components/inputs/FileDropzone.tsx'
 import TextInput from 'src/core/components/inputs/TextInput.tsx'
 import Divider from 'src/core/components/dividers/Divider.tsx'
 import YoutubeIcon from 'src/core/components/icons/YoutubeIcon.tsx'
-import { getYoutubeVideoId, maxPhotos } from 'src/modules/applications/helpers'
+import { getYoutubeVideoId, maxPhotos, videoUrlMaxLength } from 'src/modules/applications/helpers'
 import type { MediaFieldsProps } from 'src/modules/applications/types'
 
 const MediaFields = ({ values, onValueChange }: MediaFieldsProps) => {
   const { t } = useTranslation()
   const videoUrl = values.videoUrl.trim()
   const videoId = getYoutubeVideoId(videoUrl)
+  const isVideoUrlTooLong = values.videoUrl.length > videoUrlMaxLength
   const isVideoUrlInvalid = videoUrl !== '' && videoId === null
+  const videoUrlError = isVideoUrlTooLong
+    ? t('applications.fields.videoUrlTooLong', { count: videoUrlMaxLength })
+    : isVideoUrlInvalid ? t('applications.fields.videoUrlInvalid') : undefined
 
   return (
     <div className='flex flex-col gap-5'>
@@ -36,12 +40,13 @@ const MediaFields = ({ values, onValueChange }: MediaFieldsProps) => {
           leftIcon={<Link2 />}
           placeholder={t('applications.fields.videoUrlPlaceholder')}
           value={values.videoUrl}
-          error={isVideoUrlInvalid ? t('applications.fields.videoUrlInvalid') : undefined}
+          maxLength={videoUrlMaxLength}
+          error={videoUrlError}
           onChange={(event) => onValueChange('videoUrl', event.target.value)}
           onClear={() => onValueChange('videoUrl', '')}
         />
 
-        {videoId && (
+        {videoId && !isVideoUrlTooLong && (
           <div className='relative aspect-video w-full max-w-md animate-fade-up overflow-hidden rounded-xl border bg-muted shadow-soft'>
             <img
               src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
@@ -59,6 +64,7 @@ const MediaFields = ({ values, onValueChange }: MediaFieldsProps) => {
       <Divider className='my-1' />
 
       <FileDropzone
+        required
         label={t('applications.fields.photos')}
         value={values.photos}
         maxFiles={maxPhotos}

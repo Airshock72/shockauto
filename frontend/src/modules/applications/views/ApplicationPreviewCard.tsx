@@ -21,7 +21,7 @@ const ApplicationPreviewCard = ({ category, preview, showroom, isVertical }: App
     <Card className={cn('flex h-full animate-fade-up flex-col overflow-hidden p-0 sm:p-0', !isVertical && 'sm:flex-row')} style={{ animationDelay: '200ms' }}>
       <div className={cn('relative aspect-video shrink-0 overflow-hidden bg-muted', !isVertical && 'sm:aspect-auto sm:w-2/5')}>
         {imageUrl
-          ? <img src={imageUrl} alt={title ?? ''} className='size-full animate-fade-in object-cover' />
+          ? <img key={imageUrl} src={imageUrl} alt={title ?? ''} className='size-full animate-fade-in object-cover' />
           : (
             <div className='relative flex size-full items-center justify-center bg-linear-to-br from-primary/15 via-transparent to-neon/15'>
               {hasShowroom

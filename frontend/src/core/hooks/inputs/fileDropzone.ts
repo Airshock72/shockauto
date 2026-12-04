@@ -1,7 +1,9 @@
 import { type ChangeEvent, type DragEvent, useEffect, useLayoutEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import gsap from 'gsap'
 import { Flip } from 'gsap/Flip'
-import { isAcceptedFile, limitNoticeDuration, toDroppedFile } from 'src/core/helpers/fileDropzone.ts'
+import { bytesInMegabyte, isAcceptedFile, limitNoticeDuration, toDroppedFile } from 'src/core/helpers/fileDropzone.ts'
+import { notifyError } from 'src/api/helper'
 import { photoTileSelector } from 'src/core/helpers/photoTile.ts'
 import { prefersReducedMotion } from 'src/core/helpers/languageSwitcher.ts'
 import { useFileDropzoneReducer } from 'src/core/store/inputs/fileDropzone.ts'
@@ -14,12 +16,14 @@ const flipTargetSelector = `${photoTileSelector}, [data-dropzone-tile]`
 interface UseFileDropzoneParams {
   readonly value: ReadonlyArray<DroppedFile>
   readonly maxFiles: number
+  readonly maxFileSizeMb: number
   readonly accept: string
   readonly disabled: boolean
   readonly onValueChange: (files: ReadonlyArray<DroppedFile>) => void
 }
 
-const useFileDropzone = ({ value, maxFiles, accept, disabled, onValueChange }: UseFileDropzoneParams): FileDropzoneHandle => {
+const useFileDropzone = ({ value, maxFiles, maxFileSizeMb, accept, disabled, onValueChange }: UseFileDropzoneParams): FileDropzoneHandle => {
+  const { t } = useTranslation()
   const inputRef = useRef<HTMLInputElement>(null)
   const gridRef = useRef<HTMLUListElement>(null)
   const dragDepthRef = useRef(0)
@@ -58,7 +62,17 @@ const useFileDropzone = ({ value, maxFiles, accept, disabled, onValueChange }: U
   const addFiles = (files: FileList | null) => {
     if (!files || disabled) return
 
-    const accepted = Array.from(files).filter((file) => isAcceptedFile(file, accept))
+    const candidates = Array.from(files)
+    const unsupported = candidates.filter((file) => !isAcceptedFile(file, accept))
+    const tooLarge = candidates.filter((file) => isAcceptedFile(file, accept) && file.size > maxFileSizeMb * bytesInMegabyte)
+    const accepted = candidates.filter((file) => !unsupported.includes(file) && !tooLarge.includes(file))
+
+    if (unsupported.length > 0) {
+      notifyError({ title: t('fileDropzone.unsupportedType'), description: unsupported.map((file) => file.name).join(', ') })
+    }
+    if (tooLarge.length > 0) {
+      notifyError({ title: t('fileDropzone.fileTooLarge', { size: maxFileSizeMb }), description: tooLarge.map((file) => file.name).join(', ') })
+    }
     if (accepted.length > remaining) flagLimitExceeded()
 
     const added = accepted.slice(0, remaining).map(toDroppedFile)
@@ -69,19 +83,31 @@ const useFileDropzone = ({ value, maxFiles, accept, disabled, onValueChange }: U
     if (!isBlocked) inputRef.current?.click()
   }
 
+  const captureLayout = (excludedId?: string) => {
+    const grid = gridRef.current
+    if (!grid || prefersReducedMotion()) return
+
+    const targets = Array.from(grid.querySelectorAll<HTMLElement>(flipTargetSelector))
+      .filter((element) => element.dataset.photoTile !== excludedId)
+    flipStateRef.current = Flip.getState(targets)
+  }
+
   const removeFile = (id: string) => {
     const removed = value.find((file) => file.id === id)
     if (!removed) return
 
-    const grid = gridRef.current
-    if (grid && !prefersReducedMotion()) {
-      const survivors = Array.from(grid.querySelectorAll<HTMLElement>(flipTargetSelector))
-        .filter((element) => element.dataset.photoTile !== id)
-      flipStateRef.current = Flip.getState(survivors)
-    }
+    captureLayout(id)
 
     URL.revokeObjectURL(removed.previewUrl)
     onValueChange(value.filter((file) => file.id !== id))
+  }
+
+  const makeCover = (id: string) => {
+    const cover = value.find((file) => file.id === id)
+    if (!cover || value[0]?.id === id) return
+
+    captureLayout()
+    onValueChange([cover, ...value.filter((file) => file.id !== id)])
   }
 
   const openPreview = (index: number) => {
@@ -138,6 +164,7 @@ const useFileDropzone = ({ value, maxFiles, accept, disabled, onValueChange }: U
     isPreviewOpen,
     openPicker,
     removeFile,
+    makeCover,
     openPreview,
     closePreview,
     changePreview,

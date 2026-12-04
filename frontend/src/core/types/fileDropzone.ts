@@ -10,6 +10,7 @@ export interface FileDropzoneProps {
   readonly label: string
   readonly value: ReadonlyArray<DroppedFile>
   readonly maxFiles: number
+  readonly maxFileSizeMb?: number
   readonly accept?: string
   readonly required?: boolean
   readonly disabled?: boolean
@@ -27,6 +28,7 @@ export interface FileDropzoneHandle {
   readonly isPreviewOpen: boolean
   readonly openPicker: () => void
   readonly removeFile: (id: string) => void
+  readonly makeCover: (id: string) => void
   readonly openPreview: (index: number) => void
   readonly closePreview: () => void
   readonly changePreview: (index: number) => void
@@ -42,6 +44,7 @@ export interface PhotoTileProps {
   readonly isCover: boolean
   readonly disabled: boolean
   readonly onPreview: () => void
+  readonly onMakeCover: () => void
   readonly onRemove: () => void
 }
 

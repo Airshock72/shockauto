@@ -333,14 +333,17 @@ export const stepRequiredFields: Record<ApplicationStep, Array<keyof Application
     'interiorColor'
   ],
   [ApplicationStep.Location]: ['locationId'],
-  [ApplicationStep.Media]: [],
+  [ApplicationStep.Media]: ['photos'],
   [ApplicationStep.Price]: [],
   [ApplicationStep.Contact]: []
 }
 
+const isFieldFilled = (value: unknown): boolean =>
+  value !== null && !(Array.isArray(value) && value.length === 0)
+
 export const getStepProgress = (step: ApplicationStep, values: ApplicationFormValues): StepProgress => {
   const fields = stepRequiredFields[step]
-  return { filled: fields.filter((field) => values[field] !== null).length, total: fields.length }
+  return { filled: fields.filter((field) => isFieldFilled(values[field])).length, total: fields.length }
 }
 
 export const isStepCompleted = ({ filled, total }: StepProgress): boolean => total > 0 && filled === total
@@ -370,6 +373,8 @@ export const dockBlobRadii = [0.42, 0.58, 0.46, 0.54, 0.55, 0.45, 0.55, 0.45]
 export const dockedCardClassName = 'fixed top-[calc(var(--spacing-header)+1.5rem)] z-30 max-h-[calc(100dvh-var(--spacing-header)-3rem)] w-[calc(var(--dock-gutter)-2rem)] overflow-y-auto rounded-2xl'
 
 export const maxPhotos = 5
+
+export const videoUrlMaxLength = 256
 
 const youtubeVideoIdPattern = /^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/].*)?$/
 

@@ -3,7 +3,7 @@ import { CloudUpload } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from 'src/core/lib/utils'
 import useFileDropzone from 'src/core/hooks/inputs/fileDropzone.ts'
-import { imageAccept } from 'src/core/helpers/fileDropzone.ts'
+import { defaultMaxFileSizeMb, imageAccept } from 'src/core/helpers/fileDropzone.ts'
 import PhotoTile from 'src/core/components/inputs/PhotoTile.tsx'
 import PhotoPreviewModal from 'src/core/components/modals/PhotoPreviewModal.tsx'
 import type { FileDropzoneProps } from 'src/core/types/fileDropzone.ts'
@@ -12,6 +12,7 @@ const FileDropzone = ({
   label,
   value,
   maxFiles,
+  maxFileSizeMb = defaultMaxFileSizeMb,
   accept = imageAccept,
   required = false,
   disabled = false,
@@ -30,6 +31,7 @@ const FileDropzone = ({
     isPreviewOpen,
     openPicker,
     removeFile,
+    makeCover,
     openPreview,
     closePreview,
     changePreview,
@@ -38,7 +40,7 @@ const FileDropzone = ({
     handleDragOver,
     handleDragLeave,
     handleDrop
-  } = useFileDropzone({ value, maxFiles, accept, disabled, onValueChange })
+  } = useFileDropzone({ value, maxFiles, maxFileSizeMb, accept, disabled, onValueChange })
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
@@ -60,6 +62,7 @@ const FileDropzone = ({
       <ul
         ref={gridRef}
         aria-labelledby={labelId}
+        aria-required={required}
         onDragEnter={handleDragEnter}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
@@ -76,6 +79,7 @@ const FileDropzone = ({
             isCover={index === 0}
             disabled={disabled}
             onPreview={() => openPreview(index)}
+            onMakeCover={() => makeCover(file.id)}
             onRemove={() => removeFile(file.id)}
           />
         ))}
@@ -120,7 +124,7 @@ const FileDropzone = ({
       </ul>
 
       <p className={cn('text-xs', isLimitExceeded ? 'animate-shake font-medium text-destructive' : 'text-muted-foreground')} role={isLimitExceeded ? 'alert' : undefined}>
-        {isLimitExceeded ? t('fileDropzone.limitExceeded', { count: maxFiles }) : t('fileDropzone.formats', { count: maxFiles })}
+        {isLimitExceeded ? t('fileDropzone.limitExceeded', { count: maxFiles }) : t('fileDropzone.formats', { count: maxFiles, size: maxFileSizeMb })}
       </p>
 
       <input

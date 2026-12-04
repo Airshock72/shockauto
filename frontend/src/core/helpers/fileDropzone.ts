@@ -1,6 +1,10 @@
 import type { DroppedFile } from 'src/core/types/fileDropzone.ts'
 
-export const imageAccept = 'image/jpeg,image/png,image/webp'
+export const imageAccept = 'image/jpeg,image/png'
+
+export const bytesInMegabyte = 1024 * 1024
+
+export const defaultMaxFileSizeMb = 10
 
 export const limitNoticeDuration = 2600
 
