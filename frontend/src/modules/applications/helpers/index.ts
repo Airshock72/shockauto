@@ -368,3 +368,9 @@ export const dockLiquidFrequency = 0.004
 export const dockBlobRadii = [0.42, 0.58, 0.46, 0.54, 0.55, 0.45, 0.55, 0.45]
 
 export const dockedCardClassName = 'fixed top-[calc(var(--spacing-header)+1.5rem)] z-30 max-h-[calc(100dvh-var(--spacing-header)-3rem)] w-[calc(var(--dock-gutter)-2rem)] overflow-y-auto rounded-2xl'
+
+export const maxPhotos = 5
+
+const youtubeVideoIdPattern = /^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/].*)?$/
+
+export const getYoutubeVideoId = (url: string): string | null => youtubeVideoIdPattern.exec(url.trim())?.[1] ?? null

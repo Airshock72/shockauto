@@ -1,5 +1,6 @@
 import { type Dispatch, useReducer } from 'react'
 import type { ID } from 'src/api/types/apiGlobalTypes.ts'
+import type { DroppedFile } from 'src/core/types/fileDropzone.ts'
 import {
   ApplicationCategory,
   type ApplicationPreview,
@@ -40,6 +41,8 @@ export interface ApplicationFormValues {
   readonly trim: string
   readonly locationId: ID | null
   readonly isCustomsCleared: boolean
+  readonly photos: ReadonlyArray<DroppedFile>
+  readonly videoUrl: string
 }
 
 export interface CreateOrEditApplicationStore {
@@ -97,7 +100,9 @@ const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
     comment: '',
     trim: '',
     locationId: null,
-    isCustomsCleared: false
+    isCustomsCleared: false,
+    photos: [],
+    videoUrl: ''
   }
 }
 

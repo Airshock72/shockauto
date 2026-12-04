@@ -8,6 +8,20 @@
     "changeLanguage": "Change language",
     "backToTop": "Back to top"
   },
+  "fileDropzone": {
+    "dropHere": "Release to upload",
+    "formats": "JPG, PNG, WEBP · up to {{count}} photos",
+    "limitExceeded": "You can upload up to {{count}} photos",
+    "add": "Add photo",
+    "remove": "Remove photo",
+    "cover": "Cover",
+    "hint": "Click or drop here",
+    "view": "View photo",
+    "preview": "Photo preview",
+    "previewCounter": "{{index}} / {{total}}",
+    "previous": "Previous photo",
+    "next": "Next photo"
+  },
   "gasolineTypes": {
     "hybrid": "Hybrid",
     "gas": "Gas/Petrol"
@@ -110,6 +124,11 @@
       "location": "Location",
       "locationPlaceholder": "Select location",
       "customsCleared": "Customs cleared",
+      "photos": "Photos",
+      "videoUrl": "Video link",
+      "videoUrlPlaceholder": "https://www.youtube.com/watch?v=...",
+      "videoUrlDescription": "Upload a video of your car and reach more interested buyers",
+      "videoUrlInvalid": "Enter a valid YouTube link",
       "mileage": "Mileage",
       "mileagePlaceholder": "Enter mileage",
       "mileageUnit": "km/mi",

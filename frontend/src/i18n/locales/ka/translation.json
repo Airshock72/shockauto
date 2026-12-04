@@ -8,6 +8,20 @@
     "changeLanguage": "ენის შეცვლა",
     "backToTop": "ზემოთ დაბრუნება"
   },
+  "fileDropzone": {
+    "dropHere": "გაუშვით ასატვირთად",
+    "formats": "JPG, PNG, WEBP · მაქსიმუმ {{count}} ფოტო",
+    "limitExceeded": "შეგიძლიათ ატვირთოთ მაქსიმუმ {{count}} ფოტო",
+    "add": "ფოტოს დამატება",
+    "remove": "ფოტოს წაშლა",
+    "cover": "მთავარი",
+    "hint": "დააჭირე ან ჩააგდე აქ",
+    "view": "ფოტოს ნახვა",
+    "preview": "ფოტოს დათვალიერება",
+    "previewCounter": "{{index}} / {{total}}",
+    "previous": "წინა ფოტო",
+    "next": "შემდეგი ფოტო"
+  },
   "gasolineTypes": {
     "hybrid": "ჰიბრიდი",
     "gas": "გაზი/ბენზინი"
@@ -110,6 +124,11 @@
       "location": "მდებარეობა",
       "locationPlaceholder": "აირჩიეთ მდებარეობა",
       "customsCleared": "განბაჟებული",
+      "photos": "ფოტოები",
+      "videoUrl": "ვიდეოს ბმული",
+      "videoUrlPlaceholder": "https://www.youtube.com/watch?v=...",
+      "videoUrlDescription": "ატვირთე ავტომობილის ვიდეო და გაზარდე დაინტერესებულთა რიცხვი",
+      "videoUrlInvalid": "შეიყვანეთ სწორი YouTube ბმული",
       "mileage": "გარბენი",
       "mileagePlaceholder": "ჩაწერე გარბენი",
       "mileageUnit": "კმ/მილი",
