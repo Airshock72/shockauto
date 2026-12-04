@@ -11,7 +11,8 @@ public static class EnumsResponseMapper
                 {
                     Id = Convert.ToInt32(e),
                     Key = e.ToString(),
-                    Name = resourceManager.GetString(e.ToString()) ?? e.ToString()
+                    NameKa = resourceManager.GetString(e.ToString()) ?? e.ToString(),
+                    NameEn = e.ToString()
                 }).ToArray();
     }
 }

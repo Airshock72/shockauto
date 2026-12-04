@@ -22,7 +22,8 @@ public class GetFuelTypesQueryHandler : IRequestHandler<GetFuelTypesQuery, Resul
             {
                 Id = (int)fuel + 1,
                 Key = fuel.ToString(),
-                Name = _resourceManager.GetString(fuel.ToString()) ?? fuel.ToString(),
+                NameKa = _resourceManager.GetString(fuel.ToString()) ?? fuel.ToString(),
+                NameEn = fuel.ToString(),
                 Type = GetGroup(fuel).ToString()
             }).ToArray();
 
