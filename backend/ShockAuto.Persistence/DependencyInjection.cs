@@ -25,6 +25,8 @@ public static class DependencyInjection
         services.AddScoped<IManufacturerRepository, ManufacturerRepository>();
         services.AddScoped<IModelRepository, ModelRepository>();
 
+        services.AddScoped<ILocationRepository, LocationRepository>();
+
         services.AddScoped<IExchangeRateRepository, ExchangeRateRepository>();
 
         return services;

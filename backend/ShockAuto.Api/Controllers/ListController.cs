@@ -6,6 +6,7 @@ using ShockAuto.Api.Extensions;
 using ShockAuto.Application.Common;
 using ShockAuto.Application.Features.ListHandlers.Common;
 using ShockAuto.Application.Features.ListHandlers.GetFuelTypes;
+using ShockAuto.Application.Features.ListHandlers.GetLocations;
 using ShockAuto.Application.Features.ListHandlers.GetManufacturers;
 using ShockAuto.Application.Features.ListHandlers.GetModels;
 using ShockAuto.Application.Features.ListHandlers.GetVehicleBodies;
@@ -60,6 +61,16 @@ public class ListController : ControllerBase
     public async Task<IActionResult> GetVehicleBodies(CancellationToken cancellationToken)
     {
         GetVehicleBodiesQuery query = new();
+        Result result = await _sender.Send(query, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
+    [HttpGet("Locations")]
+    [ProducesResponseType(typeof(GetLocationsResponse[]), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> GetLocations(CancellationToken cancellationToken)
+    {
+        GetLocationsQuery query = new();
         Result result = await _sender.Send(query, cancellationToken);
         return StatusCode(result.StatusCode, result.Data);
     }

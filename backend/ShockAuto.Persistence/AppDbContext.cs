@@ -12,6 +12,8 @@ internal class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(
     public DbSet<Domain.Entities.Application> Applications { get; set; }
     public DbSet<ApplicationImage> ApplicationImages { get; set; }
 
+    public DbSet<Location> Locations { get; set; }
+
     public DbSet<ExchangeRate> ExchangeRates { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
