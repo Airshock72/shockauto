@@ -18,6 +18,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\ShockAuto.Application\ShockAuto.Application.csproj" />
+      <ProjectReference Include="..\ShockAuto.Jobs\ShockAuto.Jobs.csproj" />
       <ProjectReference Include="..\ShockAuto.Persistence\ShockAuto.Persistence.csproj" />
       <ProjectReference Include="..\ShockAuto.Services\ShockAuto.Services.csproj" />
     </ItemGroup>
