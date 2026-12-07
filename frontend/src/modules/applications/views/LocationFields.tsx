@@ -4,8 +4,9 @@ import Switch from 'src/core/components/switchers/Switch.tsx'
 import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
 import type { LocationFieldsProps } from 'src/modules/applications/types'
 
-const LocationFields = ({ values, onValueChange }: LocationFieldsProps) => {
+const LocationFields = ({ values, locations, onValueChange }: LocationFieldsProps) => {
   const { t } = useTranslation()
+  const locationOptions = locations.options.map((option) => ({ ...option, group: option.group && t(option.group) }))
 
   return (
     <div className='grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2'>
@@ -15,7 +16,9 @@ const LocationFields = ({ values, onValueChange }: LocationFieldsProps) => {
         label={t('applications.fields.location')}
         placeholder={t('applications.fields.locationPlaceholder')}
         value={values.locationId}
-        options={[]}
+        options={locationOptions}
+        loading={locations.isLoading}
+        disabled={locations.isLoading}
         onValueChange={(locationId) => onValueChange('locationId', locationId)}
       />
       <Switch

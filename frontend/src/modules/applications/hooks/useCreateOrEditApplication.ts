@@ -3,6 +3,7 @@ import useManufacturers from 'src/modules/lists/manufacturers/hooks/useManufactu
 import useModels from 'src/modules/lists/models/hooks/useModels.ts'
 import useGasolineTypes from 'src/modules/lists/gasolineTypes/hooks/useGasolineTypes.ts'
 import useCarCategories from 'src/modules/lists/carCategories/hooks/useCarCategories.ts'
+import useLocations from 'src/modules/lists/locations/hooks/useLocations.ts'
 import { useCreateOrEditApplicationReducer } from 'src/modules/applications/store/createOrEditApplication.ts'
 import {
   defaultPaint,
@@ -36,6 +37,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const models = useModels(values.manufacturerId)
   const gasolineTypes = useGasolineTypes()
   const carCategories = useCarCategories()
+  const locations = useLocations()
   const manufacturerLabel = [...manufacturers.topOptions, ...manufacturers.options].find((option) => option.value === values.manufacturerId)?.label ?? null
   const modelLabel = [...models.topOptions, ...models.options].find((option) => option.value === values.modelId)?.label ?? null
   const title = [manufacturerLabel, modelLabel].filter(Boolean).join(' ') || null
@@ -110,6 +112,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     models,
     gasolineTypes,
     carCategories,
+    locations,
     changeCategory,
     selectStep,
     toggleStep,

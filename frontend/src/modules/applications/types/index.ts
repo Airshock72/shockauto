@@ -4,6 +4,7 @@ import type { Manufacturers } from 'src/modules/lists/manufacturers/types'
 import type { Models } from 'src/modules/lists/models/types'
 import type { GasolineTypes } from 'src/modules/lists/gasolineTypes/types'
 import type { CarCategories } from 'src/modules/lists/carCategories/types'
+import type { Locations } from 'src/modules/lists/locations/types'
 import type { ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
 import type { Group, Vector3 } from 'three'
 import type { ContextSafe, ThreeStage } from 'src/core/types/three.ts'
@@ -195,6 +196,7 @@ export interface CreateOrEditApplication {
   readonly models: Models
   readonly gasolineTypes: GasolineTypes
   readonly carCategories: CarCategories
+  readonly locations: Locations
   readonly changeCategory: (category: ApplicationCategory) => void
   readonly selectStep: (step: ApplicationStep) => void
   readonly toggleStep: (step: ApplicationStep) => void
@@ -212,6 +214,7 @@ export interface CharacteristicsFieldsProps {
 
 export interface LocationFieldsProps {
   readonly values: ApplicationFormValues
+  readonly locations: Locations
   readonly onValueChange: ApplicationValueChange
 }
 

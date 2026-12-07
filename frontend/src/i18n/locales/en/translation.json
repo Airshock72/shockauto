@@ -30,6 +30,10 @@
     "hybrid": "Hybrid",
     "gas": "Gas/Petrol"
   },
+  "locations": {
+    "georgia": "Georgia",
+    "abroad": "Abroad"
+  },
   "select": {
     "noOptions": "No results found"
   },

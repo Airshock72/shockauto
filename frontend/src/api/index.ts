@@ -4,6 +4,7 @@ import * as ManufacturersApi from 'src/api/lists/manufacturers'
 import * as ModelsApi from 'src/api/lists/models'
 import * as GasolineTypesApi from 'src/api/lists/gasolineTypes'
 import * as CarCategoriesApi from 'src/api/lists/carCategories'
+import * as LocationsApi from 'src/api/lists/locations'
 
 export {
   AuthApi,
@@ -11,5 +12,6 @@ export {
   ManufacturersApi,
   ModelsApi,
   GasolineTypesApi,
-  CarCategoriesApi
+  CarCategoriesApi,
+  LocationsApi
 }

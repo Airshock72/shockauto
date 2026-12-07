@@ -29,6 +29,7 @@ const CreateOrEditApplication = () => {
     models,
     gasolineTypes,
     carCategories,
+    locations,
     changeCategory,
     selectStep,
     toggleStep,
@@ -104,7 +105,7 @@ const CreateOrEditApplication = () => {
                   />
                 )}
                 {step.value === ApplicationStep.Location && (
-                  <LocationFields values={values} onValueChange={handleValueChange} />
+                  <LocationFields values={values} locations={locations} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Media && (
                   <MediaFields values={values} onValueChange={handleValueChange} />
