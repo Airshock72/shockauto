@@ -44,12 +44,14 @@ import type { CheckboxOption } from 'src/core/types/checkboxGroup.ts'
 import type { SegmentedSwitchOption } from 'src/core/types/switch.ts'
 import { brandColors } from 'src/core/helpers/three.ts'
 import SteeringWheelIcon from 'src/assets/media/svgs/steering-wheel.svg?react'
+import type { Profile } from 'src/api/account/types.ts'
 import type { ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
 import {
   ApplicationCategory,
   ApplicationSpec,
   ApplicationStep,
   type CategoryOption,
+  type ContactPrefill,
   Currency,
   DoorCount,
   DriveType,
@@ -356,16 +358,19 @@ export const stepRequiredFields: Record<ApplicationStep, Array<keyof Application
   ],
   [ApplicationStep.Location]: ['locationId'],
   [ApplicationStep.Media]: ['photos'],
-  [ApplicationStep.Price]: [],
-  [ApplicationStep.Contact]: []
+  [ApplicationStep.Price]: ['price'],
+  [ApplicationStep.Contact]: ['contactName', 'contactPhone']
 }
 
 const isFieldFilled = (value: unknown): boolean =>
   value !== null && !(Array.isArray(value) && value.length === 0)
 
+const isRequiredFieldFilled = (field: keyof ApplicationFormValues, values: ApplicationFormValues): boolean =>
+  (field === 'price' && values.isPriceNegotiable) || isFieldFilled(values[field])
+
 export const getStepProgress = (step: ApplicationStep, values: ApplicationFormValues): StepProgress => {
   const fields = stepRequiredFields[step]
-  return { filled: fields.filter((field) => isFieldFilled(values[field])).length, total: fields.length }
+  return { filled: fields.filter((field) => isRequiredFieldFilled(field, values)).length, total: fields.length }
 }
 
 export const isStepCompleted = ({ filled, total }: StepProgress): boolean => total > 0 && filled === total
@@ -395,6 +400,15 @@ export const dockBlobRadii = [0.42, 0.58, 0.46, 0.54, 0.55, 0.45, 0.55, 0.45]
 export const dockedCardClassName = 'fixed top-[calc(var(--spacing-header)+1.5rem)] z-30 max-h-[calc(100dvh-var(--spacing-header)-3rem)] w-[calc(var(--dock-gutter)-2rem)] overflow-y-auto rounded-2xl'
 
 export const maxPhotos = 5
+
+export const contactNameMaxLength = 64
+
+export const contactPhoneLength = 9
+
+export const toContactPrefill = (profile: Profile): ContactPrefill => ({
+  contactName: [profile.firstName, profile.lastName].filter(Boolean).join(' ') || null,
+  contactPhone: profile.mobilePhone || null
+})
 
 export const videoUrlMaxLength = 256
 

@@ -4,6 +4,7 @@ import type { DroppedFile } from 'src/core/types/fileDropzone.ts'
 import {
   ApplicationCategory,
   type ApplicationPreview,
+  type ContactPrefill,
   ApplicationStep,
   Currency,
   type DoorCount,
@@ -47,6 +48,8 @@ export interface ApplicationFormValues {
   readonly price: number | null
   readonly currency: Currency
   readonly isPriceNegotiable: boolean
+  readonly contactName: string | null
+  readonly contactPhone: string | null
 }
 
 export interface CreateOrEditApplicationStore {
@@ -61,12 +64,14 @@ export type SET_CATEGORY = 'SET_CATEGORY'
 export type SET_ACTIVE_STEP = 'SET_ACTIVE_STEP'
 export type TOGGLE_STEP = 'TOGGLE_STEP'
 export type SET_VALUES = 'SET_VALUES'
+export type PREFILL_CONTACT = 'PREFILL_CONTACT'
 
 export type CreateOrEditApplicationActions =
   | { type: SET_CATEGORY, readonly payload: ApplicationCategory }
   | { type: SET_ACTIVE_STEP, readonly payload: ApplicationStep }
   | { type: TOGGLE_STEP, readonly payload: ApplicationStep }
   | { type: SET_VALUES, readonly payload: ApplicationFormValues }
+  | { type: PREFILL_CONTACT, readonly payload: ContactPrefill }
 
 const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
   category: ApplicationCategory.Car,
@@ -109,7 +114,9 @@ const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
     videoUrl: '',
     price: null,
     currency: Currency.Gel,
-    isPriceNegotiable: false
+    isPriceNegotiable: false,
+    contactName: null,
+    contactPhone: null
   }
 }
 
@@ -147,6 +154,15 @@ export const createOrEditApplicationReducer = (
     return {
       ...state,
       values: action.payload
+    }
+  case 'PREFILL_CONTACT':
+    return {
+      ...state,
+      values: {
+        ...state.values,
+        contactName: state.values.contactName ?? action.payload.contactName,
+        contactPhone: state.values.contactPhone ?? action.payload.contactPhone
+      }
     }
   default:
     return state

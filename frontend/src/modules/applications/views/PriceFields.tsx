@@ -15,8 +15,9 @@ const PriceFields = ({ values, onValueChange }: PriceFieldsProps) => {
 
   return (
     <div className='grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2'>
-      <InputGroup htmlFor='price' label={t('applications.fields.price')}>
+      <InputGroup required={!values.isPriceNegotiable} htmlFor='price' label={t('applications.fields.price')}>
         <TextInput
+          required={!values.isPriceNegotiable}
           id='price'
           name='price'
           inputMode='numeric'

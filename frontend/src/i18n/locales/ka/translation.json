@@ -158,7 +158,11 @@
       "currency": "ვალუტა",
       "priceNegotiable": "ფასი შეთანხმებით",
       "comment": "კომენტარი",
-      "commentPlaceholder": "დაწერეთ დამატებითი ინფორმაცია ავტომობილის შესახებ"
+      "commentPlaceholder": "დაწერეთ დამატებითი ინფორმაცია ავტომობილის შესახებ",
+      "contactName": "სახელი",
+      "contactNamePlaceholder": "ჩაწერეთ სახელი",
+      "contactPhone": "ტელეფონის ნომერი",
+      "contactPhonePlaceholder": "5XXXXXXXX"
     },
     "features": {
       "powerSteering": "ჰიდრავლიკა",

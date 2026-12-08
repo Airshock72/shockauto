@@ -129,6 +129,11 @@ export interface EnteredPrice {
   readonly currency: Currency
 }
 
+export interface ContactPrefill {
+  readonly contactName: string | null
+  readonly contactPhone: string | null
+}
+
 export type ApplicationValueChange = <K extends keyof ApplicationFormValues>(field: K, value: ApplicationFormValues[K]) => void
 
 export interface CategoryOption {
@@ -234,6 +239,11 @@ export interface MediaFieldsProps {
 }
 
 export interface PriceFieldsProps {
+  readonly values: ApplicationFormValues
+  readonly onValueChange: ApplicationValueChange
+}
+
+export interface ContactFieldsProps {
   readonly values: ApplicationFormValues
   readonly onValueChange: ApplicationValueChange
 }

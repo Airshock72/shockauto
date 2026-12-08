@@ -158,7 +158,11 @@
       "currency": "Currency",
       "priceNegotiable": "Negotiable price",
       "comment": "Comment",
-      "commentPlaceholder": "Add any additional information about the vehicle"
+      "commentPlaceholder": "Add any additional information about the vehicle",
+      "contactName": "Name",
+      "contactNamePlaceholder": "Enter name",
+      "contactPhone": "Phone number",
+      "contactPhonePlaceholder": "5XXXXXXXX"
     },
     "features": {
       "powerSteering": "Power steering",

@@ -14,6 +14,7 @@ import CharacteristicsFields from 'src/modules/applications/views/Characteristic
 import LocationFields from 'src/modules/applications/views/LocationFields.tsx'
 import MediaFields from 'src/modules/applications/views/MediaFields.tsx'
 import PriceFields from 'src/modules/applications/views/PriceFields.tsx'
+import ContactFields from 'src/modules/applications/views/ContactFields.tsx'
 import { ApplicationStep } from 'src/modules/applications/types'
 
 const CreateOrEditApplication = () => {
@@ -113,6 +114,9 @@ const CreateOrEditApplication = () => {
                 )}
                 {step.value === ApplicationStep.Price && (
                   <PriceFields values={values} onValueChange={handleValueChange} />
+                )}
+                {step.value === ApplicationStep.Contact && (
+                  <ContactFields values={values} onValueChange={handleValueChange} />
                 )}
               </ExpandableSection>
             ))}

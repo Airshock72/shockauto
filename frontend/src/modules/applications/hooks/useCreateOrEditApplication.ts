@@ -1,4 +1,6 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { AccountApi } from 'src/api'
+import { ResponseStatuses } from 'src/api/types/apiGlobalTypes.ts'
 import { useTranslation } from 'react-i18next'
 import useManufacturers from 'src/modules/lists/manufacturers/hooks/useManufacturers.ts'
 import useModels from 'src/modules/lists/models/hooks/useModels.ts'
@@ -19,6 +21,7 @@ import {
   mileageUnitShortLabels,
   steeringSideOptions,
   stepOptions,
+  toContactPrefill,
   transmissionOptions,
   vehicleColorLabels,
   vehicleColorSwatches
@@ -85,6 +88,22 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     driveType: values.driveType,
     hasThirdRowSeats: values.hasThirdRowSeats === true
   }
+  useEffect(() => {
+    let isActive = true
+
+    const loadContact = async () => {
+      const response = await AccountApi.getProfile()
+      if (!isActive || response.status !== ResponseStatuses.SUCCESS || !response.data) return
+
+      dispatch({ type: 'PREFILL_CONTACT', payload: toContactPrefill(response.data) })
+    }
+
+    loadContact().then()
+    return () => {
+      isActive = false
+    }
+  }, [dispatch])
+
   const stepProgress = Object.fromEntries(
     stepOptions.map(({ value }) => [value, getStepProgress(value, values)])
   ) as Record<ApplicationStep, StepProgress>
