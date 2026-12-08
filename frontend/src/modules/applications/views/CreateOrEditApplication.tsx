@@ -13,6 +13,7 @@ import ExpandableSection from 'src/modules/applications/views/ExpandableSection.
 import CharacteristicsFields from 'src/modules/applications/views/CharacteristicsFields.tsx'
 import LocationFields from 'src/modules/applications/views/LocationFields.tsx'
 import MediaFields from 'src/modules/applications/views/MediaFields.tsx'
+import PriceFields from 'src/modules/applications/views/PriceFields.tsx'
 import { ApplicationStep } from 'src/modules/applications/types'
 
 const CreateOrEditApplication = () => {
@@ -109,6 +110,9 @@ const CreateOrEditApplication = () => {
                 )}
                 {step.value === ApplicationStep.Media && (
                   <MediaFields values={values} onValueChange={handleValueChange} />
+                )}
+                {step.value === ApplicationStep.Price && (
+                  <PriceFields values={values} onValueChange={handleValueChange} />
                 )}
               </ExpandableSection>
             ))}

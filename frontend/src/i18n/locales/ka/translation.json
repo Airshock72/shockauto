@@ -152,6 +152,11 @@
       "interiorMaterial": "სალონის მასალა",
       "interiorColor": "სალონის ფერი",
       "features": "დამატებითი პარამეტრები",
+      "price": "ფასი",
+      "pricePlaceholder": "ჩაწერეთ ფასი",
+      "priceDescription": "ფასი გამოჩნდება ლარში. დოლარის მითითების შემთხვევაში, ეროვნული ბანკის კურსით ლარში დაკონვერტირდება და საიტზე ისე აისახება.",
+      "currency": "ვალუტა",
+      "priceNegotiable": "ფასი შეთანხმებით",
       "comment": "კომენტარი",
       "commentPlaceholder": "დაწერეთ დამატებითი ინფორმაცია ავტომობილის შესახებ"
     },
@@ -184,6 +189,10 @@
     "mileageUnits": {
       "kilometer": "კილომეტრი",
       "mile": "მილი"
+    },
+    "currencies": {
+      "gel": "ლარი - ₾",
+      "usd": "დოლარი - $"
     },
     "mileageUnitsShort": {
       "kilometer": "კმ",

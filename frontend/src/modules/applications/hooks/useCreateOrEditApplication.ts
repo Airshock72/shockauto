@@ -6,6 +6,7 @@ import useCarCategories from 'src/modules/lists/carCategories/hooks/useCarCatego
 import useLocations from 'src/modules/lists/locations/hooks/useLocations.ts'
 import { useCreateOrEditApplicationReducer } from 'src/modules/applications/store/createOrEditApplication.ts'
 import {
+  currencySymbols,
   defaultPaint,
   defaultUpholstery,
   engineVolumeOptions,
@@ -49,6 +50,9 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const transmissionLabel = findOptionLabel(transmissionOptions, values.transmission)
   const steeringSideLabel = findOptionLabel(steeringSideOptions, values.steeringSide)
   const exteriorColorLabel = values.exteriorColor && vehicleColorLabels[values.exteriorColor]
+  const priceLabel = values.isPriceNegotiable
+    ? t('applications.fields.priceNegotiable')
+    : values.price !== null ? `${values.price.toLocaleString()} ${currencySymbols[values.currency]}` : null
   const specs = {
     ...preview.specs,
     ...(values.year !== null && { [ApplicationSpec.Year]: String(values.year) }),
@@ -104,7 +108,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     category,
     activeStep,
     expandedSteps,
-    preview: { ...preview, imageUrl: values.photos[0]?.previewUrl ?? preview.imageUrl, title: title ?? preview.title, specs, swatches },
+    preview: { ...preview, imageUrl: values.photos[0]?.previewUrl ?? preview.imageUrl, title: title ?? preview.title, price: priceLabel ?? preview.price, specs, swatches },
     showroom,
     values,
     stepProgress,

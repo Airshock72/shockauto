@@ -41,6 +41,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { SelectOption } from 'src/core/types/select.ts'
 import type { RadioOption, RadioValue } from 'src/core/types/radioGroup.ts'
 import type { CheckboxOption } from 'src/core/types/checkboxGroup.ts'
+import type { SegmentedSwitchOption } from 'src/core/types/switch.ts'
 import { brandColors } from 'src/core/helpers/three.ts'
 import SteeringWheelIcon from 'src/assets/media/svgs/steering-wheel.svg?react'
 import type { ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
@@ -49,6 +50,7 @@ import {
   ApplicationSpec,
   ApplicationStep,
   type CategoryOption,
+  Currency,
   DoorCount,
   DriveType,
   InteriorMaterial,
@@ -158,6 +160,20 @@ export const mileageUnitShortLabels: Record<MileageUnit, string> = {
   [MileageUnit.Kilometer]: 'applications.mileageUnitsShort.kilometer',
   [MileageUnit.Mile]: 'applications.mileageUnitsShort.mile'
 }
+
+export const maxPrice = 100_000_000
+
+export const toPrice = (value: string): number | null => value ? Math.min(Number(value), maxPrice) : null
+
+export const currencySymbols: Record<Currency, string> = {
+  [Currency.Gel]: '₾',
+  [Currency.Usd]: '$'
+}
+
+export const currencyOptions: Array<SegmentedSwitchOption<Currency>> = [
+  { label: currencySymbols[Currency.Gel], title: 'applications.currencies.gel', value: Currency.Gel },
+  { label: currencySymbols[Currency.Usd], title: 'applications.currencies.usd', value: Currency.Usd }
+]
 
 export const steeringSideOptions: Array<RadioOption<SteeringSide>> = [
   { label: 'applications.steeringSides.left', value: SteeringSide.Left },

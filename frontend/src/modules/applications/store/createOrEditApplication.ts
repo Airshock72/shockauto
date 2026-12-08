@@ -5,6 +5,7 @@ import {
   ApplicationCategory,
   type ApplicationPreview,
   ApplicationStep,
+  Currency,
   type DoorCount,
   type DriveType,
   type InteriorMaterial,
@@ -43,6 +44,9 @@ export interface ApplicationFormValues {
   readonly isCustomsCleared: boolean
   readonly photos: ReadonlyArray<DroppedFile>
   readonly videoUrl: string
+  readonly price: number | null
+  readonly currency: Currency
+  readonly isPriceNegotiable: boolean
 }
 
 export interface CreateOrEditApplicationStore {
@@ -102,7 +106,10 @@ const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
     locationId: null,
     isCustomsCleared: false,
     photos: [],
-    videoUrl: ''
+    videoUrl: '',
+    price: null,
+    currency: Currency.Gel,
+    isPriceNegotiable: false
   }
 }
 

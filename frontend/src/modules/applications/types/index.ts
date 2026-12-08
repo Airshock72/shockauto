@@ -39,6 +39,11 @@ export enum MileageUnit {
   Mile = 'Mile'
 }
 
+export enum Currency {
+  Gel = 'Gel',
+  Usd = 'Usd'
+}
+
 export enum SteeringSide {
   Left = 'Left',
   Right = 'Right'
@@ -219,6 +224,11 @@ export interface LocationFieldsProps {
 }
 
 export interface MediaFieldsProps {
+  readonly values: ApplicationFormValues
+  readonly onValueChange: ApplicationValueChange
+}
+
+export interface PriceFieldsProps {
   readonly values: ApplicationFormValues
   readonly onValueChange: ApplicationValueChange
 }

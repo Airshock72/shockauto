@@ -152,6 +152,11 @@
       "interiorMaterial": "Interior material",
       "interiorColor": "Interior color",
       "features": "Additional parameters",
+      "price": "Price",
+      "pricePlaceholder": "Enter price",
+      "priceDescription": "The price is displayed in GEL. If you specify USD, it will be converted to GEL at the National Bank rate and shown on the site that way.",
+      "currency": "Currency",
+      "priceNegotiable": "Negotiable price",
       "comment": "Comment",
       "commentPlaceholder": "Add any additional information about the vehicle"
     },
@@ -184,6 +189,10 @@
     "mileageUnits": {
       "kilometer": "Kilometer",
       "mile": "Mile"
+    },
+    "currencies": {
+      "gel": "Lari - ₾",
+      "usd": "Dollar - $"
     },
     "mileageUnitsShort": {
       "kilometer": "km",
