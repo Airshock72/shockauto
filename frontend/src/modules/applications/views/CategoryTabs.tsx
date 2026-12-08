@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
+import { toast } from 'sonner'
 import { cn } from 'src/core/lib/utils'
 import { categoryOptions } from 'src/modules/applications/helpers'
+import { ApplicationCategory } from 'src/modules/applications/types'
 import useCategoryTabs from 'src/modules/applications/hooks/useCategoryTabs.ts'
 import type { CategoryTabsProps } from 'src/modules/applications/types'
 
@@ -31,7 +33,13 @@ const CategoryTabs = ({ value, onChange }: CategoryTabsProps) => {
             role='tab'
             aria-selected={isSelected}
             data-category={optionValue}
-            onClick={() => onChange(optionValue)}
+            onClick={() => {
+              if (optionValue !== ApplicationCategory.Car) {
+                toast.info(t('applications.categoryUnavailable'))
+                return
+              }
+              onChange(optionValue)
+            }}
             className={cn(
               'relative z-10 flex h-11 min-w-0 items-center justify-center rounded-lg px-2 text-sm outline-none select-none [&_svg]:size-4.5',
               'transition-colors duration-300 focus-visible:ring-4 focus-visible:ring-primary/15',

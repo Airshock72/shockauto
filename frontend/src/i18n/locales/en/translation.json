@@ -107,6 +107,7 @@
     "subtitle": "Fill in the details and publish your listing",
     "publish": "Publish",
     "categoryLabel": "Vehicle type",
+    "categoryUnavailable": "This feature is unavailable in demo mode. Please contact the developer for more information.",
     "stepsLabel": "Application steps",
     "sectionPlaceholder": "Fields will appear here soon",
     "progress": {
