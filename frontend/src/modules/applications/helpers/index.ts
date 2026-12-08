@@ -45,13 +45,14 @@ import type { SegmentedSwitchOption } from 'src/core/types/switch.ts'
 import { brandColors } from 'src/core/helpers/three.ts'
 import SteeringWheelIcon from 'src/assets/media/svgs/steering-wheel.svg?react'
 import type { Profile } from 'src/api/account/types.ts'
-import type { ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
+import type { ApplicationFormErrors, ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
 import {
   ApplicationCategory,
   ApplicationSpec,
   ApplicationStep,
   type CategoryOption,
   type ContactPrefill,
+  type RequiredField,
   Currency,
   DoorCount,
   DriveType,
@@ -165,12 +166,24 @@ export const mileageUnitShortLabels: Record<MileageUnit, string> = {
 
 export const maxPrice = 100_000_000
 
-export const toPrice = (value: string): number | null => value ? Math.min(Number(value), maxPrice) : null
+export const priceFractionDigits = 2
+
+const priceFactor = 10 ** priceFractionDigits
+
+export const toPrice = (value: string): string | null => {
+  if (!value) return null
+  return Number(value) > maxPrice ? String(maxPrice) : value
+}
+
+export const parsePrice = (price: string | null): number | null => price ? Number(price) : null
+
+export const toPriceValue = (price: number | null): string | null =>
+  price === null ? null : price.toFixed(priceFractionDigits).replace(/\.?0+$/, '')
 
 export const convertPrice = (price: number | null, from: Currency, to: Currency, usdRate: number): number | null => {
   if (price === null || from === to) return price
   const converted = to === Currency.Usd ? price / usdRate : price * usdRate
-  return Math.min(Math.round(converted), maxPrice)
+  return Math.min(Math.round(converted * priceFactor) / priceFactor, maxPrice)
 }
 
 export const currencySymbols: Record<Currency, string> = {
@@ -368,6 +381,26 @@ const isFieldFilled = (value: unknown): boolean =>
 const isRequiredFieldFilled = (field: keyof ApplicationFormValues, values: ApplicationFormValues): boolean =>
   (field === 'price' && values.isPriceNegotiable) || isFieldFilled(values[field])
 
+export const requiredFields: Array<RequiredField> = stepOptions.flatMap(({ value: step }) =>
+  stepRequiredFields[step].map((field) => ({ step, field }))
+)
+
+export const validateApplication = (values: ApplicationFormValues): ApplicationFormErrors =>
+  Object.fromEntries(
+    requiredFields
+      .filter(({ field }) => !isRequiredFieldFilled(field, values))
+      .map(({ field }) => [field, 'validation.required'])
+  )
+
+export const sectionExpandDuration = 400
+
+export const getFieldElement = ({ step, field }: RequiredField): HTMLElement | null => {
+  const element = document.getElementById(`application-step-${step}`)?.querySelector<HTMLElement>(`[name="${field}"]`)
+  if (!element) return null
+  const isInvisible = element instanceof HTMLInputElement && (element.type === 'hidden' || element.hidden)
+  return isInvisible ? element.parentElement : element
+}
+
 export const getStepProgress = (step: ApplicationStep, values: ApplicationFormValues): StepProgress => {
   const fields = stepRequiredFields[step]
   return { filled: fields.filter((field) => isRequiredFieldFilled(field, values)).length, total: fields.length }
@@ -394,6 +427,8 @@ export const dockLiquidId = 'dock-liquid'
 export const dockLiquidScale = 12
 
 export const dockLiquidFrequency = 0.004
+
+export const dockLiquidBaseFrequency = `${dockLiquidFrequency} ${dockLiquidFrequency * 2}`
 
 export const dockBlobRadii = [0.42, 0.58, 0.46, 0.54, 0.55, 0.45, 0.55, 0.45]
 

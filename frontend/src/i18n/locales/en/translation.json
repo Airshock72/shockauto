@@ -105,6 +105,7 @@
   "applications": {
     "title": "Create application",
     "subtitle": "Fill in the details and publish your listing",
+    "publish": "Publish",
     "categoryLabel": "Vehicle type",
     "stepsLabel": "Application steps",
     "sectionPlaceholder": "Fields will appear here soon",
@@ -402,6 +403,7 @@
     }
   },
   "validation": {
+    "required": "This field is required",
     "minLength2": "At least 2 characters",
     "firstNameRequired": "First name is required",
     "lastNameRequired": "Last name is required",

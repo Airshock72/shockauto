@@ -1,9 +1,10 @@
-import { FilePlus2 } from 'lucide-react'
+import { FilePlus2, Send } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import Card from 'src/core/components/cards/Card.tsx'
 import Divider from 'src/core/components/dividers/Divider.tsx'
+import Button from 'src/core/components/buttons/Button.tsx'
 import { cn } from 'src/core/lib/utils'
-import { dockLiquidId, dockedCardClassName, stepOptions } from 'src/modules/applications/helpers'
+import { dockLiquidBaseFrequency, dockLiquidId, dockedCardClassName, stepOptions } from 'src/modules/applications/helpers'
 import useCreateOrEditApplication from 'src/modules/applications/hooks/useCreateOrEditApplication.ts'
 import useDockedCards from 'src/modules/applications/hooks/useDockedCards.ts'
 import ApplicationStepper from 'src/modules/applications/views/ApplicationStepper.tsx'
@@ -26,6 +27,7 @@ const CreateOrEditApplication = () => {
     preview,
     showroom,
     values,
+    errors,
     stepProgress,
     manufacturers,
     models,
@@ -35,7 +37,8 @@ const CreateOrEditApplication = () => {
     changeCategory,
     selectStep,
     toggleStep,
-    handleValueChange
+    handleValueChange,
+    publish
   } = useCreateOrEditApplication()
   const { containerRef, asideRef, liquidRef, turbulenceRef, isDocked } = useDockedCards()
 
@@ -48,7 +51,7 @@ const CreateOrEditApplication = () => {
         >
           <svg aria-hidden='true' className='pointer-events-none absolute size-0'>
             <filter id={dockLiquidId} x='-20%' y='-20%' width='140%' height='140%'>
-              <feTurbulence ref={turbulenceRef} type='fractalNoise' numOctaves='1' seed='7' result='noise' />
+              <feTurbulence ref={turbulenceRef} type='fractalNoise' baseFrequency={dockLiquidBaseFrequency} numOctaves='1' seed='7' result='noise' />
               <feGaussianBlur in='noise' stdDeviation='6' result='softNoise' />
               <feDisplacementMap ref={liquidRef} in='SourceGraphic' in2='softNoise' scale='0' xChannelSelector='R' yChannelSelector='G' />
             </filter>
@@ -99,6 +102,7 @@ const CreateOrEditApplication = () => {
                 {step.value === ApplicationStep.Characteristics && (
                   <CharacteristicsFields
                     values={values}
+                    errors={errors}
                     manufacturers={manufacturers}
                     models={models}
                     gasolineTypes={gasolineTypes}
@@ -107,19 +111,25 @@ const CreateOrEditApplication = () => {
                   />
                 )}
                 {step.value === ApplicationStep.Location && (
-                  <LocationFields values={values} locations={locations} onValueChange={handleValueChange} />
+                  <LocationFields values={values} errors={errors} locations={locations} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Media && (
-                  <MediaFields values={values} onValueChange={handleValueChange} />
+                  <MediaFields values={values} errors={errors} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Price && (
-                  <PriceFields values={values} onValueChange={handleValueChange} />
+                  <PriceFields values={values} errors={errors} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Contact && (
-                  <ContactFields values={values} onValueChange={handleValueChange} />
+                  <ContactFields values={values} errors={errors} onValueChange={handleValueChange} />
                 )}
               </ExpandableSection>
             ))}
+          </div>
+
+          <div className='mt-6 flex justify-end border-t pt-6'>
+            <Button size='lg' shimmer leftIcon={<Send />} className='w-full sm:w-auto sm:min-w-48' onClick={publish}>
+              {t('applications.publish')}
+            </Button>
           </div>
         </Card>
       </div>

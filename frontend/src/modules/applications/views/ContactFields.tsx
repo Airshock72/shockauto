@@ -5,7 +5,7 @@ import { normalizeDigits } from 'src/core/helpers/normalizers.ts'
 import { contactNameMaxLength, contactPhoneLength } from 'src/modules/applications/helpers'
 import type { ContactFieldsProps } from 'src/modules/applications/types'
 
-const ContactFields = ({ values, onValueChange }: ContactFieldsProps) => {
+const ContactFields = ({ values, errors, onValueChange }: ContactFieldsProps) => {
   const { t } = useTranslation()
 
   return (
@@ -13,6 +13,7 @@ const ContactFields = ({ values, onValueChange }: ContactFieldsProps) => {
       <TextInput
         required
         name='contactName'
+        error={errors.contactName && t(errors.contactName)}
         label={t('applications.fields.contactName')}
         placeholder={t('applications.fields.contactNamePlaceholder')}
         autoComplete='name'
@@ -26,6 +27,7 @@ const ContactFields = ({ values, onValueChange }: ContactFieldsProps) => {
         required
         type='tel'
         name='contactPhone'
+        error={errors.contactPhone && t(errors.contactPhone)}
         label={t('applications.fields.contactPhone')}
         placeholder={t('applications.fields.contactPhonePlaceholder')}
         autoComplete='tel-national'

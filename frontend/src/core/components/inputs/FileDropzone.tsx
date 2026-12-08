@@ -9,6 +9,7 @@ import PhotoPreviewModal from 'src/core/components/modals/PhotoPreviewModal.tsx'
 import type { FileDropzoneProps } from 'src/core/types/fileDropzone.ts'
 
 const FileDropzone = ({
+  name,
   label,
   value,
   maxFiles,
@@ -16,6 +17,7 @@ const FileDropzone = ({
   accept = imageAccept,
   required = false,
   disabled = false,
+  error,
   className,
   onValueChange
 }: FileDropzoneProps) => {
@@ -123,6 +125,8 @@ const FileDropzone = ({
         )}
       </ul>
 
+      {error && <p role='alert' className='animate-fade-in text-xs text-destructive'>{error}</p>}
+
       <p className={cn('text-xs', isLimitExceeded ? 'animate-shake font-medium text-destructive' : 'text-muted-foreground')} role={isLimitExceeded ? 'alert' : undefined}>
         {isLimitExceeded ? t('fileDropzone.limitExceeded', { count: maxFiles }) : t('fileDropzone.formats', { count: maxFiles, size: maxFileSizeMb })}
       </p>
@@ -130,6 +134,7 @@ const FileDropzone = ({
       <input
         ref={inputRef}
         type='file'
+        name={name}
         accept={accept}
         multiple
         hidden

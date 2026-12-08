@@ -5,11 +5,13 @@ import InputGroup from 'src/core/components/inputs/InputGroup.tsx'
 import Switch from 'src/core/components/switchers/Switch.tsx'
 import SegmentedSwitch from 'src/core/components/switchers/SegmentedSwitch.tsx'
 import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
-import { normalizeDigits } from 'src/core/helpers/normalizers.ts'
-import { currencyOptions, toPrice } from 'src/modules/applications/helpers'
+import { normalizeDecimal } from 'src/core/helpers/normalizers.ts'
+import { currencyOptions, priceFractionDigits, toPrice } from 'src/modules/applications/helpers'
 import type { PriceFieldsProps } from 'src/modules/applications/types'
 
-const PriceFields = ({ values, onValueChange }: PriceFieldsProps) => {
+const priceNormalizer = normalizeDecimal(priceFractionDigits)
+
+const PriceFields = ({ values, errors, onValueChange }: PriceFieldsProps) => {
   const { t } = useTranslation()
   const currencySwitchOptions = currencyOptions.map((option) => ({ ...option, title: option.title && t(option.title) }))
 
@@ -20,12 +22,13 @@ const PriceFields = ({ values, onValueChange }: PriceFieldsProps) => {
           required={!values.isPriceNegotiable}
           id='price'
           name='price'
-          inputMode='numeric'
+          error={errors.price && t(errors.price)}
+          inputMode='decimal'
           containerClassName='flex-1'
           placeholder={t('applications.fields.pricePlaceholder')}
-          normalizer={normalizeDigits}
+          normalizer={priceNormalizer}
           disabled={values.isPriceNegotiable}
-          value={values.price?.toString() ?? ''}
+          value={values.price ?? ''}
           onChange={(event) => onValueChange('price', toPrice(event.target.value))}
           onClear={() => onValueChange('price', null)}
         />

@@ -50,6 +50,7 @@ const RadioGroup = <T extends RadioValue>({
   options,
   required = false,
   disabled = false,
+  error,
   className,
   optionClassName,
   hideIndicator = false,
@@ -81,6 +82,7 @@ const RadioGroup = <T extends RadioValue>({
         aria-labelledby={labelId}
         aria-required={required}
         aria-disabled={disabled}
+        aria-invalid={error ? true : undefined}
         onKeyDown={handleKeyDown}
         className='relative flex flex-wrap gap-2'
       >
@@ -132,6 +134,8 @@ const RadioGroup = <T extends RadioValue>({
           )
         })}
       </div>
+
+      {error && <p role='alert' className='animate-fade-in text-xs text-destructive'>{error}</p>}
     </div>
   )
 }

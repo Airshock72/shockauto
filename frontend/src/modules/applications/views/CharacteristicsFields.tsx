@@ -38,6 +38,7 @@ import type { CharacteristicsFieldsProps } from 'src/modules/applications/types'
 
 const CharacteristicsFields = ({
   values,
+  errors,
   manufacturers,
   models,
   gasolineTypes,
@@ -55,6 +56,7 @@ const CharacteristicsFields = ({
       <Select
         required
         name='manufacturerId'
+        error={errors.manufacturerId && t(errors.manufacturerId)}
         label={t('applications.fields.manufacturer')}
         placeholder={t('applications.fields.manufacturerPlaceholder')}
         value={values.manufacturerId}
@@ -67,6 +69,7 @@ const CharacteristicsFields = ({
       <Select
         required
         name='modelId'
+        error={errors.modelId && t(errors.modelId)}
         label={t('applications.fields.model')}
         placeholder={t('applications.fields.modelPlaceholder')}
         hint={values.modelId === null ? t('applications.fields.modelHint') : undefined}
@@ -81,6 +84,7 @@ const CharacteristicsFields = ({
         required
         mode='year'
         name='year'
+        error={errors.year && t(errors.year)}
         label={t('applications.fields.year')}
         placeholder={t('applications.fields.yearPlaceholder')}
         min={minYearDate}
@@ -100,6 +104,7 @@ const CharacteristicsFields = ({
       <Select
         required
         name='gasolineTypeId'
+        error={errors.gasolineTypeId && t(errors.gasolineTypeId)}
         label={t('applications.fields.gasolineType')}
         placeholder={t('applications.fields.gasolineTypePlaceholder')}
         value={values.gasolineTypeId}
@@ -111,6 +116,7 @@ const CharacteristicsFields = ({
       <Select
         required
         name='carCategoryId'
+        error={errors.carCategoryId && t(errors.carCategoryId)}
         label={t('applications.fields.carCategory')}
         placeholder={t('applications.fields.carCategoryPlaceholder')}
         value={values.carCategoryId}
@@ -122,6 +128,7 @@ const CharacteristicsFields = ({
       <Select
         required
         name='cylinders'
+        error={errors.cylinders && t(errors.cylinders)}
         label={t('applications.fields.cylinders')}
         placeholder={t('applications.fields.cylindersPlaceholder')}
         value={values.cylinders}
@@ -132,6 +139,7 @@ const CharacteristicsFields = ({
         <Select
           required
           name='engineVolume'
+          error={errors.engineVolume && t(errors.engineVolume)}
           label={t('applications.fields.engineVolume')}
           placeholder={t('applications.fields.engineVolumePlaceholder')}
           value={values.engineVolume}
@@ -153,6 +161,7 @@ const CharacteristicsFields = ({
           required
           id='mileage'
           name='mileage'
+          error={errors.mileage && t(errors.mileage)}
           inputMode='numeric'
           containerClassName='flex-1'
           placeholder={t('applications.fields.mileagePlaceholder')}
@@ -164,6 +173,7 @@ const CharacteristicsFields = ({
         <Select
           required
           name='mileageUnit'
+          error={errors.mileageUnit && t(errors.mileageUnit)}
           containerClassName='w-40 shrink-0'
           placeholder={t('applications.fields.mileageUnit')}
           value={values.mileageUnit}
@@ -175,6 +185,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='steeringSide'
+        error={errors.steeringSide && t(errors.steeringSide)}
         label={t('applications.fields.steeringSide')}
         value={values.steeringSide}
         options={translate(steeringSideOptions)}
@@ -183,6 +194,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='transmission'
+        error={errors.transmission && t(errors.transmission)}
         label={t('applications.fields.transmission')}
         value={values.transmission}
         options={translate(transmissionOptions)}
@@ -191,6 +203,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='driveType'
+        error={errors.driveType && t(errors.driveType)}
         label={t('applications.fields.driveType')}
         value={values.driveType}
         options={translate(driveTypeOptions)}
@@ -199,6 +212,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='doorCount'
+        error={errors.doorCount && t(errors.doorCount)}
         label={t('applications.fields.doorCount')}
         value={values.doorCount}
         options={translate(doorCountOptions)}
@@ -221,6 +235,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='airbags'
+        error={errors.airbags && t(errors.airbags)}
         label={t('applications.fields.airbags')}
         value={values.airbags}
         options={airbagOptions}
@@ -232,6 +247,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='exteriorColor'
+        error={errors.exteriorColor && t(errors.exteriorColor)}
         label={t('applications.fields.exteriorColor')}
         value={values.exteriorColor}
         options={translate(exteriorColorOptions)}
@@ -241,6 +257,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='interiorMaterial'
+        error={errors.interiorMaterial && t(errors.interiorMaterial)}
         label={t('applications.fields.interiorMaterial')}
         value={values.interiorMaterial}
         options={translate(interiorMaterialOptions)}
@@ -252,6 +269,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='interiorColor'
+        error={errors.interiorColor && t(errors.interiorColor)}
         label={t('applications.fields.interiorColor')}
         value={values.interiorColor}
         options={translate(interiorColorOptions)}

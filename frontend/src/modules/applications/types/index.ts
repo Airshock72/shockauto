@@ -5,7 +5,7 @@ import type { Models } from 'src/modules/lists/models/types'
 import type { GasolineTypes } from 'src/modules/lists/gasolineTypes/types'
 import type { CarCategories } from 'src/modules/lists/carCategories/types'
 import type { Locations } from 'src/modules/lists/locations/types'
-import type { ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
+import type { ApplicationFormErrors, ApplicationFormValues } from 'src/modules/applications/store/createOrEditApplication.ts'
 import type { Group, Vector3 } from 'three'
 import type { ContextSafe, ThreeStage } from 'src/core/types/three.ts'
 
@@ -134,6 +134,11 @@ export interface ContactPrefill {
   readonly contactPhone: string | null
 }
 
+export interface RequiredField {
+  readonly step: ApplicationStep
+  readonly field: keyof ApplicationFormValues
+}
+
 export type ApplicationValueChange = <K extends keyof ApplicationFormValues>(field: K, value: ApplicationFormValues[K]) => void
 
 export interface CategoryOption {
@@ -206,6 +211,7 @@ export interface CreateOrEditApplication {
   readonly preview: ApplicationPreview
   readonly showroom: ShowroomConfig
   readonly values: ApplicationFormValues
+  readonly errors: ApplicationFormErrors
   readonly stepProgress: Record<ApplicationStep, StepProgress>
   readonly manufacturers: Manufacturers
   readonly models: Models
@@ -216,10 +222,12 @@ export interface CreateOrEditApplication {
   readonly selectStep: (step: ApplicationStep) => void
   readonly toggleStep: (step: ApplicationStep) => void
   readonly handleValueChange: ApplicationValueChange
+  readonly publish: () => void
 }
 
 export interface CharacteristicsFieldsProps {
   readonly values: ApplicationFormValues
+  readonly errors: ApplicationFormErrors
   readonly manufacturers: Manufacturers
   readonly models: Models
   readonly gasolineTypes: GasolineTypes
@@ -229,22 +237,26 @@ export interface CharacteristicsFieldsProps {
 
 export interface LocationFieldsProps {
   readonly values: ApplicationFormValues
+  readonly errors: ApplicationFormErrors
   readonly locations: Locations
   readonly onValueChange: ApplicationValueChange
 }
 
 export interface MediaFieldsProps {
   readonly values: ApplicationFormValues
+  readonly errors: ApplicationFormErrors
   readonly onValueChange: ApplicationValueChange
 }
 
 export interface PriceFieldsProps {
   readonly values: ApplicationFormValues
+  readonly errors: ApplicationFormErrors
   readonly onValueChange: ApplicationValueChange
 }
 
 export interface ContactFieldsProps {
   readonly values: ApplicationFormValues
+  readonly errors: ApplicationFormErrors
   readonly onValueChange: ApplicationValueChange
 }
 

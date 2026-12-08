@@ -15,6 +15,7 @@ export interface RadioGroupProps<T extends RadioValue> {
   readonly options: ReadonlyArray<RadioOption<T>>
   readonly required?: boolean
   readonly disabled?: boolean
+  readonly error?: string
   readonly className?: string
   readonly optionClassName?: string
   readonly hideIndicator?: boolean

@@ -105,6 +105,7 @@
   "applications": {
     "title": "განცხადების დამატება",
     "subtitle": "შეავსეთ მონაცემები და გამოაქვეყნეთ განცხადება",
+    "publish": "გამოქვეყნება",
     "categoryLabel": "ტრანსპორტის ტიპი",
     "stepsLabel": "განცხადების ეტაპები",
     "sectionPlaceholder": "ველები მალე დაემატება",
@@ -402,6 +403,7 @@
     }
   },
   "validation": {
+    "required": "სავალდებულო ველი",
     "minLength2": "მინიმუმ 2 სიმბოლო",
     "firstNameRequired": "სახელი სავალდებულოა",
     "lastNameRequired": "გვარი სავალდებულოა",

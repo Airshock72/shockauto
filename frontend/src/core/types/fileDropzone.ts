@@ -7,6 +7,7 @@ export interface DroppedFile {
 }
 
 export interface FileDropzoneProps {
+  readonly name?: string
   readonly label: string
   readonly value: ReadonlyArray<DroppedFile>
   readonly maxFiles: number
@@ -14,6 +15,7 @@ export interface FileDropzoneProps {
   readonly accept?: string
   readonly required?: boolean
   readonly disabled?: boolean
+  readonly error?: string
   readonly className?: string
   readonly onValueChange: (files: ReadonlyArray<DroppedFile>) => void
 }

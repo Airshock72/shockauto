@@ -9,6 +9,7 @@ import {
   dockDuration,
   dockEase,
   dockJelly,
+  dockLiquidBaseFrequency,
   dockLiquidFrequency,
   dockLiquidId,
   dockLiquidScale,
@@ -114,7 +115,7 @@ const useDockedCards = () => {
         const startScale = { x: first.width / last.width, y: first.height / last.height }
         const flight = { progress: 0 }
 
-        gsap.set(card, { transformOrigin: '50% 50%', overflow: 'hidden', filter: `url(#${dockLiquidId})`, willChange: 'transform' })
+        gsap.set(card, { transformOrigin: '50% 50%', overflow: 'hidden', filter: `url(#${dockLiquidId})`, willChange: 'transform' }).then()
 
         const applyFlight = () => {
           const { progress } = flight
@@ -126,7 +127,7 @@ const useDockedCards = () => {
             scaleX: lerp(startScale.x, 1, progress) * (1 + wave * dockStretch),
             scaleY: lerp(startScale.y, 1, progress) * (1 - wave * dockStretch),
             rotation: wave * dockTilt * side * (isDocking ? 1 : -1)
-          })
+          }).then()
         }
         applyFlight()
 
@@ -142,7 +143,7 @@ const useDockedCards = () => {
             duration: 0.7,
             ease: 'elastic.out(1, 0.4)'
           }, dockDuration)
-          .set(card, { clearProps: 'transform,transformOrigin,overflow,filter,willChange,borderRadius' })
+          .set(card, { clearProps: 'transform,transformOrigin,overflow,filter,willChange,borderRadius' }).then()
       })
 
       timeline.to(aside.querySelectorAll(`${dockCardSelector} > * > *`), {
@@ -150,21 +151,21 @@ const useDockedCards = () => {
         duration: dockDuration,
         ease: 'sine.inOut',
         clearProps: 'opacity,visibility'
-      }, 0)
+      }, 0).then()
 
       if (liquidRef.current && turbulenceRef.current) {
         const half = dockDuration / 2
         timeline
           .fromTo(liquidRef.current, { attr: { scale: 0 } }, { attr: { scale: dockLiquidScale }, duration: half, ease: 'sine.out' }, 0)
           .to(liquidRef.current, { attr: { scale: 0 }, duration: half, ease: 'sine.in' }, half)
-          .fromTo(turbulenceRef.current, { attr: { baseFrequency: `${dockLiquidFrequency} ${dockLiquidFrequency * 2}` } }, {
+          .fromTo(turbulenceRef.current, { attr: { baseFrequency: dockLiquidBaseFrequency } }, {
             attr: { baseFrequency: `${dockLiquidFrequency * 2} ${dockLiquidFrequency}` },
             duration: dockDuration,
             ease: 'none'
-          }, 0)
+          }, 0).then()
       }
 
-      timeline.fromTo(aside, { height }, { height: aside.offsetHeight, duration: dockDuration, ease: dockEase, clearProps: 'height' }, 0)
+      timeline.fromTo(aside, { height }, { height: aside.offsetHeight, duration: dockDuration, ease: dockEase, clearProps: 'height' }, 0).then()
     },
     { dependencies: [isDocked], scope: asideRef }
   )

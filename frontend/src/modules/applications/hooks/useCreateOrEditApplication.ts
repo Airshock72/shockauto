@@ -16,15 +16,22 @@ import {
   defaultUpholstery,
   engineVolumeOptions,
   findOptionLabel,
+  getFieldElement,
   getStepProgress,
   metallicColors,
+  parsePrice,
+  priceFractionDigits,
+  requiredFields,
+  sectionExpandDuration,
   mileageUnitShortLabels,
   steeringSideOptions,
   stepOptions,
   toContactPrefill,
+  toPriceValue,
   transmissionOptions,
   vehicleColorLabels,
-  vehicleColorSwatches
+  vehicleColorSwatches,
+  validateApplication
 } from 'src/modules/applications/helpers'
 import {
   type ApplicationCategory,
@@ -39,9 +46,9 @@ import {
 } from 'src/modules/applications/types'
 
 const useCreateOrEditApplication = (): CreateOrEditApplication => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [state, dispatch] = useCreateOrEditApplicationReducer()
-  const { category, activeStep, expandedSteps, preview, values } = state
+  const { category, activeStep, expandedSteps, preview, values, isSubmitted } = state
   const manufacturers = useManufacturers()
   const models = useModels(values.manufacturerId)
   const gasolineTypes = useGasolineTypes()
@@ -62,7 +69,9 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const exteriorColorLabel = values.exteriorColor && vehicleColorLabels[values.exteriorColor]
   const priceLabel = values.isPriceNegotiable
     ? t('applications.fields.priceNegotiable')
-    : values.price !== null ? `${values.price.toLocaleString()} ${currencySymbols[values.currency]}` : null
+    : values.price !== null
+      ? `${Number(values.price).toLocaleString(i18n.language, { maximumFractionDigits: priceFractionDigits })} ${currencySymbols[values.currency]}`
+      : null
   const specs = {
     ...preview.specs,
     ...(values.year !== null && { [ApplicationSpec.Year]: String(values.year) }),
@@ -104,6 +113,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     }
   }, [dispatch])
 
+  const errors = isSubmitted ? validateApplication(values) : {}
   const stepProgress = Object.fromEntries(
     stepOptions.map(({ value }) => [value, getStepProgress(value, values)])
   ) as Record<ApplicationStep, StepProgress>
@@ -122,18 +132,18 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     dispatch({ type: 'TOGGLE_STEP', payload: step })
   }
 
-  const getConvertedPrice = (currency: Currency): number | null => {
+  const getConvertedPrice = (currency: Currency): string | null => {
     if (!exchangeRates.usdRate) {
-      enteredPrice.current = { price: values.price, currency }
+      enteredPrice.current = { price: parsePrice(values.price), currency }
       return values.price
     }
-    const source = enteredPrice.current ?? { price: values.price, currency: values.currency }
-    return convertPrice(source.price, source.currency, currency, exchangeRates.usdRate)
+    const source = enteredPrice.current ?? { price: parsePrice(values.price), currency: values.currency }
+    return toPriceValue(convertPrice(source.price, source.currency, currency, exchangeRates.usdRate))
   }
 
   const handleValueChange: ApplicationValueChange = (field, value) => {
     if (values[field] === value) return
-    if (field === 'price') enteredPrice.current = { price: value as number | null, currency: values.currency }
+    if (field === 'price') enteredPrice.current = { price: parsePrice(value as string | null), currency: values.currency }
     dispatch({
       type: 'SET_VALUES',
       payload: {
@@ -145,6 +155,25 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     })
   }
 
+  const publish = () => {
+    dispatch({ type: 'SET_SUBMITTED', payload: true })
+
+    const validationErrors = validateApplication(values)
+    const firstInvalid = requiredFields.find(({ field }) => validationErrors[field])
+    if (!firstInvalid) {
+      console.info(values)
+      return
+    }
+
+    const isCollapsed = !expandedSteps.includes(firstInvalid.step)
+    dispatch({ type: 'SET_ACTIVE_STEP', payload: firstInvalid.step })
+    window.setTimeout(() => {
+      const element = getFieldElement(firstInvalid)
+      element?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      if (element instanceof HTMLInputElement) element.focus({ preventScroll: true })
+    }, isCollapsed ? sectionExpandDuration : 0)
+  }
+
   return {
     category,
     activeStep,
@@ -152,6 +181,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     preview: { ...preview, imageUrl: values.photos[0]?.previewUrl ?? preview.imageUrl, title: title ?? preview.title, price: priceLabel ?? preview.price, specs, swatches },
     showroom,
     values,
+    errors,
     stepProgress,
     manufacturers,
     models,
@@ -161,7 +191,8 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     changeCategory,
     selectStep,
     toggleStep,
-    handleValueChange
+    handleValueChange,
+    publish
   }
 }
 

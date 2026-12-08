@@ -4,7 +4,7 @@ import Switch from 'src/core/components/switchers/Switch.tsx'
 import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
 import type { LocationFieldsProps } from 'src/modules/applications/types'
 
-const LocationFields = ({ values, locations, onValueChange }: LocationFieldsProps) => {
+const LocationFields = ({ values, errors, locations, onValueChange }: LocationFieldsProps) => {
   const { t } = useTranslation()
   const locationOptions = locations.options.map((option) => ({ ...option, group: option.group && t(option.group) }))
 
@@ -13,6 +13,7 @@ const LocationFields = ({ values, locations, onValueChange }: LocationFieldsProp
       <Select
         required
         name='locationId'
+        error={errors.locationId && t(errors.locationId)}
         label={t('applications.fields.location')}
         placeholder={t('applications.fields.locationPlaceholder')}
         value={values.locationId}
