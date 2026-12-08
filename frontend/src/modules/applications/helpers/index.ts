@@ -165,6 +165,12 @@ export const maxPrice = 100_000_000
 
 export const toPrice = (value: string): number | null => value ? Math.min(Number(value), maxPrice) : null
 
+export const convertPrice = (price: number | null, from: Currency, to: Currency, usdRate: number): number | null => {
+  if (price === null || from === to) return price
+  const converted = to === Currency.Usd ? price / usdRate : price * usdRate
+  return Math.min(Math.round(converted), maxPrice)
+}
+
 export const currencySymbols: Record<Currency, string> = {
   [Currency.Gel]: '₾',
   [Currency.Usd]: '$'

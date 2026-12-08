@@ -1,11 +1,14 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import useManufacturers from 'src/modules/lists/manufacturers/hooks/useManufacturers.ts'
 import useModels from 'src/modules/lists/models/hooks/useModels.ts'
 import useGasolineTypes from 'src/modules/lists/gasolineTypes/hooks/useGasolineTypes.ts'
 import useCarCategories from 'src/modules/lists/carCategories/hooks/useCarCategories.ts'
 import useLocations from 'src/modules/lists/locations/hooks/useLocations.ts'
+import useExchangeRates from 'src/modules/exchangeRates/hooks/useExchangeRates.ts'
 import { useCreateOrEditApplicationReducer } from 'src/modules/applications/store/createOrEditApplication.ts'
 import {
+  convertPrice,
   currencySymbols,
   defaultPaint,
   defaultUpholstery,
@@ -25,7 +28,9 @@ import {
   ApplicationSpec,
   type ApplicationStep,
   type ApplicationValueChange,
+  type Currency,
   type CreateOrEditApplication,
+  type EnteredPrice,
   type ShowroomConfig,
   type StepProgress
 } from 'src/modules/applications/types'
@@ -39,6 +44,8 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const gasolineTypes = useGasolineTypes()
   const carCategories = useCarCategories()
   const locations = useLocations()
+  const exchangeRates = useExchangeRates()
+  const enteredPrice = useRef<EnteredPrice | null>(null)
   const manufacturerLabel = [...manufacturers.topOptions, ...manufacturers.options].find((option) => option.value === values.manufacturerId)?.label ?? null
   const modelLabel = [...models.topOptions, ...models.options].find((option) => option.value === values.modelId)?.label ?? null
   const title = [manufacturerLabel, modelLabel].filter(Boolean).join(' ') || null
@@ -96,11 +103,26 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     dispatch({ type: 'TOGGLE_STEP', payload: step })
   }
 
+  const getConvertedPrice = (currency: Currency): number | null => {
+    if (!exchangeRates.usdRate) {
+      enteredPrice.current = { price: values.price, currency }
+      return values.price
+    }
+    const source = enteredPrice.current ?? { price: values.price, currency: values.currency }
+    return convertPrice(source.price, source.currency, currency, exchangeRates.usdRate)
+  }
+
   const handleValueChange: ApplicationValueChange = (field, value) => {
     if (values[field] === value) return
+    if (field === 'price') enteredPrice.current = { price: value as number | null, currency: values.currency }
     dispatch({
       type: 'SET_VALUES',
-      payload: { ...values, [field]: value, ...(field === 'manufacturerId' && { modelId: null }) }
+      payload: {
+        ...values,
+        [field]: value,
+        ...(field === 'manufacturerId' && { modelId: null }),
+        ...(field === 'currency' && { price: getConvertedPrice(value as Currency) })
+      }
     })
   }
 

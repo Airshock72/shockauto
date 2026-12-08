@@ -124,6 +124,11 @@ export enum VehicleFeature {
 
 export type SpecIcon = LucideIcon | ComponentType<ComponentProps<'svg'>>
 
+export interface EnteredPrice {
+  readonly price: number | null
+  readonly currency: Currency
+}
+
 export type ApplicationValueChange = <K extends keyof ApplicationFormValues>(field: K, value: ApplicationFormValues[K]) => void
 
 export interface CategoryOption {
