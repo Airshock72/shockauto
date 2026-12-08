@@ -1,5 +1,6 @@
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Contact, IdCard, KeyRound, Mail, Phone, Save, ShieldCheck, Trash, User, UserRound } from 'lucide-react'
+import { ArrowLeft, Contact, IdCard, KeyRound, Mail, Phone, Save, ShieldCheck, Trash, User, UserRound } from 'lucide-react'
 import Card from 'src/core/components/cards/Card.tsx'
 import TextInput from 'src/core/components/inputs/TextInput.tsx'
 import DatePicker from 'src/core/components/inputs/DatePicker.tsx'
@@ -18,6 +19,7 @@ import DeleteAccountAlert from 'src/modules/profile/views/DeleteAccountAlert.tsx
 
 const IndexPage = () => {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const {
     userId,
     values,
@@ -174,7 +176,16 @@ const IndexPage = () => {
                 />
               </FormSection>
 
-              <div className='flex justify-end border-t pt-6'>
+              <div className='flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between'>
+                <Button
+                  variant='ghost'
+                  size='lg'
+                  leftIcon={<ArrowLeft className='transition-transform duration-300 ease-fluid group-hover:-translate-x-1' />}
+                  className='group px-2 text-muted-foreground hover:bg-transparent hover:text-foreground active:scale-95'
+                  onClick={() => navigate(-1)}
+                >
+                  {t('common.goBack')}
+                </Button>
                 <Button type='submit' variant='primary' size='lg' loading={isSubmitting} leftIcon={<Save />} className='w-full sm:w-auto sm:min-w-40'>
                   {t('profile.save')}
                 </Button>

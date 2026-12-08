@@ -6,7 +6,8 @@
     "cancel": "გაუქმება",
     "close": "დახურვა",
     "changeLanguage": "ენის შეცვლა",
-    "backToTop": "ზემოთ დაბრუნება"
+    "backToTop": "ზემოთ დაბრუნება",
+    "goBack": "უკან გამოსვლა"
   },
   "fileDropzone": {
     "dropHere": "გაუშვით ასატვირთად",

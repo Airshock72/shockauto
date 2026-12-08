@@ -6,7 +6,8 @@
     "cancel": "Cancel",
     "close": "Close",
     "changeLanguage": "Change language",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "goBack": "Go back"
   },
   "fileDropzone": {
     "dropHere": "Release to upload",
