@@ -22,6 +22,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<ApplicationEnti
 
         builder.Property(x => x.TrimLevel).HasMaxLength(64);
         builder.Property(x => x.EngineDisplacement).HasPrecision(3, 1);
+        builder.Property(x => x.Price).HasPrecision(18, 2);
         builder.Property(x => x.Description).HasMaxLength(4000);
         builder.Property(x => x.MobilePhone).HasMaxLength(32);
         builder.Property(x => x.YoutubeVideoUrl).HasMaxLength(256);
