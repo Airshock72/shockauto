@@ -78,8 +78,8 @@ export const createScrollWheel = (
     const speed = (travel - lastTravel) / delta
     lastTravel = travel
     const intensity = gsap.utils.clamp(0, 1, Math.abs(speed) / fullGlowSpeed)
-    setGlow(0.25 + intensity * 0.75).then()
-    setLean(Math.sign(speed) * intensity * 0.7).then()
+    setGlow(0.25 + intensity * 0.75)
+    setLean(Math.sign(speed) * intensity * 0.7)
   }
 
   return { onFrame }

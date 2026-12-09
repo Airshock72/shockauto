@@ -106,6 +106,7 @@
     "title": "Create application",
     "subtitle": "Fill in the details and publish your listing",
     "publish": "Publish",
+    "publishSuccess": "Your application was published successfully",
     "categoryLabel": "Vehicle type",
     "categoryUnavailable": "This feature is unavailable in demo mode. Please contact the developer for more information.",
     "stepsLabel": "Application steps",

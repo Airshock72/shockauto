@@ -61,6 +61,7 @@ export interface CreateOrEditApplicationStore {
   readonly preview: ApplicationPreview
   readonly values: ApplicationFormValues
   readonly isSubmitted: boolean
+  readonly isPublishing: boolean
 }
 
 export type SET_CATEGORY = 'SET_CATEGORY'
@@ -69,6 +70,7 @@ export type TOGGLE_STEP = 'TOGGLE_STEP'
 export type SET_VALUES = 'SET_VALUES'
 export type PREFILL_CONTACT = 'PREFILL_CONTACT'
 export type SET_SUBMITTED = 'SET_SUBMITTED'
+export type SET_PUBLISHING = 'SET_PUBLISHING'
 
 export type CreateOrEditApplicationActions =
   | { type: SET_CATEGORY, readonly payload: ApplicationCategory }
@@ -77,6 +79,7 @@ export type CreateOrEditApplicationActions =
   | { type: SET_VALUES, readonly payload: ApplicationFormValues }
   | { type: PREFILL_CONTACT, readonly payload: ContactPrefill }
   | { type: SET_SUBMITTED, readonly payload: boolean }
+  | { type: SET_PUBLISHING, readonly payload: boolean }
 
 const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
   category: ApplicationCategory.Car,
@@ -123,7 +126,8 @@ const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
     contactName: null,
     contactPhone: null
   },
-  isSubmitted: false
+  isSubmitted: false,
+  isPublishing: false
 }
 
 export const useCreateOrEditApplicationReducer = (): [CreateOrEditApplicationStore, Dispatch<CreateOrEditApplicationActions>] => {
@@ -174,6 +178,11 @@ export const createOrEditApplicationReducer = (
     return {
       ...state,
       isSubmitted: action.payload
+    }
+  case 'SET_PUBLISHING':
+    return {
+      ...state,
+      isPublishing: action.payload
     }
   default:
     return state

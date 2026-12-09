@@ -16,6 +16,7 @@ interface DatePickerProps {
   readonly required?: boolean
   readonly error?: string
   readonly shake?: boolean
+  readonly disabled?: boolean
   readonly onValueChange: (value: string) => void
 }
 
@@ -41,7 +42,7 @@ const chevronClassName = 'size-4 text-muted-foreground transition-transform dura
 
 const activeCellClassName = 'bg-primary font-semibold text-primary-foreground shadow-glow hover:bg-primary/90 hover:text-primary-foreground'
 
-const DatePicker = ({ name, mode = 'date', value, min, max, label, placeholder, required, error, shake, onValueChange }: DatePickerProps) => {
+const DatePicker = ({ name, mode = 'date', value, min, max, label, placeholder, required, error, shake, disabled = false, onValueChange }: DatePickerProps) => {
   const { t } = useTranslation()
   const popoverId = useId()
   const {
@@ -83,6 +84,7 @@ const DatePicker = ({ name, mode = 'date', value, min, max, label, placeholder, 
         label={label}
         placeholder={placeholder}
         required={required}
+        disabled={disabled}
         value={displayValue}
         leftIcon={<CalendarDays />}
         error={error}
@@ -97,7 +99,7 @@ const DatePicker = ({ name, mode = 'date', value, min, max, label, placeholder, 
         className={cn('cursor-pointer caret-transparent', isOpen && 'border-primary ring-4 ring-primary/15')}
       />
 
-      {isOpen && (
+      {isOpen && !disabled && (
         <div
           id={popoverId}
           role='dialog'

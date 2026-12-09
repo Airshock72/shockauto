@@ -213,6 +213,7 @@ export interface CreateOrEditApplication {
   readonly values: ApplicationFormValues
   readonly errors: ApplicationFormErrors
   readonly stepProgress: Record<ApplicationStep, StepProgress>
+  readonly isPublishing: boolean
   readonly manufacturers: Manufacturers
   readonly models: Models
   readonly gasolineTypes: GasolineTypes
@@ -222,7 +223,7 @@ export interface CreateOrEditApplication {
   readonly selectStep: (step: ApplicationStep) => void
   readonly toggleStep: (step: ApplicationStep) => void
   readonly handleValueChange: ApplicationValueChange
-  readonly publish: () => void
+  readonly publish: () => Promise<void>
 }
 
 export interface CharacteristicsFieldsProps {
@@ -232,6 +233,7 @@ export interface CharacteristicsFieldsProps {
   readonly models: Models
   readonly gasolineTypes: GasolineTypes
   readonly carCategories: CarCategories
+  readonly disabled: boolean
   readonly onValueChange: ApplicationValueChange
 }
 
@@ -239,24 +241,28 @@ export interface LocationFieldsProps {
   readonly values: ApplicationFormValues
   readonly errors: ApplicationFormErrors
   readonly locations: Locations
+  readonly disabled: boolean
   readonly onValueChange: ApplicationValueChange
 }
 
 export interface MediaFieldsProps {
   readonly values: ApplicationFormValues
   readonly errors: ApplicationFormErrors
+  readonly disabled: boolean
   readonly onValueChange: ApplicationValueChange
 }
 
 export interface PriceFieldsProps {
   readonly values: ApplicationFormValues
   readonly errors: ApplicationFormErrors
+  readonly disabled: boolean
   readonly onValueChange: ApplicationValueChange
 }
 
 export interface ContactFieldsProps {
   readonly values: ApplicationFormValues
   readonly errors: ApplicationFormErrors
+  readonly disabled: boolean
   readonly onValueChange: ApplicationValueChange
 }
 
@@ -311,6 +317,7 @@ export interface MaterialSwatchProps {
 
 export interface CategoryTabsProps {
   readonly value: ApplicationCategory
+  readonly disabled: boolean
   readonly onChange: (category: ApplicationCategory) => void
 }
 

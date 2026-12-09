@@ -34,6 +34,7 @@ const useGasolineTypes = (): GasolineTypes => {
   }, [dispatch])
 
   return {
+    items,
     options,
     isLoading
   }

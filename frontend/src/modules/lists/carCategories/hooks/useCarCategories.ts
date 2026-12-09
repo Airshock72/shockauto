@@ -34,6 +34,7 @@ const useCarCategories = (): CarCategories => {
   }, [dispatch])
 
   return {
+    items,
     options,
     isLoading
   }

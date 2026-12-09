@@ -11,7 +11,7 @@ import type { PriceFieldsProps } from 'src/modules/applications/types'
 
 const priceNormalizer = normalizeDecimal(priceFractionDigits)
 
-const PriceFields = ({ values, errors, onValueChange }: PriceFieldsProps) => {
+const PriceFields = ({ values, errors, disabled, onValueChange }: PriceFieldsProps) => {
   const { t } = useTranslation()
   const currencySwitchOptions = currencyOptions.map((option) => ({ ...option, title: option.title && t(option.title) }))
 
@@ -27,7 +27,7 @@ const PriceFields = ({ values, errors, onValueChange }: PriceFieldsProps) => {
           containerClassName='flex-1'
           placeholder={t('applications.fields.pricePlaceholder')}
           normalizer={priceNormalizer}
-          disabled={values.isPriceNegotiable}
+          disabled={disabled || values.isPriceNegotiable}
           value={values.price ?? ''}
           onChange={(event) => onValueChange('price', toPrice(event.target.value))}
           onClear={() => onValueChange('price', null)}
@@ -37,13 +37,14 @@ const PriceFields = ({ values, errors, onValueChange }: PriceFieldsProps) => {
           label={t('applications.fields.currency')}
           value={values.currency}
           options={currencySwitchOptions}
-          disabled={values.isPriceNegotiable}
+          disabled={disabled || values.isPriceNegotiable}
           className='rounded-l-none'
           onValueChange={(currency) => onValueChange('currency', currency)}
         />
       </InputGroup>
       <Switch
         name='isPriceNegotiable'
+        disabled={disabled}
         label={t('applications.fields.priceNegotiable')}
         checked={values.isPriceNegotiable}
         variant='plain'

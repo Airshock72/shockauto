@@ -29,6 +29,7 @@ const CreateOrEditApplication = () => {
     values,
     errors,
     stepProgress,
+    isPublishing,
     manufacturers,
     models,
     gasolineTypes,
@@ -84,7 +85,7 @@ const CreateOrEditApplication = () => {
             </div>
           </header>
 
-          <CategoryTabs value={category} onChange={changeCategory} />
+          <CategoryTabs value={category} disabled={isPublishing} onChange={changeCategory} />
 
           <Divider className='my-6' />
 
@@ -107,27 +108,35 @@ const CreateOrEditApplication = () => {
                     models={models}
                     gasolineTypes={gasolineTypes}
                     carCategories={carCategories}
+                    disabled={isPublishing}
                     onValueChange={handleValueChange}
                   />
                 )}
                 {step.value === ApplicationStep.Location && (
-                  <LocationFields values={values} errors={errors} locations={locations} onValueChange={handleValueChange} />
+                  <LocationFields values={values} errors={errors} locations={locations} disabled={isPublishing} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Media && (
-                  <MediaFields values={values} errors={errors} onValueChange={handleValueChange} />
+                  <MediaFields values={values} errors={errors} disabled={isPublishing} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Price && (
-                  <PriceFields values={values} errors={errors} onValueChange={handleValueChange} />
+                  <PriceFields values={values} errors={errors} disabled={isPublishing} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Contact && (
-                  <ContactFields values={values} errors={errors} onValueChange={handleValueChange} />
+                  <ContactFields values={values} errors={errors} disabled={isPublishing} onValueChange={handleValueChange} />
                 )}
               </ExpandableSection>
             ))}
           </div>
 
           <div className='mt-6 flex justify-end border-t pt-6'>
-            <Button size='lg' shimmer leftIcon={<Send />} className='w-full sm:w-auto sm:min-w-48' onClick={publish}>
+            <Button
+              size='lg'
+              shimmer
+              leftIcon={<Send />}
+              className='w-full sm:w-auto sm:min-w-48'
+              loading={isPublishing}
+              onClick={publish}
+            >
               {t('applications.publish')}
             </Button>
           </div>

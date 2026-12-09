@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { AccountApi } from 'src/api'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
+import { AccountApi, ApplicationsApi } from 'src/api'
 import { ResponseStatuses } from 'src/api/types/apiGlobalTypes.ts'
 import { useTranslation } from 'react-i18next'
 import useManufacturers from 'src/modules/lists/manufacturers/hooks/useManufacturers.ts'
@@ -33,6 +35,7 @@ import {
   vehicleColorSwatches,
   validateApplication
 } from 'src/modules/applications/helpers'
+import { toCreateApplicationParams } from 'src/modules/applications/helpers/createApplication.ts'
 import {
   type ApplicationCategory,
   ApplicationSpec,
@@ -47,8 +50,17 @@ import {
 
 const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
   const [state, dispatch] = useCreateOrEditApplicationReducer()
-  const { category, activeStep, expandedSteps, preview, values, isSubmitted } = state
+  const {
+    category,
+    activeStep,
+    expandedSteps,
+    preview,
+    values,
+    isSubmitted,
+    isPublishing
+  } = state
   const manufacturers = useManufacturers()
   const models = useModels(values.manufacturerId)
   const gasolineTypes = useGasolineTypes()
@@ -155,13 +167,31 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     })
   }
 
-  const publish = () => {
+  const submitApplication = async () => {
+    dispatch({ type: 'SET_PUBLISHING', payload: true })
+    try {
+      const params = await toCreateApplicationParams(category, values, {
+        fuelType: gasolineTypes.items.find(({ id }) => id === values.gasolineTypeId)?.key ?? null,
+        bodyType: carCategories.items.find(({ id }) => id === values.carCategoryId)?.key ?? null
+      })
+      const response = await ApplicationsApi.createApplication(params)
+      if (response.status !== ResponseStatuses.SUCCESS) return
+
+      toast.success(t('applications.publishSuccess'))
+      navigate('/myapplications')
+    } finally {
+      dispatch({ type: 'SET_PUBLISHING', payload: false })
+    }
+  }
+
+  const publish = async () => {
+    if (isPublishing) return
     dispatch({ type: 'SET_SUBMITTED', payload: true })
 
     const validationErrors = validateApplication(values)
     const firstInvalid = requiredFields.find(({ field }) => validationErrors[field])
     if (!firstInvalid) {
-      console.info(values)
+      await submitApplication()
       return
     }
 
@@ -183,6 +213,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     values,
     errors,
     stepProgress,
+    isPublishing,
     manufacturers,
     models,
     gasolineTypes,

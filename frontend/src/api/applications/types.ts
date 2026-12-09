@@ -1,0 +1,107 @@
+import type { GUID, ID, ResponseStatuses } from 'src/api/types/apiGlobalTypes.ts'
+
+export type VehicleCategory = 'Automobile' | 'SpecialEquipment' | 'Motorcycle'
+
+export type Transmission = 'Manual' | 'Automatic' | 'Tiptronic' | 'Cvt' | 'DualClutch'
+
+export type DriveTrain = 'FrontWheelDrive' | 'RearWheelDrive' | 'FourWheelDrive'
+
+export type ExteriorColor =
+  | 'White'
+  | 'Black'
+  | 'Silver'
+  | 'Gray'
+  | 'Red'
+  | 'Blue'
+  | 'Yellow'
+  | 'Green'
+  | 'Orange'
+  | 'Gold'
+  | 'Purple'
+  | 'Pink'
+  | 'Straw'
+  | 'Burgundy'
+  | 'LightBlue'
+  | 'Brown'
+
+export type InteriorColor = 'Black' | 'White' | 'Gray' | 'Brown' | 'Straw' | 'Red' | 'Blue' | 'Yellow' | 'Orange' | 'Burgundy' | 'Gold'
+
+export type InteriorMaterial = 'Fabric' | 'Leather' | 'ArtificialLeather' | 'Combined' | 'Alcantara'
+
+export interface ApplicationFeatureParams {
+    readonly hasPowerSteering: boolean
+    readonly hasOnBoardComputer: boolean
+    readonly hasAirConditioning: boolean
+    readonly hasParkingSensors: boolean
+    readonly hasRearViewCamera: boolean
+    readonly hasPowerWindows: boolean
+    readonly hasClimateControl: boolean
+    readonly hasCruiseControl: boolean
+    readonly hasStartStopSystem: boolean
+    readonly hasSunroof: boolean
+    readonly hasHeatedSeats: boolean
+    readonly hasSeatMemory: boolean
+    readonly hasAbs: boolean
+    readonly hasTractionControl: boolean
+    readonly hasCentralLocking: boolean
+    readonly hasAlarm: boolean
+    readonly hasFogLights: boolean
+    readonly hasNavigationSystem: boolean
+    readonly hasAux: boolean
+    readonly hasBluetooth: boolean
+    readonly hasMultifunctionSteeringWheel: boolean
+    readonly hasAlloyWheels: boolean
+    readonly hasSpareTire: boolean
+    readonly isAdaptedForPeopleWithDisabilities: boolean
+}
+
+export interface CreateApplicationParams extends ApplicationFeatureParams {
+    readonly category: VehicleCategory
+    readonly isForSale: boolean
+
+    readonly manufacturerId: ID
+    readonly modelId: ID
+    readonly year: number
+    readonly trimLevel: string | null
+    readonly fuelType: string
+    readonly bodyType: string
+    readonly cylinderCount: number
+    readonly engineDisplacement: number
+    readonly hasTurbo: boolean
+
+    readonly mileage: number
+    readonly isKm: boolean
+    readonly isLeftSteeringWheel: boolean
+    readonly transmissionType: Transmission
+    readonly driveTrain: DriveTrain
+    readonly doorsCount: number
+    readonly hasThirdRowSeats: boolean | null
+    readonly hasCatalyticConverter: boolean | null
+    readonly hasAirbags: number
+    readonly exteriorColor: ExteriorColor
+    readonly interiorColor: InteriorColor
+    readonly interiorMaterial: InteriorMaterial
+
+    readonly description: string | null
+
+    readonly locationId: ID
+    readonly isCustomsCleared: boolean
+
+    readonly images: Array<string>
+    readonly youtubeVideoUrl: string | null
+
+    readonly price: number
+    readonly currencyId: ID
+    readonly isPriceNegotiable: boolean
+
+    readonly mobilePhone: string
+}
+
+export interface CreatedApplication {
+    readonly id: GUID
+}
+
+export interface CreateApplicationData {
+    readonly data: CreatedApplication | null
+    readonly status: ResponseStatuses
+}

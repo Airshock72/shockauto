@@ -43,6 +43,7 @@ const CharacteristicsFields = ({
   models,
   gasolineTypes,
   carCategories,
+  disabled,
   onValueChange
 }: CharacteristicsFieldsProps) => {
   const { t } = useTranslation()
@@ -63,7 +64,7 @@ const CharacteristicsFields = ({
         topOptions={manufacturers.topOptions}
         options={manufacturers.options}
         loading={manufacturers.isLoading}
-        disabled={manufacturers.isLoading}
+        disabled={disabled || manufacturers.isLoading}
         onValueChange={(manufacturerId) => onValueChange('manufacturerId', manufacturerId)}
       />
       <Select
@@ -77,13 +78,14 @@ const CharacteristicsFields = ({
         topOptions={models.topOptions}
         options={models.options}
         loading={models.isLoading}
-        disabled={values.manufacturerId === null}
+        disabled={disabled || values.manufacturerId === null}
         onValueChange={(modelId) => onValueChange('modelId', modelId)}
       />
       <DatePicker
         required
         mode='year'
         name='year'
+        disabled={disabled}
         error={errors.year && t(errors.year)}
         label={t('applications.fields.year')}
         placeholder={t('applications.fields.yearPlaceholder')}
@@ -94,6 +96,7 @@ const CharacteristicsFields = ({
       />
       <TextInput
         name='trim'
+        disabled={disabled}
         label={t('applications.fields.trim')}
         placeholder={t('applications.fields.trimPlaceholder')}
         maxLength={trimMaxLength}
@@ -110,7 +113,7 @@ const CharacteristicsFields = ({
         value={values.gasolineTypeId}
         options={gasolineTypeOptions}
         loading={gasolineTypes.isLoading}
-        disabled={gasolineTypes.isLoading}
+        disabled={disabled || gasolineTypes.isLoading}
         onValueChange={(gasolineTypeId) => onValueChange('gasolineTypeId', gasolineTypeId)}
       />
       <Select
@@ -122,12 +125,13 @@ const CharacteristicsFields = ({
         value={values.carCategoryId}
         options={carCategories.options}
         loading={carCategories.isLoading}
-        disabled={carCategories.isLoading}
+        disabled={disabled || carCategories.isLoading}
         onValueChange={(carCategoryId) => onValueChange('carCategoryId', carCategoryId)}
       />
       <Select
         required
         name='cylinders'
+        disabled={disabled}
         error={errors.cylinders && t(errors.cylinders)}
         label={t('applications.fields.cylinders')}
         placeholder={t('applications.fields.cylindersPlaceholder')}
@@ -139,6 +143,7 @@ const CharacteristicsFields = ({
         <Select
           required
           name='engineVolume'
+          disabled={disabled}
           error={errors.engineVolume && t(errors.engineVolume)}
           label={t('applications.fields.engineVolume')}
           placeholder={t('applications.fields.engineVolumePlaceholder')}
@@ -149,6 +154,7 @@ const CharacteristicsFields = ({
         />
         <Switch
           name='isTurbo'
+          disabled={disabled}
           label={t('applications.fields.turbo')}
           checked={values.isTurbo}
           className='shrink-0'
@@ -161,6 +167,7 @@ const CharacteristicsFields = ({
           required
           id='mileage'
           name='mileage'
+          disabled={disabled}
           error={errors.mileage && t(errors.mileage)}
           inputMode='numeric'
           containerClassName='flex-1'
@@ -173,6 +180,7 @@ const CharacteristicsFields = ({
         <Select
           required
           name='mileageUnit'
+          disabled={disabled}
           error={errors.mileageUnit && t(errors.mileageUnit)}
           containerClassName='w-40 shrink-0'
           placeholder={t('applications.fields.mileageUnit')}
@@ -185,6 +193,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='steeringSide'
+        disabled={disabled}
         error={errors.steeringSide && t(errors.steeringSide)}
         label={t('applications.fields.steeringSide')}
         value={values.steeringSide}
@@ -194,6 +203,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='transmission'
+        disabled={disabled}
         error={errors.transmission && t(errors.transmission)}
         label={t('applications.fields.transmission')}
         value={values.transmission}
@@ -203,6 +213,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='driveType'
+        disabled={disabled}
         error={errors.driveType && t(errors.driveType)}
         label={t('applications.fields.driveType')}
         value={values.driveType}
@@ -212,6 +223,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='doorCount'
+        disabled={disabled}
         error={errors.doorCount && t(errors.doorCount)}
         label={t('applications.fields.doorCount')}
         value={values.doorCount}
@@ -220,6 +232,7 @@ const CharacteristicsFields = ({
       />
       <RadioGroup
         name='hasThirdRowSeats'
+        disabled={disabled}
         label={t('applications.fields.thirdRowSeats')}
         value={values.hasThirdRowSeats}
         options={translate(yesNoOptions)}
@@ -227,6 +240,7 @@ const CharacteristicsFields = ({
       />
       <RadioGroup
         name='hasCatalyst'
+        disabled={disabled}
         label={t('applications.fields.catalyst')}
         value={values.hasCatalyst}
         options={translate(yesNoOptions)}
@@ -235,6 +249,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='airbags'
+        disabled={disabled}
         error={errors.airbags && t(errors.airbags)}
         label={t('applications.fields.airbags')}
         value={values.airbags}
@@ -247,6 +262,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='exteriorColor'
+        disabled={disabled}
         error={errors.exteriorColor && t(errors.exteriorColor)}
         label={t('applications.fields.exteriorColor')}
         value={values.exteriorColor}
@@ -257,6 +273,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='interiorMaterial'
+        disabled={disabled}
         error={errors.interiorMaterial && t(errors.interiorMaterial)}
         label={t('applications.fields.interiorMaterial')}
         value={values.interiorMaterial}
@@ -269,6 +286,7 @@ const CharacteristicsFields = ({
       <RadioGroup
         required
         name='interiorColor'
+        disabled={disabled}
         error={errors.interiorColor && t(errors.interiorColor)}
         label={t('applications.fields.interiorColor')}
         value={values.interiorColor}
@@ -278,6 +296,7 @@ const CharacteristicsFields = ({
       />
       <CheckboxGroup
         name='features'
+        disabled={disabled}
         label={t('applications.fields.features')}
         values={values.features}
         options={vehicleFeatureOptions.map((option) => ({ ...option, label: t(option.label) }))}
@@ -287,6 +306,7 @@ const CharacteristicsFields = ({
       <Divider className='my-1 sm:col-span-2' />
       <TextArea
         name='comment'
+        disabled={disabled}
         label={t('applications.fields.comment')}
         placeholder={t('applications.fields.commentPlaceholder')}
         maxLength={commentMaxLength}

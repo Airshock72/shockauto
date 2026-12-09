@@ -4,7 +4,7 @@ import Switch from 'src/core/components/switchers/Switch.tsx'
 import WheelIcon from 'src/core/components/icons/WheelIcon.tsx'
 import type { LocationFieldsProps } from 'src/modules/applications/types'
 
-const LocationFields = ({ values, errors, locations, onValueChange }: LocationFieldsProps) => {
+const LocationFields = ({ values, errors, locations, disabled, onValueChange }: LocationFieldsProps) => {
   const { t } = useTranslation()
   const locationOptions = locations.options.map((option) => ({ ...option, group: option.group && t(option.group) }))
 
@@ -19,11 +19,12 @@ const LocationFields = ({ values, errors, locations, onValueChange }: LocationFi
         value={values.locationId}
         options={locationOptions}
         loading={locations.isLoading}
-        disabled={locations.isLoading}
+        disabled={disabled || locations.isLoading}
         onValueChange={(locationId) => onValueChange('locationId', locationId)}
       />
       <Switch
         name='isCustomsCleared'
+        disabled={disabled}
         label={t('applications.fields.customsCleared')}
         checked={values.isCustomsCleared}
         variant='plain'

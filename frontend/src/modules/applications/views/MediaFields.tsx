@@ -7,7 +7,7 @@ import YoutubeIcon from 'src/core/components/icons/YoutubeIcon.tsx'
 import { getYoutubeVideoId, maxPhotos, videoUrlMaxLength } from 'src/modules/applications/helpers'
 import type { MediaFieldsProps } from 'src/modules/applications/types'
 
-const MediaFields = ({ values, errors, onValueChange }: MediaFieldsProps) => {
+const MediaFields = ({ values, errors, disabled, onValueChange }: MediaFieldsProps) => {
   const { t } = useTranslation()
   const videoUrl = values.videoUrl.trim()
   const videoId = getYoutubeVideoId(videoUrl)
@@ -35,6 +35,7 @@ const MediaFields = ({ values, errors, onValueChange }: MediaFieldsProps) => {
         <TextInput
           id='videoUrl'
           name='videoUrl'
+          disabled={disabled}
           type='url'
           inputMode='url'
           leftIcon={<Link2 />}
@@ -66,6 +67,7 @@ const MediaFields = ({ values, errors, onValueChange }: MediaFieldsProps) => {
       <FileDropzone
         required
         name='photos'
+        disabled={disabled}
         error={errors.photos && t(errors.photos)}
         label={t('applications.fields.photos')}
         value={values.photos}
