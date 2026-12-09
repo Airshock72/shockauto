@@ -319,6 +319,22 @@ namespace ShockAuto.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Currency");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "GEL",
+                            Country = "Georgia",
+                            Name = "Georgian Lari"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "USD",
+                            Country = "United States",
+                            Name = "US Dollar"
+                        });
                 });
 
             modelBuilder.Entity("ShockAuto.Domain.Entities.ExchangeRate", b =>

@@ -54,4 +54,25 @@ public class CloudinaryService : IFileStorageService
         DeletionResult result = await _cloudinary.DestroyAsync(new DeletionParams(publicId));
         return result.Result == "ok";
     }
+
+    public async Task<IReadOnlyList<string>> DeleteRangeAsync(IReadOnlyCollection<string> publicIds, CancellationToken cancellationToken = default)
+    {
+        if (publicIds.Count == 0)
+            return [];
+
+        DelResParams deleteParams = new()
+        {
+            PublicIds = publicIds.ToList(),
+            ResourceType = ResourceType.Image
+        };
+
+        DelResResult result = await _cloudinary.DeleteResourcesAsync(deleteParams, cancellationToken);
+        if (result.Error is not null)
+            throw new InvalidOperationException($"Cloudinary delete failed: {result.Error.Message}");
+
+        // Cloudinary reports "deleted" or "not_found" per public id; both mean the file no longer exists.
+        return publicIds
+            .Where(publicId => !result.Deleted.TryGetValue(publicId, out string? status) || status is not ("deleted" or "not_found"))
+            .ToList();
+    }
 }

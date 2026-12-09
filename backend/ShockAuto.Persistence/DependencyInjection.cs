@@ -29,6 +29,9 @@ public static class DependencyInjection
 
         services.AddScoped<IExchangeRateRepository, ExchangeRateRepository>();
 
+        services.AddScoped<IApplicationRepository, ApplicationRepository>();
+        services.AddScoped<ICurrencyRepository, CurrencyRepository>();
+
         return services;
     }
 }

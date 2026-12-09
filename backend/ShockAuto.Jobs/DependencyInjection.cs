@@ -6,6 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using ShockAuto.Application.Interfaces.Services;
 using ShockAuto.Jobs.Dashboard;
 using ShockAuto.Jobs.Options;
 
@@ -29,6 +30,7 @@ public static class DependencyInjection
         services.AddHangfireServer();
 
         services.AddTransient(typeof(JobDispatcher<>));
+        services.AddTransient<IBackgroundJobScheduler, HangfireJobScheduler>();
         return services;
     }
 
