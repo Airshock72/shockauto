@@ -54,7 +54,7 @@ public class Application : AuditableEntity
     public bool? HasSunroof { get; set; }                          // ლუქი
     public bool? HasHeatedSeats { get; set; }                     // სავარძლის გათბობა
     public bool? HasSeatMemory { get; set; }                      // სავარძლის მეხსიერება
-    public bool? HasAbs{ get; set; }                              // ABS
+    public bool? HasAbs { get; set; }                              // ABS
     public bool? HasTractionControl { get; set; }                 // მოცურების საწინააღმდეგო სისტემა
     public bool? HasCentralLocking { get; set; }                  // ცენტრალური საკეტი
     public bool? HasAlarm { get; set; }                            // სიგნალიზაცია
@@ -89,6 +89,8 @@ public class Application : AuditableEntity
     public virtual User User { get; set; } = null!;
 
     public required string MobilePhone { get; set; }
+
+    public required ApplicationStatus Status { get; set; }
 
     public bool IsDeleted { get; set; } = false;
 }

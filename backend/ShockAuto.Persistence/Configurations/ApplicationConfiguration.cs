@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using ShockAuto.Domain.Enums;
 using ShockAuto.Persistence.Extension;
 using ApplicationEntity = ShockAuto.Domain.Entities.Application;
 
@@ -19,6 +20,7 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<ApplicationEnti
         builder.Property(x => x.ExteriorColor).HasEnumStringConversion().HasMaxLength(32);
         builder.Property(x => x.InteriorColor).HasEnumStringConversion().HasMaxLength(32);
         builder.Property(x => x.InteriorMaterial).HasEnumStringConversion().HasMaxLength(32);
+        builder.Property(x => x.Status).HasEnumStringConversion().HasMaxLength(32);
 
         builder.Property(x => x.TrimLevel).HasMaxLength(64);
         builder.Property(x => x.EngineDisplacement).HasPrecision(3, 1);
@@ -37,5 +39,8 @@ public class ApplicationConfiguration : IEntityTypeConfiguration<ApplicationEnti
             .WithOne(x => x.Application)
             .HasForeignKey(x => x.ApplicationId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        string statusConstraint = ConstraintBuilder.BuildEnumInConstraint<ApplicationStatus>(nameof(ApplicationEntity.Status));
+        builder.ToTable(tb => tb.HasCheckConstraint("CK_Applications_Status", statusConstraint));
     }
 }

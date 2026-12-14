@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using ShockAuto.Api.Extensions;
 using ShockAuto.Application.Common;
 using ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
+using ShockAuto.Application.Features.ApplicationHandlers.GetApplications;
 
 namespace ShockAuto.Api.Controllers;
 
@@ -19,6 +20,18 @@ public class ApplicationController : ControllerBase
     public ApplicationController(ISender sender)
     {
         _sender = sender;
+    }
+
+    [HttpGet]
+    [ProducesResponseType(typeof(GetApplicationsResponse[]), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    {
+        GetApplicationsQuery query = new();
+        User.SetClaims(query);
+
+        Result result = await _sender.Send(query, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
     }
 
     [HttpPost]

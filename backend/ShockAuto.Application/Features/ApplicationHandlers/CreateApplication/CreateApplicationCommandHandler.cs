@@ -6,6 +6,7 @@ using ShockAuto.Application.Interfaces.Repositories;
 using ShockAuto.Application.Interfaces.Repositories.Common;
 using ShockAuto.Application.Interfaces.Services;
 using ShockAuto.Domain.Entities;
+using ShockAuto.Domain.Enums;
 using ApplicationEntity = ShockAuto.Domain.Entities.Application;
 
 namespace ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
@@ -126,7 +127,9 @@ public class CreateApplicationCommandHandler : IRequestHandler<CreateApplication
                 CurrencyId = request.CurrencyId,
                 IsPriceNegotiable = request.IsPriceNegotiable,
 
-                MobilePhone = request.MobilePhone
+                MobilePhone = request.MobilePhone,
+
+                Status = ApplicationStatus.Active
             };
 
             await _applicationRepository.Add(application, cancellationToken);

@@ -219,6 +219,11 @@ namespace ShockAuto.Persistence.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
                     b.Property<string>("TransmissionType")
                         .IsRequired()
                         .HasMaxLength(32)
@@ -256,7 +261,10 @@ namespace ShockAuto.Persistence.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Applications");
+                    b.ToTable("Applications", t =>
+                        {
+                            t.HasCheckConstraint("CK_Applications_Status", "[Status] IN ('Active', 'Expired', 'Disabled', 'Blocked')");
+                        });
                 });
 
             modelBuilder.Entity("ShockAuto.Domain.Entities.ApplicationImage", b =>
