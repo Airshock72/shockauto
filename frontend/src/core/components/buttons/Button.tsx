@@ -18,6 +18,7 @@ const buttonVariants = cva(
         outline: 'border border-input bg-card text-foreground shadow-soft hover:border-primary/40 hover:bg-accent/50 [--shimmer-color:color-mix(in_oklch,var(--primary)_22%,transparent)]',
         ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground',
         destructive: 'bg-destructive text-destructive-foreground shadow-soft hover:bg-destructive/90',
+        warning: 'bg-warning text-warning-foreground shadow-soft hover:bg-warning/90',
         link: 'text-primary underline-offset-4 hover:underline'
       },
       size: {

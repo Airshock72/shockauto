@@ -108,6 +108,13 @@ export interface CreateApplicationData {
 
 export type ApplicationStatus = 'Active' | 'Expired' | 'Disabled' | 'Blocked'
 
+export type ApplicationStatusAction = 'Disable' | 'Block'
+
+export interface ChangeApplicationStatusParams {
+    readonly id: GUID
+    readonly action: ApplicationStatusAction
+}
+
 export type Fuel = 'Gasoline' | 'Diesel' | 'Electric' | 'Hybrid' | 'PlugInHybrid' | 'Lpg' | 'Cng' | 'Hydrogen'
 
 export interface ApplicationListItem {
@@ -132,7 +139,7 @@ export interface ApplicationListItem {
     readonly locationNameEn: string
     readonly isCustomsCleared: boolean | null
 
-    readonly imageUrl: string | null
+    readonly imageUrls: Array<string>
 
     readonly price: number
     readonly currencyCode: string

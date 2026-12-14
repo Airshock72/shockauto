@@ -26,7 +26,7 @@ export const parseApplications = (response: GlobalResponse): ApplicationsData =>
         locationNameKa: application.locationNameKa ?? '',
         locationNameEn: application.locationNameEn ?? '',
         isCustomsCleared: application.isCustomsCleared ?? null,
-        imageUrl: application.imageUrl ?? null,
+        imageUrls: application.imageUrls ?? [],
         price: application.price ?? 0,
         currencyCode: application.currencyCode ?? '',
         isPriceNegotiable: application.isPriceNegotiable ?? null,

@@ -8,11 +8,27 @@ import { getCardRevealDelay, skeletonCardCount } from 'src/modules/applications/
 import ApplicationCard from 'src/modules/applications/views/ApplicationCard.tsx'
 import ApplicationCardSkeleton from 'src/modules/applications/views/ApplicationCardSkeleton.tsx'
 import StatusTabs from 'src/modules/applications/views/StatusTabs.tsx'
+import StatusActionAlert from 'src/modules/applications/views/StatusActionAlert.tsx'
 
 const MyApplications = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { applications, isLoading, statusTabs, activeStatus, setActiveStatus, getCurrency, setCurrency } = useMyApplications()
+  const {
+    applications,
+    isLoading,
+    statusTabs,
+    activeStatus,
+    setActiveStatus,
+    getCurrency,
+    setCurrency,
+    statusChange,
+    isStatusAlertOpen,
+    isChangingStatus,
+    openStatusAlert,
+    closeStatusAlert,
+    clearStatusChange,
+    confirmStatusChange
+  } = useMyApplications()
   const isEmpty = !isLoading && applications.length === 0
 
   const goToCreate = () => navigate('/applications/create')
@@ -71,6 +87,7 @@ const MyApplications = () => {
                     application={application}
                     currency={getCurrency(application)}
                     onCurrencyChange={setCurrency}
+                    onStatusAction={openStatusAlert}
                     style={{ animationDelay: getCardRevealDelay(index) }}
                   />
                 </li>
@@ -79,6 +96,15 @@ const MyApplications = () => {
           )}
         </div>
       </Card>
+
+      <StatusActionAlert
+        statusChange={statusChange}
+        isOpen={isStatusAlertOpen}
+        loading={isChangingStatus}
+        onConfirm={confirmStatusChange}
+        onClose={closeStatusAlert}
+        onAfterClose={clearStatusChange}
+      />
     </main>
   )
 }

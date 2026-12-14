@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 import type { SegmentedSwitchOption } from 'src/core/types/switch.ts'
-import type { ComponentProps, ComponentType, ReactNode, RefObject } from 'react'
+import type { ComponentProps, ComponentType, KeyboardEvent, PointerEvent, ReactNode, RefObject } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import type { Manufacturers } from 'src/modules/lists/manufacturers/types'
 import type { Models } from 'src/modules/lists/models/types'
@@ -345,6 +345,16 @@ export enum ApplicationStatus {
   Blocked = 'Blocked'
 }
 
+export enum ApplicationStatusAction {
+  Disable = 'Disable',
+  Block = 'Block'
+}
+
+export interface StatusChange {
+  readonly id: string
+  readonly action: ApplicationStatusAction
+}
+
 export interface ApplicationCardSpec {
   readonly key: string
   readonly icon: SpecIcon
@@ -358,7 +368,7 @@ export interface ApplicationCardItem {
   readonly status: ApplicationStatus
   readonly category: ApplicationCategory
   readonly title: string
-  readonly imageUrl: string | null
+  readonly imageUrls: Array<string>
   readonly year: number
   readonly dealType: string
   readonly specs: Array<ApplicationCardSpec>
@@ -371,6 +381,7 @@ export interface ApplicationCardProps extends ComponentProps<'article'> {
   readonly application: ApplicationCardItem
   readonly currency: Currency
   readonly onCurrencyChange: (id: string, currency: Currency) => void
+  readonly onStatusAction: (id: string, action: ApplicationStatusAction) => void
 }
 
 export interface ApplicationCardHandle {
@@ -378,7 +389,7 @@ export interface ApplicationCardHandle {
   readonly id: string
   readonly status: ApplicationStatus
   readonly title: string
-  readonly imageUrl: string | null
+  readonly imageUrls: Array<string>
   readonly year: number
   readonly dealType: string
   readonly specs: Array<ApplicationCardSpec>
@@ -388,6 +399,32 @@ export interface ApplicationCardHandle {
   readonly isConvertible: boolean
   readonly hasPrice: boolean
   readonly currencySwitchOptions: Array<SegmentedSwitchOption<Currency>>
+  readonly canDisable: boolean
+  readonly canBlock: boolean
+}
+
+export interface ApplicationImageGalleryProps {
+  readonly images: Array<string>
+  readonly alt: string
+  readonly className?: string
+}
+
+export interface ApplicationImageGallery {
+  readonly t: TFunction
+  readonly containerRef: RefObject<HTMLDivElement | null>
+  readonly activeIndex: number
+  readonly dragOffset: number
+  readonly isDragging: boolean
+  readonly hasMultiple: boolean
+  readonly isFirst: boolean
+  readonly isLast: boolean
+  readonly goTo: (index: number) => void
+  readonly goPrevious: () => void
+  readonly goNext: () => void
+  readonly handlePointerDown: (event: PointerEvent<HTMLDivElement>) => void
+  readonly handlePointerMove: (event: PointerEvent<HTMLDivElement>) => void
+  readonly handlePointerUp: (event: PointerEvent<HTMLDivElement>) => void
+  readonly handleKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void
 }
 
 export interface ApplicationStatusBadgeProps {
@@ -424,4 +461,20 @@ export interface MyApplications {
   readonly setActiveStatus: (status: ApplicationStatus) => void
   readonly getCurrency: (application: ApplicationCardItem) => Currency
   readonly setCurrency: (id: string, currency: Currency) => void
+  readonly statusChange: StatusChange | null
+  readonly isStatusAlertOpen: boolean
+  readonly isChangingStatus: boolean
+  readonly openStatusAlert: (id: string, action: ApplicationStatusAction) => void
+  readonly closeStatusAlert: () => void
+  readonly clearStatusChange: () => void
+  readonly confirmStatusChange: () => Promise<void>
+}
+
+export interface StatusActionAlertProps {
+  readonly statusChange: StatusChange | null
+  readonly isOpen: boolean
+  readonly loading: boolean
+  readonly onConfirm: () => void
+  readonly onClose: () => void
+  readonly onAfterClose: () => void
 }

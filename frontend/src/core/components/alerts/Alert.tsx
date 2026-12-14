@@ -11,7 +11,8 @@ const alertIconVariants = cva(
     variants: {
       tone: {
         default: 'bg-primary/15 text-primary shadow-[0_0_28px_-4px_var(--primary)]',
-        destructive: 'bg-destructive/15 text-destructive shadow-[0_0_28px_-4px_var(--destructive)]'
+        destructive: 'bg-destructive/15 text-destructive shadow-[0_0_28px_-4px_var(--destructive)]',
+        warning: 'bg-warning/15 text-warning shadow-[0_0_28px_-4px_var(--warning)]'
       }
     },
     defaultVariants: {
@@ -24,7 +25,8 @@ const alertRingVariants = cva('pointer-events-none absolute inset-0 rounded-full
   variants: {
     tone: {
       default: 'border-primary/50',
-      destructive: 'border-destructive/50'
+      destructive: 'border-destructive/50',
+      warning: 'border-warning/50'
     }
   },
   defaultVariants: {
@@ -36,13 +38,40 @@ const alertGlowVariants = cva('pointer-events-none absolute -top-28 left-1/2 siz
   variants: {
     tone: {
       default: 'bg-primary/20',
-      destructive: 'bg-destructive/20'
+      destructive: 'bg-destructive/20',
+      warning: 'bg-warning/20'
     }
   },
   defaultVariants: {
     tone: 'default'
   }
 })
+
+type AlertTone = NonNullable<VariantProps<typeof alertIconVariants>['tone']>
+
+const alertPanelShadows: Record<AlertTone, string> = {
+  default: 'shadow-[0_2px_4px_oklch(0_0_0/0.05),0_24px_64px_-16px_var(--glow)]',
+  destructive: 'shadow-[0_2px_4px_oklch(0_0_0/0.05),0_24px_64px_-16px_color-mix(in_oklch,var(--destructive)_45%,transparent)]',
+  warning: 'shadow-[0_2px_4px_oklch(0_0_0/0.05),0_24px_64px_-16px_color-mix(in_oklch,var(--warning)_45%,transparent)]'
+}
+
+const alertDividerColors: Record<AlertTone, string> = {
+  default: 'via-neon/40',
+  destructive: 'via-destructive/40',
+  warning: 'via-warning/40'
+}
+
+const alertConfirmVariants: Record<AlertTone, 'primary' | 'destructive' | 'warning'> = {
+  default: 'primary',
+  destructive: 'destructive',
+  warning: 'warning'
+}
+
+const alertConfirmClassNames: Record<AlertTone, string | undefined> = {
+  default: undefined,
+  destructive: 'hover:shadow-[0_8px_32px_-8px_var(--destructive)]',
+  warning: 'hover:shadow-[0_8px_32px_-8px_var(--warning)]'
+}
 
 interface AlertProps extends VariantProps<typeof alertIconVariants> {
   readonly isOpen: boolean
@@ -62,7 +91,7 @@ const Alert = ({
   title,
   description,
   icon: Icon = CircleAlert,
-  tone,
+  tone = 'default',
   confirmText,
   cancelText,
   loading = false,
@@ -100,9 +129,7 @@ const Alert = ({
         onAnimationEnd={handleAnimationEnd}
         className={cn(
           'modal-panel relative w-full max-w-md overflow-hidden rounded-2xl border bg-card/90 p-6 text-center text-card-foreground outline-none backdrop-blur-xl sm:p-8',
-          tone === 'destructive'
-            ? 'shadow-[0_2px_4px_oklch(0_0_0/0.05),0_24px_64px_-16px_color-mix(in_oklch,var(--destructive)_45%,transparent)]'
-            : 'shadow-[0_2px_4px_oklch(0_0_0/0.05),0_24px_64px_-16px_var(--glow)]'
+          alertPanelShadows[tone ?? 'default']
         )}
       >
         <span aria-hidden='true' className={alertGlowVariants({ tone })} />
@@ -124,7 +151,7 @@ const Alert = ({
           aria-hidden='true'
           className={cn(
             'relative my-6 h-px bg-linear-to-r from-transparent to-transparent',
-            tone === 'destructive' ? 'via-destructive/40' : 'via-neon/40'
+            alertDividerColors[tone ?? 'default']
           )}
         />
 
@@ -133,11 +160,11 @@ const Alert = ({
             {cancelText}
           </Button>
           <Button
-            variant={tone === 'destructive' ? 'destructive' : 'primary'}
+            variant={alertConfirmVariants[tone ?? 'default']}
             fullWidth
             loading={loading}
             onClick={onConfirm}
-            className={tone === 'destructive' ? 'hover:shadow-[0_8px_32px_-8px_var(--destructive)]' : undefined}
+            className={alertConfirmClassNames[tone ?? 'default']}
           >
             {confirmText}
           </Button>

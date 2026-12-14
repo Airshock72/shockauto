@@ -1,17 +1,27 @@
 import { cn } from 'src/core/lib/utils'
 import TruncatedText from 'src/core/components/tooltips/TruncatedText.tsx'
 import SegmentedSwitch from 'src/core/components/switchers/SegmentedSwitch.tsx'
+import Button from 'src/core/components/buttons/Button.tsx'
 import useApplicationCard from 'src/modules/applications/hooks/useApplicationCard.ts'
+import {
+  statusActionButtonClassNames,
+  statusActionIconClassNames,
+  statusActionIcons,
+  statusActionTranslations,
+  statusLabels,
+  statusTagClassNames
+} from 'src/modules/applications/helpers/myApplications.ts'
+import ApplicationImageGallery from 'src/modules/applications/views/ApplicationImageGallery.tsx'
 import ApplicationStatusBadge from 'src/modules/applications/views/ApplicationStatusBadge.tsx'
-import type { ApplicationCardProps } from 'src/modules/applications/types'
+import { type ApplicationCardProps, ApplicationStatusAction } from 'src/modules/applications/types'
 
-const ApplicationCard = ({ application, currency, onCurrencyChange, className, ...props }: ApplicationCardProps) => {
+const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusAction, className, ...props }: ApplicationCardProps) => {
   const {
     t,
     id,
     status,
     title,
-    imageUrl,
+    imageUrls,
     year,
     dealType,
     specs,
@@ -20,8 +30,15 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, className, .
     price,
     isConvertible,
     hasPrice,
-    currencySwitchOptions
+    currencySwitchOptions,
+    canDisable,
+    canBlock
   } = useApplicationCard(application, currency)
+  const statusTagClassName = statusTagClassNames[status]
+  const statusActions = [
+    { action: ApplicationStatusAction.Disable, icon: statusActionIcons[ApplicationStatusAction.Disable], isEnabled: canDisable },
+    { action: ApplicationStatusAction.Block, icon: statusActionIcons[ApplicationStatusAction.Block], isEnabled: canBlock }
+  ]
 
   return (
     <article
@@ -33,23 +50,26 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, className, .
       {...props}
     >
       <div className='relative aspect-video shrink-0 overflow-hidden bg-muted md:aspect-auto md:min-h-52 md:w-72'>
-        {imageUrl
-          ? (
-            <img
-              src={imageUrl}
-              alt={title}
-              loading='lazy'
-              className='absolute inset-0 size-full object-cover transition-transform duration-500 ease-fluid group-hover:scale-105'
-            />
-          )
+        {imageUrls.length > 0
+          ? <ApplicationImageGallery images={imageUrls} alt={title} className='absolute inset-0' />
           : (
             <div className='absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary/15 via-transparent to-neon/15'>
               <PlaceholderIcon aria-hidden='true' strokeWidth={1.25} className='size-16 text-primary/60' />
             </div>
           )}
-        <span className='absolute top-2.5 left-2.5 rounded-full bg-primary/90 px-2.5 py-0.5 text-2xs font-medium text-primary-foreground shadow-soft backdrop-blur'>
-          {dealType}
-        </span>
+        <div className='pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5'>
+          <span className='rounded-full bg-primary/90 px-2.5 py-0.5 text-2xs font-medium text-primary-foreground shadow-soft backdrop-blur'>
+            {dealType}
+          </span>
+          {statusTagClassName && (
+            <span
+              key={status}
+              className={cn('animate-fade-in rounded-full px-2.5 py-0.5 text-2xs font-medium shadow-soft backdrop-blur', statusTagClassName)}
+            >
+              {t(statusLabels[status])}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className='flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5'>
@@ -85,25 +105,55 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, className, .
         </dl>
       </div>
 
-      <div className='flex shrink-0 flex-row items-center justify-between gap-4 border-t bg-muted/20 p-4 sm:p-5 md:w-60 md:flex-col md:items-stretch md:justify-center md:border-t-0 md:border-l'>
-        <div className='min-w-0 space-y-1'>
-          <p className='text-2xs font-medium tracking-futuristic text-muted-foreground uppercase'>{t('applications.myApplications.price')}</p>
-          <p key={price} className='animate-fade-in text-xl font-bold text-gradient'>
-            {price ?? t('applications.myApplications.negotiable')}
-          </p>
-          {hasPrice && isPriceNegotiable && (
-            <p className='text-2xs text-muted-foreground'>{t('applications.myApplications.negotiable')}</p>
-          )}
+      <div className='flex shrink-0 flex-col gap-4 border-t bg-muted/20 p-4 sm:p-5 md:w-60 md:justify-center md:border-t-0 md:border-l'>
+        <div className='flex flex-row items-center justify-between gap-4 md:flex-col md:items-stretch'>
+          <div className='min-w-0 space-y-1'>
+            <p className='text-2xs font-medium tracking-futuristic text-muted-foreground uppercase'>{t('applications.myApplications.price')}</p>
+            <p key={price} className='animate-fade-in text-xl font-bold text-gradient'>
+              {price ?? t('applications.myApplications.negotiable')}
+            </p>
+            {hasPrice && isPriceNegotiable && (
+              <p className='text-2xs text-muted-foreground'>{t('applications.myApplications.negotiable')}</p>
+            )}
+          </div>
+          <SegmentedSwitch
+            name={`currency-${id}`}
+            label={t('applications.fields.currency')}
+            value={currency}
+            options={currencySwitchOptions}
+            disabled={!isConvertible}
+            className='h-9 short:h-9'
+            onValueChange={(value) => onCurrencyChange(id, value)}
+          />
         </div>
-        <SegmentedSwitch
-          name={`currency-${id}`}
-          label={t('applications.fields.currency')}
-          value={currency}
-          options={currencySwitchOptions}
-          disabled={!isConvertible}
-          className='h-9 short:h-9'
-          onValueChange={(value) => onCurrencyChange(id, value)}
-        />
+        <div aria-hidden='true' className='h-px bg-linear-to-r from-transparent via-border to-transparent' />
+        <div className='grid grid-cols-1 gap-2 xs:grid-cols-2 md:grid-cols-1'>
+          {statusActions.map(({ action, icon: Icon, isEnabled }) => (
+            <Button
+              key={action}
+              variant='ghost'
+              size='sm'
+              disabled={!isEnabled}
+              className={cn(
+                'group/action h-10 w-full justify-start gap-3 border px-2 [&_svg]:size-3.5',
+                statusActionButtonClassNames[action]
+              )}
+              leftIcon={(
+                <span
+                  className={cn(
+                    'flex size-6 shrink-0 items-center justify-center rounded-md transition-[color,box-shadow] duration-200 ease-fluid',
+                    statusActionIconClassNames[action]
+                  )}
+                >
+                  <Icon aria-hidden='true' />
+                </span>
+              )}
+              onClick={() => onStatusAction(id, action)}
+            >
+              <span className='truncate'>{t(`${statusActionTranslations[action]}.label`)}</span>
+            </Button>
+          ))}
+        </div>
       </div>
     </article>
   )

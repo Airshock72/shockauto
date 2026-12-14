@@ -7,7 +7,9 @@
     "close": "Close",
     "changeLanguage": "Change language",
     "backToTop": "Back to top",
-    "goBack": "Go back"
+    "goBack": "Go back",
+    "yes": "Yes",
+    "no": "No"
   },
   "fileDropzone": {
     "dropHere": "Release to upload",
@@ -312,7 +314,28 @@
       "price": "Price",
       "location": "Location",
       "driveTrain": "Drive",
-      "dateCreated": "Published"
+      "dateCreated": "Published",
+      "gallery": {
+        "label": "Listing photos",
+        "previous": "Previous photo",
+        "next": "Next photo",
+        "showImage": "Show photo {{index}}",
+        "counter": "{{current}} / {{total}}"
+      },
+      "actions": {
+        "disable": {
+          "label": "Disable",
+          "alertTitle": "Disable listing",
+          "alertDescription": "Are you sure you want to disable this listing?",
+          "success": "Listing disabled successfully"
+        },
+        "block": {
+          "label": "Block",
+          "alertTitle": "Block listing",
+          "alertDescription": "Are you sure you want to block this listing?",
+          "success": "Listing blocked successfully"
+        }
+      }
     },
     "statuses": {
       "active": "Active",
@@ -327,7 +350,8 @@
     "network": "Could not connect to the server, please check your internet connection",
     "authExpired": "Please sign in again",
     "invalidCredentials": "The provided credentials are incorrect, please check them and try again",
-    "accountDisabled": "This account has been deleted or deactivated. Please contact administrator for assistance"
+    "accountDisabled": "This account has been deleted or deactivated. Please contact administrator for assistance",
+    "applicationNotFound": "The listing could not be found"
   },
   "notFound": {
     "title": "Page Not Found",

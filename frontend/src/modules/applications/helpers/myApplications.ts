@@ -4,6 +4,7 @@ import type { TFunction } from 'i18next'
 import type {
   ApplicationListItem,
   ApplicationStatus as ApplicationStatusParam,
+  ApplicationStatusAction as ApplicationStatusActionParam,
   DriveTrain,
   ExteriorColor,
   Transmission,
@@ -17,6 +18,7 @@ import {
   type ApplicationCardItem,
   type ApplicationCardSpec,
   ApplicationStatus,
+  ApplicationStatusAction,
   Currency,
   type StatusTabOption,
   type VehicleColor
@@ -32,6 +34,16 @@ const isoDateLength = 10
 
 const maxStaggeredCards = 12
 
+export const galleryDragStartPx = 6
+
+export const galleryEdgeResistance = 0.3
+
+export const gallerySwipeThresholdRatio = 0.18
+
+export const galleryMaxSwipeThresholdPx = 80
+
+export const galleryMaxDots = 8
+
 export const getCardRevealDelay = (index: number): string =>
   `${Math.min(index, maxStaggeredCards - 1) * cardRevealStepMs}ms`
 
@@ -40,6 +52,42 @@ export const applicationStatuses: Record<ApplicationStatusParam, ApplicationStat
   Expired: ApplicationStatus.Expired,
   Disabled: ApplicationStatus.Disabled,
   Blocked: ApplicationStatus.Blocked
+}
+
+export const statusActionParams: Record<ApplicationStatusAction, ApplicationStatusActionParam> = {
+  [ApplicationStatusAction.Disable]: 'Disable',
+  [ApplicationStatusAction.Block]: 'Block'
+}
+
+export const statusActionResults: Record<ApplicationStatusAction, ApplicationStatusParam> = {
+  [ApplicationStatusAction.Disable]: 'Disabled',
+  [ApplicationStatusAction.Block]: 'Blocked'
+}
+
+export const statusActionIcons: Record<ApplicationStatusAction, LucideIcon> = {
+  [ApplicationStatusAction.Disable]: PowerOff,
+  [ApplicationStatusAction.Block]: Ban
+}
+
+export const statusActionTranslations: Record<ApplicationStatusAction, string> = {
+  [ApplicationStatusAction.Disable]: 'applications.myApplications.actions.disable',
+  [ApplicationStatusAction.Block]: 'applications.myApplications.actions.block'
+}
+
+export const statusActionButtonClassNames: Record<ApplicationStatusAction, string> = {
+  [ApplicationStatusAction.Disable]: 'border-warning/25 bg-warning/5 text-warning hover:border-warning/50 hover:bg-warning/10 hover:text-warning',
+  [ApplicationStatusAction.Block]: 'border-destructive/25 bg-destructive/5 text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive'
+}
+
+export const statusActionIconClassNames: Record<ApplicationStatusAction, string> = {
+  [ApplicationStatusAction.Disable]: 'bg-warning/15 text-warning group-hover/action:shadow-[0_0_12px_-3px_var(--warning)]',
+  [ApplicationStatusAction.Block]: 'bg-destructive/15 text-destructive group-hover/action:shadow-[0_0_12px_-3px_var(--destructive)]'
+}
+
+export const statusTagClassNames: Partial<Record<ApplicationStatus, string>> = {
+  [ApplicationStatus.Expired]: 'bg-warning/90 text-warning-foreground',
+  [ApplicationStatus.Disabled]: 'bg-warning/90 text-warning-foreground',
+  [ApplicationStatus.Blocked]: 'bg-destructive/90 text-destructive-foreground'
 }
 
 export const statusLabels: Record<ApplicationStatus, string> = {
@@ -188,7 +236,7 @@ export const transformApplicationToCardItem = (
     status: applicationStatuses[application.status],
     category: applicationCategories[application.category],
     title: [application.manufacturerName, application.modelName].filter(Boolean).join(' '),
-    imageUrl: application.imageUrl,
+    imageUrls: application.imageUrls,
     year: application.year,
     dealType: t(application.isForSale ? 'applications.myApplications.forSale' : 'applications.myApplications.forRent'),
     specs: getSpecs(application, language, t),
