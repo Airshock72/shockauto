@@ -16,7 +16,7 @@ internal class ApplicationRepository(AppDbContext context) : BaseRepository<Appl
             .Include(a => a.Model)
             .Include(a => a.Location)
             .Include(a => a.Currency)
-            .Include(a => a.Images.Where(i => i.Order == 0))
+            .Include(a => a.Images.OrderBy(i => i.Order))
             .OrderByDescending(a => a.DateCreated)
             .ToListAsync(cancellationToken);
     }

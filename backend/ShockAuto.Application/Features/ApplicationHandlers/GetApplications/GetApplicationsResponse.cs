@@ -25,7 +25,7 @@ public record GetApplicationsResponse
     public required string LocationNameEn { get; init; }
     public bool? IsCustomsCleared { get; init; }
 
-    public string? ImageUrl { get; init; }
+    public required string[] ImageUrls { get; init; }
 
     public required decimal Price { get; init; }
     public required string CurrencyCode { get; init; }

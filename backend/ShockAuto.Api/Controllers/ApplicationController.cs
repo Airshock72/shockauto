@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShockAuto.Api.Extensions;
 using ShockAuto.Application.Common;
+using ShockAuto.Application.Features.ApplicationHandlers.ChangeApplicationStatus;
 using ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplications;
 
@@ -40,6 +41,19 @@ public class ApplicationController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Create(CreateApplicationCommand command, CancellationToken cancellationToken)
+    {
+        User.SetClaims(command);
+
+        Result result = await _sender.Send(command, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
+    [HttpPut("ChangeStatus")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ChangeStatus(ChangeApplicationStatusCommand command, CancellationToken cancellationToken)
     {
         User.SetClaims(command);
 

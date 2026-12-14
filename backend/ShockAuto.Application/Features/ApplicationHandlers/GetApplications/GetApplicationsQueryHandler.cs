@@ -48,7 +48,10 @@ public class GetApplicationsQueryHandler : IRequestHandler<GetApplicationsQuery,
         LocationNameEn = application.Location.NameEn,
         IsCustomsCleared = application.IsCustomsCleared,
 
-        ImageUrl = application.Images.MinBy(image => image.Order)?.Url,
+        ImageUrls = application.Images
+            .OrderBy(image => image.Order)
+            .Select(image => image.Url)
+            .ToArray(),
 
         Price = application.Price,
         CurrencyCode = application.Currency.Code,
