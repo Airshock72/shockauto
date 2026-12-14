@@ -3,6 +3,11 @@ import type { RouteType } from 'src/api/core'
 
 const routes: Array<RouteType> = [
   {
+    path: '/applications',
+    isPublic: false,
+    element: lazy(() => import('src/modules/applications/views/MyApplications.tsx'))
+  },
+  {
     path: '/applications/create',
     isPublic: false,
     element: lazy(() => import('src/modules/applications/views/CreateOrEditApplication.tsx'))

@@ -296,6 +296,29 @@
       "burgundy": "Burgundy",
       "skyBlue": "Sky blue",
       "brown": "Brown"
+    },
+    "myApplications": {
+      "title": "My listings",
+      "subtitle": "All the listings you have published",
+      "count_one": "{{count}} listing",
+      "count_other": "{{count}} listings",
+      "create": "Add listing",
+      "empty": "You have no listings yet",
+      "emptyDescription": "Publish your first listing and it will appear here",
+      "forSale": "For sale",
+      "forRent": "For rent",
+      "negotiable": "Negotiable",
+      "statusLabel": "Listing status",
+      "price": "Price",
+      "location": "Location",
+      "driveTrain": "Drive",
+      "dateCreated": "Published"
+    },
+    "statuses": {
+      "active": "Active",
+      "expired": "Expired",
+      "disabled": "Disabled",
+      "blocked": "Blocked"
     }
   },
   "errors": {

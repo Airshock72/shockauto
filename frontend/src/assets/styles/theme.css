@@ -88,6 +88,12 @@
   --animate-shake: shake 0.45s var(--ease-snappy) both;
   --animate-ring-burst: ring-burst 0.9s var(--ease-fluid) both;
   --animate-wheel-roll-in: wheel-roll-in 0.5s var(--ease-spring) both;
+  --animate-wave: wave 2.8s linear infinite;
+
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 
   @keyframes wheel-roll-in {
     from { opacity: 0; scale: 0.5; rotate: -180deg; }

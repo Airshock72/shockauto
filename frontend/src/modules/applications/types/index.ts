@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next'
+import type { SegmentedSwitchOption } from 'src/core/types/switch.ts'
 import type { ComponentProps, ComponentType, ReactNode, RefObject } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import type { Manufacturers } from 'src/modules/lists/manufacturers/types'
@@ -334,4 +336,92 @@ export interface ExpandableSectionProps {
   readonly isActive: boolean
   readonly onToggle: (step: ApplicationStep) => void
   readonly children?: ReactNode
+}
+
+export enum ApplicationStatus {
+  Active = 'Active',
+  Expired = 'Expired',
+  Disabled = 'Disabled',
+  Blocked = 'Blocked'
+}
+
+export interface ApplicationCardSpec {
+  readonly key: string
+  readonly icon: SpecIcon
+  readonly label: string
+  readonly value: string
+  readonly swatch?: string
+}
+
+export interface ApplicationCardItem {
+  readonly id: string
+  readonly status: ApplicationStatus
+  readonly category: ApplicationCategory
+  readonly title: string
+  readonly imageUrl: string | null
+  readonly year: number
+  readonly dealType: string
+  readonly specs: Array<ApplicationCardSpec>
+  readonly prices: Record<Currency, string | null>
+  readonly originalCurrency: Currency
+  readonly isPriceNegotiable: boolean
+}
+
+export interface ApplicationCardProps extends ComponentProps<'article'> {
+  readonly application: ApplicationCardItem
+  readonly currency: Currency
+  readonly onCurrencyChange: (id: string, currency: Currency) => void
+}
+
+export interface ApplicationCardHandle {
+  readonly t: TFunction
+  readonly id: string
+  readonly status: ApplicationStatus
+  readonly title: string
+  readonly imageUrl: string | null
+  readonly year: number
+  readonly dealType: string
+  readonly specs: Array<ApplicationCardSpec>
+  readonly isPriceNegotiable: boolean
+  readonly PlaceholderIcon: LucideIcon
+  readonly price: string | null
+  readonly isConvertible: boolean
+  readonly hasPrice: boolean
+  readonly currencySwitchOptions: Array<SegmentedSwitchOption<Currency>>
+}
+
+export interface ApplicationStatusBadgeProps {
+  readonly status: ApplicationStatus
+}
+
+export interface StatusDotProps {
+  readonly status: ApplicationStatus
+  readonly isPulsing?: boolean
+}
+
+export interface StatusTabsHandle {
+  readonly containerRef: RefObject<HTMLDivElement | null>
+  readonly streamRef: RefObject<SVGPathElement | null>
+}
+
+export interface StatusTabOption {
+  readonly value: ApplicationStatus
+  readonly label: string
+  readonly count: number
+}
+
+export interface StatusTabsProps {
+  readonly value: ApplicationStatus
+  readonly options: Array<StatusTabOption>
+  readonly onChange: (status: ApplicationStatus) => void
+}
+
+export interface MyApplications {
+  readonly applications: Array<ApplicationCardItem>
+  readonly isLoading: boolean
+  readonly statusTabs: Array<StatusTabOption>
+  readonly activeStatus: ApplicationStatus
+  readonly setActiveStatus: (status: ApplicationStatus) => void
+  readonly getCurrency: (application: ApplicationCardItem) => Currency
+  readonly setCurrency: (id: string, currency: Currency) => void
 }

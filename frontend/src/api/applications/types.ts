@@ -105,3 +105,43 @@ export interface CreateApplicationData {
     readonly data: CreatedApplication | null
     readonly status: ResponseStatuses
 }
+
+export type ApplicationStatus = 'Active' | 'Expired' | 'Disabled' | 'Blocked'
+
+export type Fuel = 'Gasoline' | 'Diesel' | 'Electric' | 'Hybrid' | 'PlugInHybrid' | 'Lpg' | 'Cng' | 'Hydrogen'
+
+export interface ApplicationListItem {
+    readonly id: GUID
+    readonly status: ApplicationStatus
+    readonly category: VehicleCategory
+    readonly isForSale: boolean
+
+    readonly manufacturerName: string
+    readonly modelName: string
+    readonly year: number
+    readonly fuelType: Fuel
+    readonly transmissionType: Transmission
+    readonly engineDisplacement: number | null
+    readonly driveTrain: DriveTrain
+    readonly exteriorColor: ExteriorColor
+    readonly isLeftSteeringWheel: boolean
+    readonly mileage: number
+    readonly isKm: boolean
+
+    readonly locationNameKa: string
+    readonly locationNameEn: string
+    readonly isCustomsCleared: boolean | null
+
+    readonly imageUrl: string | null
+
+    readonly price: number
+    readonly currencyCode: string
+    readonly isPriceNegotiable: boolean | null
+
+    readonly dateCreated: string
+}
+
+export interface ApplicationsData {
+    readonly data: Array<ApplicationListItem>
+    readonly status: ResponseStatuses
+}
