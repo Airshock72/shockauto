@@ -1,10 +1,11 @@
-import { Settings, UserRound } from 'lucide-react'
+import { FileText, Settings, UserRound } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 import gsap from 'gsap'
 import type { UserMenuLink } from 'src/modules/header/types'
 
 export const userMenuLinks: Array<UserMenuLink> = [
   { to: '/profile', label: 'header.profile', icon: UserRound },
+  { to: '/applications', label: 'header.myApplications', icon: FileText },
   { to: '/settings', label: 'header.settings', icon: Settings }
 ]
 

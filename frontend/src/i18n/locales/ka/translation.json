@@ -45,6 +45,7 @@
     "closeMenu": "მენიუს დახურვა",
     "userMenu": "მომხმარებლის მენიუ",
     "profile": "პროფილი",
+    "myApplications": "ჩემი განცხადებები",
     "settings": "პარამეტრები",
     "logout": "გასვლა",
     "language": "ენა",
@@ -57,9 +58,9 @@
     "switchToLight": "თეთრ თემაზე გადართვა"
   },
   "dashboard": {
-    "online": "ონლაინ",
     "welcome": "კეთილი იყოს თქვენი დაბრუნება, {{name}}",
-    "subtitle": "თქვენი ანგარიშის მიმოხილვა"
+    "subtitle": "თქვენი ანგარიშის მიმოხილვა",
+    "createApplication": "განცხადების შექმნა"
   },
   "profile": {
     "title": "პირადი ინფორმაცია",

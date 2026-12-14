@@ -1,14 +1,14 @@
 import useThreeStage from 'src/core/hooks/three/useThreeStage.ts'
 import { prefersReducedMotion } from 'src/core/helpers/languageSwitcher.ts'
-import { createAlloyWheel } from 'src/modules/dashboard/helpers/alloyWheel.ts'
+import { createParticleOrb } from 'src/modules/dashboard/helpers/particleOrb.ts'
 
-const useAlloyWheel = () => {
+const useParticleOrb = () => {
   const { containerRef } = useThreeStage(
-    (stage, contextSafe) => createAlloyWheel(stage, contextSafe, prefersReducedMotion()),
+    (stage, contextSafe) => createParticleOrb(stage, contextSafe, prefersReducedMotion()),
     { fov: 35, maxPixelRatio: 2 }
   )
 
   return containerRef
 }
 
-export default useAlloyWheel
+export default useParticleOrb

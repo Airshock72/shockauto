@@ -4,7 +4,8 @@ import { useGSAP } from '@gsap/react'
 import {
   animateBackdropOrbs,
   backdropOrbs,
-  createBackdropParallax
+  createBackdropParallax,
+  createBackdropSpotlight
 } from 'src/core/helpers/animatedBackdrop.ts'
 import { prefersReducedMotion } from 'src/core/helpers/languageSwitcher.ts'
 
@@ -23,8 +24,16 @@ const useAnimatedBackdrop = () => {
       gsap.utils.toArray<HTMLElement>('[data-backdrop-layer]', backdrop),
       backdropOrbs.map(({ depth }) => depth)
     )
+    const spotlight = createBackdropSpotlight(backdrop)
     window.addEventListener('pointermove', handlePointerMove)
-    return () => window.removeEventListener('pointermove', handlePointerMove)
+    window.addEventListener('pointermove', spotlight.handlePointerMove)
+    document.documentElement.addEventListener('pointerleave', spotlight.handlePointerLeave)
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointermove', spotlight.handlePointerMove)
+      document.documentElement.removeEventListener('pointerleave', spotlight.handlePointerLeave)
+    }
   }, { scope: backdropRef })
 
   return backdropRef

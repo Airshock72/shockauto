@@ -45,6 +45,7 @@
     "closeMenu": "Close menu",
     "userMenu": "User menu",
     "profile": "Profile",
+    "myApplications": "My listings",
     "settings": "Settings",
     "logout": "Log out",
     "language": "Language",
@@ -57,9 +58,9 @@
     "switchToLight": "Switch to light theme"
   },
   "dashboard": {
-    "online": "Online",
     "welcome": "Welcome back, {{name}}",
-    "subtitle": "Here's an overview of your account"
+    "subtitle": "Here's an overview of your account",
+    "createApplication": "Create listing"
   },
   "profile": {
     "title": "Personal information",

@@ -33,3 +33,20 @@ export const createBackdropParallax = (layers: Array<HTMLElement>, depths: Array
     })
   }
 }
+
+export const createBackdropSpotlight = (backdrop: HTMLElement) => {
+  const spot = { x: window.innerWidth / 2, y: -window.innerHeight }
+  const apply = () => {
+    backdrop.style.setProperty('--spot-x', `${spot.x}px`)
+    backdrop.style.setProperty('--spot-y', `${spot.y}px`)
+  }
+
+  const handlePointerMove = (event: PointerEvent) => {
+    backdrop.style.setProperty('--spot-opacity', '0.7')
+    gsap.to(spot, { x: event.clientX, y: event.clientY, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: apply })
+  }
+
+  const handlePointerLeave = () => backdrop.style.setProperty('--spot-opacity', '0')
+
+  return { handlePointerMove, handlePointerLeave }
+}
