@@ -5,6 +5,8 @@ namespace ShockAuto.Domain.Entities;
 
 public class Application : AuditableEntity
 {
+    public const int ActiveDays = 30;
+
     public required Guid Id { get; set; }
 
     public required VehicleCategory Category { get; set; }
@@ -91,6 +93,8 @@ public class Application : AuditableEntity
     public required string MobilePhone { get; set; }
 
     public required ApplicationStatus Status { get; set; }
+
+    public required DateTime DateExpires { get; set; }
 
     public bool IsDeleted { get; set; } = false;
 }

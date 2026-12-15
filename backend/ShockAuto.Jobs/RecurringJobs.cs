@@ -2,6 +2,7 @@ using Hangfire;
 using Hangfire.Storage;
 using Mediator;
 using ShockAuto.Application.Common;
+using ShockAuto.Application.Features.JobHandlers.ExpireApplications;
 using ShockAuto.Application.Features.JobHandlers.SyncExchangeRates;
 
 namespace ShockAuto.Jobs;
@@ -18,6 +19,9 @@ public static class RecurringJobs
         // NBG publishes the next day's rate on working days after 17:00.
         // Runs every 30 minutes between 17:00 and 19:30 so a late publication or a failed call is caught; saving is idempotent
         registeredJobIds.Add(manager.AddJob<SyncExchangeRatesJobCommand>("*/30 17-19 * * 1-5"));
+
+        // Runs every day at 00:00 and moves Active listings whose DateExpires has passed to Expired
+        registeredJobIds.Add(manager.AddJob<ExpireApplicationsJobCommand>("0 0 * * *"));
 
         // Remove jobs from the database that are no longer in code or were renamed
         using IStorageConnection connection = storage.GetConnection();

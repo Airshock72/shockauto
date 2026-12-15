@@ -32,4 +32,5 @@ public record GetApplicationsResponse
     public bool? IsPriceNegotiable { get; init; }
 
     public required DateTime DateCreated { get; init; }
+    public required DateTime DateExpires { get; init; }
 }

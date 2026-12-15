@@ -16,7 +16,7 @@ public class GetApplicationsQueryHandler : IRequestHandler<GetApplicationsQuery,
 
     public async ValueTask<Result> Handle(GetApplicationsQuery request, CancellationToken cancellationToken)
     {
-        IEnumerable<ApplicationEntity> applications = await _applicationRepository.GetUserApplications(request.UserId, cancellationToken);
+        IEnumerable<ApplicationEntity> applications = await _applicationRepository.GetUserApplications(request.UserId, request.Status, cancellationToken);
 
         GetApplicationsResponse[] response = applications
             .Select(ToApplicationResponse)
@@ -57,6 +57,7 @@ public class GetApplicationsQueryHandler : IRequestHandler<GetApplicationsQuery,
         CurrencyCode = application.Currency.Code,
         IsPriceNegotiable = application.IsPriceNegotiable,
 
-        DateCreated = application.DateCreated
+        DateCreated = application.DateCreated,
+        DateExpires = application.DateExpires
     };
 }

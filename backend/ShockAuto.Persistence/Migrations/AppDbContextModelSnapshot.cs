@@ -48,6 +48,9 @@ namespace ShockAuto.Persistence.Migrations
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime>("DateExpires")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime?>("DateModified")
                         .HasColumnType("datetime2");
 

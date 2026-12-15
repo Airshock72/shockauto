@@ -4,8 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 using ShockAuto.Api.Extensions;
 using ShockAuto.Application.Common;
 using ShockAuto.Application.Features.ApplicationHandlers.ChangeApplicationStatus;
+using ShockAuto.Application.Features.ApplicationHandlers.GetApplicationStatusCounts;
 using ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplications;
+using ShockAuto.Domain.Enums;
 
 namespace ShockAuto.Api.Controllers;
 
@@ -26,9 +28,21 @@ public class ApplicationController : ControllerBase
     [HttpGet]
     [ProducesResponseType(typeof(GetApplicationsResponse[]), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetAll([FromQuery] ApplicationStatus status = ApplicationStatus.Active, CancellationToken cancellationToken = default)
     {
-        GetApplicationsQuery query = new();
+        GetApplicationsQuery query = new() { Status = status };
+        User.SetClaims(query);
+
+        Result result = await _sender.Send(query, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
+    [HttpGet("GetCounts")]
+    [ProducesResponseType(typeof(Dictionary<ApplicationStatus, int>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> GetCounts(CancellationToken cancellationToken)
+    {
+        GetApplicationStatusCountsQuery query = new();
         User.SetClaims(query);
 
         Result result = await _sender.Send(query, cancellationToken);

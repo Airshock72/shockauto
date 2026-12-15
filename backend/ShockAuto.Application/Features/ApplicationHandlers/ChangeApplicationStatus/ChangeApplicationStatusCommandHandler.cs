@@ -25,17 +25,24 @@ public class ChangeApplicationStatusCommandHandler : IRequestHandler<ChangeAppli
         if (application is null || application.IsDeleted || application.UserId != request.UserId)
             return Result.NotFound("applicationNotFound");
 
-        ApplicationStatus newStatus = request.Action switch
+        if (request.Action == ApplicationStatusAction.Delete)
         {
-            ApplicationStatusAction.Disable => ApplicationStatus.Disabled,
-            ApplicationStatusAction.Block => ApplicationStatus.Blocked,
-            _ => application.Status
-        };
-
-        if (newStatus != application.Status)
-        {
-            application.Status = newStatus;
+            application.IsDeleted = true;
             application.DateModified = DateTime.Now;
+        }
+        else
+        {
+            ApplicationStatus newStatus = request.Action switch
+            {
+                ApplicationStatusAction.Disable => ApplicationStatus.Disabled,
+                _ => application.Status
+            };
+
+            if (newStatus != application.Status)
+            {
+                application.Status = newStatus;
+                application.DateModified = DateTime.Now;
+            }
         }
 
         await _unitOfWork.Commit(cancellationToken);

@@ -46,9 +46,13 @@ public class CreateApplicationCommandHandler : IRequestHandler<CreateApplication
         {
             UploadedFile[] uploadedImages = await Task.WhenAll(uploads);
 
+            DateTime now = DateTime.Now;
+
             ApplicationEntity application = new()
             {
                 Id = applicationId,
+                DateCreated = now,
+                DateExpires = now.AddDays(ApplicationEntity.ActiveDays),
                 UserId = request.UserId,
 
                 Category = request.Category,
