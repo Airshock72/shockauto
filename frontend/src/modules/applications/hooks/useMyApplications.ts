@@ -9,6 +9,7 @@ import useExchangeRates from 'src/modules/exchangeRates/hooks/useExchangeRates.t
 import { useMyApplicationsReducer } from 'src/modules/applications/store/myApplications.ts'
 import {
   applicationStatusParams,
+  getApplicationsTotal,
   getApplicationStatusFromSearch,
   getStatusTabs,
   statusActionParams,
@@ -29,7 +30,7 @@ const useMyApplications = (): MyApplications => {
   const { t, i18n } = useTranslation()
   const [state, dispatch] = useMyApplicationsReducer()
   const [searchParams, setSearchParams] = useSearchParams()
-  const { items, statusCounts, isLoading, currencies, statusChange, isStatusAlertOpen, isChangingStatus } = state
+  const { items, statusCounts, isStatusCountsLoading, isLoading, currencies, statusChange, isStatusAlertOpen, isChangingStatus } = state
   const activeStatus = getApplicationStatusFromSearch(searchParams.get(statusSearchParam))
   const exchangeRates = useExchangeRates()
   const language = (i18n.resolvedLanguage ?? 'ka') as Language
@@ -38,6 +39,7 @@ const useMyApplications = (): MyApplications => {
     [items, exchangeRates.usdRate, language, t]
   )
   const statusTabs = useMemo(() => getStatusTabs(statusCounts), [statusCounts])
+  const applicationsCount = getApplicationsTotal(statusCounts)
 
   useEffect(() => {
     let isActive = true
@@ -64,8 +66,12 @@ const useMyApplications = (): MyApplications => {
 
     const loadStatusCounts = async () => {
       const response = await ApplicationsApi.getApplicationStatusCounts()
-      if (isActive && response.status === ResponseStatuses.SUCCESS) {
+      if (!isActive) return
+
+      if (response.status === ResponseStatuses.SUCCESS) {
         dispatch({ type: 'SET_STATUS_COUNTS', payload: response.data })
+      } else {
+        dispatch({ type: 'SET_STATUS_COUNTS_LOADING', payload: false })
       }
     }
 
@@ -126,7 +132,9 @@ const useMyApplications = (): MyApplications => {
     openStatusAlert,
     closeStatusAlert,
     clearStatusChange,
-    confirmStatusChange
+    confirmStatusChange,
+    applicationsCount,
+    isCountLoading: isStatusCountsLoading
   }
 }
 

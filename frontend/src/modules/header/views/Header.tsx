@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import BrandLogo from 'src/modules/header/views/BrandLogo.tsx'
 import UserMenu from 'src/modules/header/views/UserMenu.tsx'
 import MobileMenu from 'src/modules/header/views/MobileMenu.tsx'
+import CreateApplicationButton from 'src/modules/header/views/CreateApplicationButton.tsx'
 import LanguageSwitcher from 'src/core/components/switchers/LanguageSwitcher.tsx'
 import ThemeSwitcher from 'src/core/components/switchers/ThemeSwitcher.tsx'
 import useMediaQuery from 'src/core/hooks/useMediaQuery.ts'
+import { hasAuthToken } from 'src/core/helpers/auth.ts'
 import useHeaderIntro from 'src/modules/header/hooks/useHeaderIntro.ts'
 import useHeaderFloat from 'src/modules/header/hooks/useHeaderFloat.ts'
 
@@ -11,6 +14,7 @@ const Header = () => {
   const headerRef = useHeaderIntro()
   const shellRef = useHeaderFloat()
   const isDesktop = useMediaQuery('(min-width: 48rem)')
+  const [isLoggedIn] = useState(hasAuthToken)
 
   return (
     <div className='box-content h-header-mobile shrink-0 safe-top md:h-header'>
@@ -27,12 +31,16 @@ const Header = () => {
 
             {isDesktop
               ? <div className='flex items-center gap-3 lg:gap-4'>
+                {isLoggedIn && <div data-header-action><CreateApplicationButton /></div>}
                 <div data-header-action><ThemeSwitcher /></div>
                 <div data-header-action><LanguageSwitcher /></div>
                 <span data-header-action aria-hidden='true' className='h-6 w-px bg-border' />
                 <div data-header-action><UserMenu /></div>
               </div>
-              : <div data-header-action><MobileMenu /></div>
+              : <div className='flex items-center gap-2'>
+                {isLoggedIn && <div data-header-action><CreateApplicationButton compact /></div>}
+                <div data-header-action><MobileMenu /></div>
+              </div>
             }
           </div>
 

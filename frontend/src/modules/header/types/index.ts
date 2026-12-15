@@ -13,3 +13,7 @@ export interface UserAvatarProps extends VariantProps<typeof avatarVariants> {
   readonly online?: boolean
   readonly className?: string
 }
+
+export interface CreateApplicationButtonProps {
+  readonly compact?: boolean
+}

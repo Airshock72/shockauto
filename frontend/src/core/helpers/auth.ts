@@ -62,3 +62,5 @@ export const getCurrentUser = (): CurrentUser => {
 
   return { name, email, initials: getInitials(name) }
 }
+
+export const hasAuthToken = (): boolean => Boolean(localStorage.getItem('token'))

@@ -79,7 +79,7 @@ interface AlertProps extends VariantProps<typeof alertIconVariants> {
   readonly description?: string
   readonly icon?: LucideIcon
   readonly confirmText: string
-  readonly cancelText: string
+  readonly cancelText?: string
   readonly loading?: boolean
   readonly onConfirm: () => void
   readonly onClose: () => void
@@ -155,11 +155,14 @@ const Alert = ({
           )}
         />
 
-        <div className='relative grid grid-cols-2 gap-3'>
-          <Button data-autofocus variant='outline' fullWidth disabled={loading} onClick={onClose}>
-            {cancelText}
-          </Button>
+        <div className={cn('relative grid gap-3', cancelText ? 'grid-cols-2' : 'grid-cols-1')}>
+          {cancelText && (
+            <Button data-autofocus variant='outline' fullWidth disabled={loading} onClick={onClose}>
+              {cancelText}
+            </Button>
+          )}
           <Button
+            data-autofocus={cancelText ? undefined : true}
             variant={alertConfirmVariants[tone ?? 'default']}
             fullWidth
             loading={loading}

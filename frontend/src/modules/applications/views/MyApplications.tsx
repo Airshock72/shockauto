@@ -1,18 +1,16 @@
-import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { FileText, Plus } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import Card from 'src/core/components/cards/Card.tsx'
-import Button from 'src/core/components/buttons/Button.tsx'
 import useMyApplications from 'src/modules/applications/hooks/useMyApplications.ts'
 import { getCardRevealDelay, skeletonCardCount } from 'src/modules/applications/helpers/myApplications.ts'
 import ApplicationCard from 'src/modules/applications/views/ApplicationCard.tsx'
 import ApplicationCardSkeleton from 'src/modules/applications/views/ApplicationCardSkeleton.tsx'
 import StatusTabs from 'src/modules/applications/views/StatusTabs.tsx'
 import StatusActionAlert from 'src/modules/applications/views/StatusActionAlert.tsx'
+import ApplicationLimitIndicator from 'src/modules/applications/views/ApplicationLimitIndicator.tsx'
 
 const MyApplications = () => {
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const {
     applications,
     isLoading,
@@ -27,11 +25,11 @@ const MyApplications = () => {
     openStatusAlert,
     closeStatusAlert,
     clearStatusChange,
-    confirmStatusChange
+    confirmStatusChange,
+    applicationsCount,
+    isCountLoading
   } = useMyApplications()
   const isEmpty = !isLoading && applications.length === 0
-
-  const goToCreate = () => navigate('/applications/create')
 
   return (
     <main className='container flex-1 py-8 md:py-12'>
@@ -42,18 +40,11 @@ const MyApplications = () => {
               <span className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'>
                 <FileText aria-hidden='true' className='size-5' />
               </span>
-              <div className='min-w-0 space-y-0.5'>
+              <div className='min-w-0'>
                 <h1 className='text-display-sm font-bold'>{t('applications.myApplications.title')}</h1>
-                <p className='text-sm text-muted-foreground'>
-                  {isLoading
-                    ? t('applications.myApplications.subtitle')
-                    : t('applications.myApplications.count', { count: applications.length })}
-                </p>
               </div>
             </div>
-            <Button variant='primary' leftIcon={<Plus />} onClick={goToCreate} className='w-full sm:w-auto'>
-              {t('applications.myApplications.create')}
-            </Button>
+            <ApplicationLimitIndicator count={applicationsCount} loading={isCountLoading} />
           </header>
 
           <StatusTabs value={activeStatus} options={statusTabs} onChange={setActiveStatus} />

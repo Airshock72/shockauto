@@ -482,6 +482,25 @@ export interface MyApplications {
   readonly closeStatusAlert: () => void
   readonly clearStatusChange: () => void
   readonly confirmStatusChange: () => Promise<void>
+  readonly applicationsCount: number
+  readonly isCountLoading: boolean
+}
+
+export interface ApplicationLimitIndicatorProps {
+  readonly count: number
+  readonly loading: boolean
+}
+
+export interface ApplicationLimitAlertProps {
+  readonly isOpen: boolean
+  readonly onClose: () => void
+}
+
+export interface ApplicationCreateLauncher {
+  readonly isChecking: boolean
+  readonly isLimitAlertOpen: boolean
+  readonly openCreate: () => Promise<void>
+  readonly closeLimitAlert: () => void
 }
 
 export interface StatusActionAlertProps {

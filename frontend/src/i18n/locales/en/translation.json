@@ -9,7 +9,8 @@
     "backToTop": "Back to top",
     "goBack": "Go back",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "understood": "Understood"
   },
   "fileDropzone": {
     "dropHere": "Release to upload",
@@ -51,7 +52,8 @@
     "settings": "Settings",
     "logout": "Log out",
     "language": "Language",
-    "theme": "Theme"
+    "theme": "Theme",
+    "createApplication": "Add listing"
   },
   "theme": {
     "light": "Light",
@@ -304,7 +306,6 @@
       "subtitle": "All the listings you have published",
       "count_one": "{{count}} listing",
       "count_other": "{{count}} listings",
-      "create": "Add listing",
       "empty": "You have no listings yet",
       "emptyDescription": "Publish your first listing and it will appear here",
       "forSale": "For sale",
@@ -344,6 +345,17 @@
           "label": "Edit",
           "unavailable": "Editing isn't available in the demo version yet. It's coming soon."
         }
+      },
+      "limit": {
+        "label": "Listings",
+        "ariaLabel": "{{count}} of {{max}} listings used",
+        "full": "Limit reached",
+        "remaining_one": "{{count}} slot left",
+        "remaining_other": "{{count}} slots left"
+      },
+      "limitAlert": {
+        "title": "Listing limit reached",
+        "description": "You can have up to {{max}} listings at a time. Delete one of your existing listings to add a new one."
       }
     },
     "statuses": {
@@ -360,7 +372,8 @@
     "authExpired": "Please sign in again",
     "invalidCredentials": "The provided credentials are incorrect, please check them and try again",
     "accountDisabled": "This account has been deleted or deactivated. Please contact administrator for assistance",
-    "applicationNotFound": "The listing could not be found"
+    "applicationNotFound": "The listing could not be found",
+    "applicationLimitReached": "You have reached the maximum number of listings"
   },
   "notFound": {
     "title": "Page Not Found",

@@ -30,6 +30,14 @@ import { exteriorColorParams } from 'src/modules/applications/helpers/createAppl
 
 export const skeletonCardCount = 4
 
+export const maxApplicationsCount = 3
+
+export const getApplicationsTotal = (statusCounts: ApplicationStatusCounts): number =>
+  Object.values(statusCounts).reduce((total, count) => total + count, 0)
+
+export const isApplicationLimitReached = (statusCounts: ApplicationStatusCounts): boolean =>
+  getApplicationsTotal(statusCounts) >= maxApplicationsCount
+
 const cardRevealStepMs = 60
 
 const isoDateLength = 10

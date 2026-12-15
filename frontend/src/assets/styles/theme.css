@@ -89,6 +89,12 @@
   --animate-ring-burst: ring-burst 0.9s var(--ease-fluid) both;
   --animate-wheel-roll-in: wheel-roll-in 0.5s var(--ease-spring) both;
   --animate-wave: wave 2.8s linear infinite;
+  --animate-count-pop: count-pop 0.5s var(--ease-spring) both;
+
+  @keyframes count-pop {
+    from { opacity: 0; transform: translateY(45%) scale(0.7); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
   @keyframes wave {
     from { transform: translateX(0); }
