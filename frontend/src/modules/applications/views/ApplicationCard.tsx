@@ -1,10 +1,11 @@
-import { Pencil } from 'lucide-react'
+import { Pencil, Tag } from 'lucide-react'
 import { cn } from 'src/core/lib/utils'
 import TruncatedText from 'src/core/components/tooltips/TruncatedText.tsx'
 import SegmentedSwitch from 'src/core/components/switchers/SegmentedSwitch.tsx'
 import Button from 'src/core/components/buttons/Button.tsx'
 import useApplicationCard from 'src/modules/applications/hooks/useApplicationCard.ts'
 import {
+  editButtonClassName,
   statusActionButtonClassNames,
   statusActionIcons,
   statusActionTranslations,
@@ -110,55 +111,60 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
         </dl>
       </div>
 
-      <div className='flex shrink-0 flex-col gap-3 border-t bg-muted/20 p-4 sm:p-5 md:w-60 md:justify-between md:border-t-0 md:border-l'>
-        <div className='flex items-start justify-between gap-3'>
-          <div className='min-w-0 space-y-0.5'>
-            <p className='text-2xs font-medium tracking-futuristic text-muted-foreground uppercase'>{t('applications.myApplications.price')}</p>
-            <p key={price} className='animate-fade-in truncate text-lg font-bold text-gradient'>
-              {price ?? t('applications.myApplications.negotiable')}
-            </p>
-            {hasPrice && isPriceNegotiable && (
-              <p className='text-2xs text-muted-foreground'>{t('applications.myApplications.negotiable')}</p>
-            )}
-          </div>
-          <SegmentedSwitch
-            name={`currency-${id}`}
-            label={t('applications.fields.currency')}
-            value={currency}
-            options={currencySwitchOptions}
-            disabled={!isConvertible}
-            className='h-8 short:h-8'
-            onValueChange={(value) => onCurrencyChange(id, value)}
+      <div className='flex shrink-0 flex-col gap-3 border-t bg-linear-to-b from-muted/10 to-muted/40 p-4 sm:p-5 md:w-64 md:justify-between md:border-t-0 md:border-l'>
+        <div className='relative overflow-hidden rounded-xl border bg-card/80 p-3 shadow-soft'>
+          <span
+            aria-hidden='true'
+            className='pointer-events-none absolute -top-10 -right-10 size-24 rounded-full bg-primary/15 opacity-60 blur-2xl transition-opacity duration-500 group-hover:opacity-100'
           />
+          <div className='relative flex items-center justify-between gap-2'>
+            <p className='flex items-center gap-1.5 text-2xs font-medium tracking-futuristic text-muted-foreground uppercase'>
+              <Tag aria-hidden='true' className='size-3' />
+              {t('applications.myApplications.price')}
+            </p>
+            <SegmentedSwitch
+              name={`currency-${id}`}
+              label={t('applications.fields.currency')}
+              value={currency}
+              options={currencySwitchOptions}
+              disabled={!isConvertible}
+              className='h-7 short:h-7 [&_button]:min-w-8 [&_button]:px-2 [&_button]:text-xs'
+              onValueChange={(value) => onCurrencyChange(id, value)}
+            />
+          </div>
+          <p key={price} className='relative mt-2 animate-fade-in truncate text-2xl leading-tight font-bold tracking-tight text-gradient tabular-nums'>
+            {price ?? t('applications.myApplications.negotiable')}
+          </p>
+          {hasPrice && isPriceNegotiable && (
+            <span className='relative mt-1.5 inline-flex rounded-full bg-primary/10 px-2 py-0.5 text-2xs font-medium text-primary'>
+              {t('applications.myApplications.negotiable')}
+            </span>
+          )}
         </div>
-        <div className='flex items-center gap-2'>
+
+        <div className='flex flex-col gap-2'>
           <Button
-            variant='outline'
+            variant='ghost'
             size='sm'
             leftIcon={<Pencil aria-hidden='true' />}
-            className='min-w-0 flex-1 px-3'
+            className={cn('w-full justify-start border px-3 hover:[&_svg]:scale-110 [&_svg]:transition-transform', editButtonClassName)}
             onClick={showEditUnavailable}
           >
             <span className='truncate'>{t('applications.myApplications.actions.edit.label')}</span>
           </Button>
-          {statusActions.map(({ action, icon: Icon, isEnabled }) => {
-            const label = t(`${statusActionTranslations[action]}.label`)
-
-            return (
-              <Button
-                key={action}
-                variant='ghost'
-                size='icon'
-                disabled={!isEnabled}
-                aria-label={label}
-                title={label}
-                className={cn('size-9 border [&_svg]:size-4', statusActionButtonClassNames[action])}
-                onClick={() => onStatusAction(id, action)}
-              >
-                <Icon aria-hidden='true' />
-              </Button>
-            )
-          })}
+          {statusActions.map(({ action, icon: Icon, isEnabled }) => (
+            <Button
+              key={action}
+              variant='ghost'
+              size='sm'
+              disabled={!isEnabled}
+              leftIcon={<Icon aria-hidden='true' />}
+              className={cn('w-full justify-start border px-3 hover:[&_svg]:scale-110 [&_svg]:transition-transform', statusActionButtonClassNames[action])}
+              onClick={() => onStatusAction(id, action)}
+            >
+              <span className='truncate'>{t(`${statusActionTranslations[action]}.label`)}</span>
+            </Button>
+          ))}
         </div>
       </div>
     </article>

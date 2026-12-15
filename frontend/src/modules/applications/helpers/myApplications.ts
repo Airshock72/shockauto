@@ -94,6 +94,8 @@ export const statusActionButtonClassNames: Record<ApplicationStatusAction, strin
   [ApplicationStatusAction.Delete]: 'border-destructive/25 bg-destructive/5 text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive'
 }
 
+export const editButtonClassName = 'border-primary/25 bg-primary/5 text-primary hover:border-primary/50 hover:bg-primary/10 hover:text-primary'
+
 export const lifetimeWarningDays = 5
 
 const dayMs = 24 * 60 * 60 * 1000
