@@ -6,6 +6,7 @@ namespace ShockAuto.Domain.Entities;
 public class Application : AuditableEntity
 {
     public const int ActiveDays = 30;
+    public const int MaxPerUser = 3;
 
     public required Guid Id { get; set; }
 

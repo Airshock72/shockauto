@@ -9,4 +9,5 @@ public interface IApplicationRepository : IBaseRepository<ApplicationEntity, Gui
     public Task<IEnumerable<ApplicationEntity>> GetUserApplications(Guid userId, ApplicationStatus status, CancellationToken cancellationToken);
     public Task<Dictionary<ApplicationStatus, int>> GetUserApplicationStatusCounts(Guid userId, CancellationToken cancellationToken);
     public Task<int> ExpireApplications(DateTime now, CancellationToken cancellationToken);
+    public Task<bool> AddWithinUserLimit(ApplicationEntity application, int limit, CancellationToken cancellationToken);
 }

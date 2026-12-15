@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging;
 using ShockAuto.Application.Common;
 using ShockAuto.Application.Features.JobHandlers.DeleteFiles;
 using ShockAuto.Application.Interfaces.Repositories;
-using ShockAuto.Application.Interfaces.Repositories.Common;
 using ShockAuto.Application.Interfaces.Services;
 using ShockAuto.Domain.Entities;
 using ShockAuto.Domain.Enums;
@@ -13,28 +12,31 @@ namespace ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
 
 public class CreateApplicationCommandHandler : IRequestHandler<CreateApplicationCommand, Result>
 {
+    private const string ApplicationLimitReachedError = "applicationLimitReached";
+
     private readonly IApplicationRepository _applicationRepository;
     private readonly IFileStorageService _fileStorageService;
-    private readonly IUnitOfWork _unitOfWork;
     private readonly IBackgroundJobScheduler _backgroundJobScheduler;
     private readonly ILogger<CreateApplicationCommandHandler> _logger;
 
     public CreateApplicationCommandHandler(
         IApplicationRepository applicationRepository,
         IFileStorageService fileStorageService,
-        IUnitOfWork unitOfWork,
         IBackgroundJobScheduler backgroundJobScheduler,
         ILogger<CreateApplicationCommandHandler> logger)
     {
         _applicationRepository = applicationRepository;
         _fileStorageService = fileStorageService;
-        _unitOfWork = unitOfWork;
         _backgroundJobScheduler = backgroundJobScheduler;
         _logger = logger;
     }
 
     public async ValueTask<Result> Handle(CreateApplicationCommand request, CancellationToken cancellationToken)
     {
+        int applicationsCount = await _applicationRepository.Count(x => x.UserId == request.UserId && !x.IsDeleted, cancellationToken);
+        if (applicationsCount >= ApplicationEntity.MaxPerUser)
+            return Result.BadRequest(ApplicationLimitReachedError);
+
         Guid applicationId = Guid.CreateVersion7();
         string folder = $"applications/{applicationId}";
 
@@ -136,8 +138,12 @@ public class CreateApplicationCommandHandler : IRequestHandler<CreateApplication
                 Status = ApplicationStatus.Active
             };
 
-            await _applicationRepository.Add(application, cancellationToken);
-            await _unitOfWork.Commit(cancellationToken);
+            bool isAdded = await _applicationRepository.AddWithinUserLimit(application, ApplicationEntity.MaxPerUser, cancellationToken);
+            if (!isAdded)
+            {
+                await CompensateUploadedImages(applicationId, uploads);
+                return Result.BadRequest(ApplicationLimitReachedError);
+            }
 
             return Result.Ok(new CreateApplicationResponse { Id = applicationId });
         }

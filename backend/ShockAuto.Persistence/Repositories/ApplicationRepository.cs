@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using ShockAuto.Application.Interfaces.Repositories;
 using ShockAuto.Domain.Enums;
 using ShockAuto.Persistence.Repositories.Common;
@@ -39,5 +40,28 @@ internal class ApplicationRepository(AppDbContext context) : BaseRepository<Appl
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(a => a.Status, ApplicationStatus.Expired)
                 .SetProperty(a => a.DateModified, now), cancellationToken);
+    }
+
+    public async Task<bool> AddWithinUserLimit(ApplicationEntity application, int limit, CancellationToken cancellationToken)
+    {
+        await using IDbContextTransaction transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+
+        // UPDLOCK + HOLDLOCK holds a key-range lock on the user's rows until commit, so concurrent creates
+        // for the same user wait here and count only after the previous insert is committed.
+        // INDEX(IX_Applications_UserId) forces a seek on that index, so the lock covers only this user's range
+        // and never other users' rows (a clustered scan would lock the whole scanned range).
+        // Same rule as the pre-check in CreateApplicationCommandHandler: every non-deleted application counts.
+        int count = await _context.Database
+            .SqlQuery<int>($"SELECT COUNT(*) AS [Value] FROM [Applications] WITH (UPDLOCK, HOLDLOCK, INDEX(IX_Applications_UserId)) WHERE [UserId] = {application.UserId} AND [IsDeleted] = 0")
+            .SingleAsync(cancellationToken);
+
+        if (count >= limit)
+            return false;
+
+        await _context.Applications.AddAsync(application, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        return true;
     }
 }
