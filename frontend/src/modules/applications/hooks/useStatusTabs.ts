@@ -34,7 +34,7 @@ const useStatusTabs = (value: ApplicationStatus): StatusTabsHandle => {
       }
 
       const droplets = Array.from(container.querySelectorAll<SVGCircleElement>('[data-droplet]'))
-      timelineRef.current = animateStatusPour({ container, from, to, stream, droplets })
+      timelineRef.current = animateStatusPour({ from, to, stream, droplets })
       to.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
     },
     { dependencies: [value], scope: containerRef }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ApplicationsApi } from 'src/api'
@@ -7,10 +8,13 @@ import type { Language } from 'src/i18n'
 import useExchangeRates from 'src/modules/exchangeRates/hooks/useExchangeRates.ts'
 import { useMyApplicationsReducer } from 'src/modules/applications/store/myApplications.ts'
 import {
+  applicationStatusParams,
+  getApplicationStatusFromSearch,
   getStatusTabs,
   statusActionParams,
   statusActionResults,
   statusActionTranslations,
+  statusSearchParam,
   transformApplicationToCardItem
 } from 'src/modules/applications/helpers/myApplications.ts'
 import type {
@@ -24,20 +28,23 @@ import type {
 const useMyApplications = (): MyApplications => {
   const { t, i18n } = useTranslation()
   const [state, dispatch] = useMyApplicationsReducer()
-  const { items, isLoading, activeStatus, currencies, statusChange, isStatusAlertOpen, isChangingStatus } = state
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { items, statusCounts, isLoading, currencies, statusChange, isStatusAlertOpen, isChangingStatus } = state
+  const activeStatus = getApplicationStatusFromSearch(searchParams.get(statusSearchParam))
   const exchangeRates = useExchangeRates()
   const language = (i18n.resolvedLanguage ?? 'ka') as Language
   const applications = useMemo(
     () => items.map((item) => transformApplicationToCardItem(item, exchangeRates.usdRate, language, t)),
     [items, exchangeRates.usdRate, language, t]
   )
-  const statusTabs = useMemo(() => getStatusTabs(items), [items])
+  const statusTabs = useMemo(() => getStatusTabs(statusCounts), [statusCounts])
 
   useEffect(() => {
     let isActive = true
 
     const loadApplications = async () => {
-      const response = await ApplicationsApi.getApplications()
+      dispatch({ type: 'SET_LOADING', payload: true })
+      const response = await ApplicationsApi.getApplications({ status: applicationStatusParams[activeStatus] })
       if (!isActive) return
 
       if (response.status === ResponseStatuses.SUCCESS) {
@@ -50,9 +57,31 @@ const useMyApplications = (): MyApplications => {
     return () => {
       isActive = false
     }
+  }, [dispatch, activeStatus])
+
+  useEffect(() => {
+    let isActive = true
+
+    const loadStatusCounts = async () => {
+      const response = await ApplicationsApi.getApplicationStatusCounts()
+      if (isActive && response.status === ResponseStatuses.SUCCESS) {
+        dispatch({ type: 'SET_STATUS_COUNTS', payload: response.data })
+      }
+    }
+
+    loadStatusCounts().then()
+    return () => {
+      isActive = false
+    }
   }, [dispatch])
 
-  const setActiveStatus = (status: ApplicationStatus) => dispatch({ type: 'SET_ACTIVE_STATUS', payload: status })
+  const setActiveStatus = (status: ApplicationStatus) => setSearchParams(
+    (params) => {
+      params.set(statusSearchParam, status)
+      return params
+    },
+    { replace: true }
+  )
 
   const getCurrency = (application: ApplicationCardItem): Currency => currencies[application.id] ?? application.originalCurrency
 
@@ -73,7 +102,12 @@ const useMyApplications = (): MyApplications => {
     dispatch({ type: 'SET_CHANGING_STATUS', payload: false })
     if (response.status !== ResponseStatuses.SUCCESS) return
 
-    dispatch({ type: 'SET_ITEM_STATUS', payload: { id, status: statusActionResults[action] } })
+    const resultStatus = statusActionResults[action]
+    if (resultStatus) {
+      dispatch({ type: 'SET_ITEM_STATUS', payload: { id, status: resultStatus } })
+    } else {
+      dispatch({ type: 'REMOVE_ITEM', payload: id })
+    }
     closeStatusAlert()
     toast.success(t(`${statusActionTranslations[action]}.success`))
   }

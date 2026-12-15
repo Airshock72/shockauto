@@ -1,9 +1,10 @@
-import { Ban, CalendarDays, CircleCheck, Cog, Engine, Gauge, type LucideIcon, MapPin, Palette, PowerOff, ShieldCheck, TimerOff, Waypoints } from 'lucide-react'
+import { Ban, CalendarDays, CircleCheck, Cog, Engine, Gauge, type LucideIcon, MapPin, Palette, PowerOff, ShieldCheck, TimerOff, Trash2, Waypoints } from 'lucide-react'
 import SteeringWheelIcon from 'src/assets/media/svgs/steering-wheel.svg?react'
 import type { TFunction } from 'i18next'
 import type {
   ApplicationListItem,
   ApplicationStatus as ApplicationStatusParam,
+  ApplicationStatusCounts,
   ApplicationStatusAction as ApplicationStatusActionParam,
   DriveTrain,
   ExteriorColor,
@@ -17,6 +18,7 @@ import {
   ApplicationCategory,
   type ApplicationCardItem,
   type ApplicationCardSpec,
+  type ApplicationLifetime,
   ApplicationStatus,
   ApplicationStatusAction,
   Currency,
@@ -54,34 +56,60 @@ export const applicationStatuses: Record<ApplicationStatusParam, ApplicationStat
   Blocked: ApplicationStatus.Blocked
 }
 
-export const statusActionParams: Record<ApplicationStatusAction, ApplicationStatusActionParam> = {
-  [ApplicationStatusAction.Disable]: 'Disable',
-  [ApplicationStatusAction.Block]: 'Block'
+export const applicationStatusParams: Record<ApplicationStatus, ApplicationStatusParam> = {
+  [ApplicationStatus.Active]: 'Active',
+  [ApplicationStatus.Expired]: 'Expired',
+  [ApplicationStatus.Disabled]: 'Disabled',
+  [ApplicationStatus.Blocked]: 'Blocked'
 }
 
-export const statusActionResults: Record<ApplicationStatusAction, ApplicationStatusParam> = {
-  [ApplicationStatusAction.Disable]: 'Disabled',
-  [ApplicationStatusAction.Block]: 'Blocked'
+export const statusSearchParam = 'status'
+
+export const defaultApplicationStatus = ApplicationStatus.Active
+
+export const getApplicationStatusFromSearch = (value: string | null): ApplicationStatus =>
+  Object.values(ApplicationStatus).find((status) => status === value) ?? defaultApplicationStatus
+
+export const statusActionParams: Record<ApplicationStatusAction, ApplicationStatusActionParam> = {
+  [ApplicationStatusAction.Disable]: 'Disable',
+  [ApplicationStatusAction.Delete]: 'Delete'
+}
+
+export const statusActionResults: Partial<Record<ApplicationStatusAction, ApplicationStatusParam>> = {
+  [ApplicationStatusAction.Disable]: 'Disabled'
 }
 
 export const statusActionIcons: Record<ApplicationStatusAction, LucideIcon> = {
   [ApplicationStatusAction.Disable]: PowerOff,
-  [ApplicationStatusAction.Block]: Ban
+  [ApplicationStatusAction.Delete]: Trash2
 }
 
 export const statusActionTranslations: Record<ApplicationStatusAction, string> = {
   [ApplicationStatusAction.Disable]: 'applications.myApplications.actions.disable',
-  [ApplicationStatusAction.Block]: 'applications.myApplications.actions.block'
+  [ApplicationStatusAction.Delete]: 'applications.myApplications.actions.delete'
 }
 
 export const statusActionButtonClassNames: Record<ApplicationStatusAction, string> = {
   [ApplicationStatusAction.Disable]: 'border-warning/25 bg-warning/5 text-warning hover:border-warning/50 hover:bg-warning/10 hover:text-warning',
-  [ApplicationStatusAction.Block]: 'border-destructive/25 bg-destructive/5 text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive'
+  [ApplicationStatusAction.Delete]: 'border-destructive/25 bg-destructive/5 text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive'
 }
 
-export const statusActionIconClassNames: Record<ApplicationStatusAction, string> = {
-  [ApplicationStatusAction.Disable]: 'bg-warning/15 text-warning group-hover/action:shadow-[0_0_12px_-3px_var(--warning)]',
-  [ApplicationStatusAction.Block]: 'bg-destructive/15 text-destructive group-hover/action:shadow-[0_0_12px_-3px_var(--destructive)]'
+export const lifetimeWarningDays = 5
+
+const dayMs = 24 * 60 * 60 * 1000
+
+export const getApplicationLifetime = (dateCreated: string, dateExpires: string, now = Date.now()): ApplicationLifetime | null => {
+  const createdAt = new Date(dateCreated).getTime()
+  const expiresAt = new Date(dateExpires).getTime()
+  const total = expiresAt - createdAt
+  if (!Number.isFinite(total) || total <= 0) return null
+
+  const remaining = Math.min(Math.max(expiresAt - now, 0), total)
+
+  return {
+    daysLeft: Math.ceil(remaining / dayMs),
+    ratio: remaining / total
+  }
 }
 
 export const statusTagClassNames: Partial<Record<ApplicationStatus, string>> = {
@@ -242,13 +270,14 @@ export const transformApplicationToCardItem = (
     specs: getSpecs(application, language, t),
     prices: getPrices(application, originalCurrency, usdRate, language),
     originalCurrency,
-    isPriceNegotiable: Boolean(application.isPriceNegotiable)
+    isPriceNegotiable: Boolean(application.isPriceNegotiable),
+    lifetime: application.status === 'Active' ? getApplicationLifetime(application.dateCreated, application.dateExpires) : null
   }
 }
 
-export const getStatusTabs = (items: Array<ApplicationListItem>): Array<StatusTabOption> =>
+export const getStatusTabs = (statusCounts: ApplicationStatusCounts): Array<StatusTabOption> =>
   statusOrder.map((status) => ({
     value: status,
     label: statusLabels[status],
-    count: items.filter((item) => applicationStatuses[item.status] === status).length
+    count: statusCounts[applicationStatusParams[status]]
   }))

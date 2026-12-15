@@ -1,3 +1,4 @@
+import { Pencil } from 'lucide-react'
 import { cn } from 'src/core/lib/utils'
 import TruncatedText from 'src/core/components/tooltips/TruncatedText.tsx'
 import SegmentedSwitch from 'src/core/components/switchers/SegmentedSwitch.tsx'
@@ -5,12 +6,12 @@ import Button from 'src/core/components/buttons/Button.tsx'
 import useApplicationCard from 'src/modules/applications/hooks/useApplicationCard.ts'
 import {
   statusActionButtonClassNames,
-  statusActionIconClassNames,
   statusActionIcons,
   statusActionTranslations,
   statusLabels,
   statusTagClassNames
 } from 'src/modules/applications/helpers/myApplications.ts'
+import ApplicationLifetimeRing from 'src/modules/applications/views/ApplicationLifetimeRing.tsx'
 import ApplicationImageGallery from 'src/modules/applications/views/ApplicationImageGallery.tsx'
 import ApplicationStatusBadge from 'src/modules/applications/views/ApplicationStatusBadge.tsx'
 import { type ApplicationCardProps, ApplicationStatusAction } from 'src/modules/applications/types'
@@ -32,12 +33,13 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
     hasPrice,
     currencySwitchOptions,
     canDisable,
-    canBlock
+    lifetime,
+    showEditUnavailable
   } = useApplicationCard(application, currency)
   const statusTagClassName = statusTagClassNames[status]
   const statusActions = [
     { action: ApplicationStatusAction.Disable, icon: statusActionIcons[ApplicationStatusAction.Disable], isEnabled: canDisable },
-    { action: ApplicationStatusAction.Block, icon: statusActionIcons[ApplicationStatusAction.Block], isEnabled: canBlock }
+    { action: ApplicationStatusAction.Delete, icon: statusActionIcons[ApplicationStatusAction.Delete], isEnabled: true }
   ]
 
   return (
@@ -78,7 +80,10 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
             <h3 className='min-w-0 text-lg font-semibold'><TruncatedText text={title} /></h3>
             <span className='shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums'>{year}</span>
           </div>
-          <ApplicationStatusBadge status={status} />
+          <div className='flex shrink-0 items-center gap-2'>
+            {lifetime && <ApplicationLifetimeRing lifetime={lifetime} />}
+            <ApplicationStatusBadge status={status} />
+          </div>
         </div>
 
         <dl className='grid grid-cols-1 gap-x-4 gap-y-3 xs:grid-cols-2 lg:grid-cols-3'>
@@ -105,11 +110,11 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
         </dl>
       </div>
 
-      <div className='flex shrink-0 flex-col gap-4 border-t bg-muted/20 p-4 sm:p-5 md:w-60 md:justify-center md:border-t-0 md:border-l'>
-        <div className='flex flex-row items-center justify-between gap-4 md:flex-col md:items-stretch'>
-          <div className='min-w-0 space-y-1'>
+      <div className='flex shrink-0 flex-col gap-3 border-t bg-muted/20 p-4 sm:p-5 md:w-60 md:justify-between md:border-t-0 md:border-l'>
+        <div className='flex items-start justify-between gap-3'>
+          <div className='min-w-0 space-y-0.5'>
             <p className='text-2xs font-medium tracking-futuristic text-muted-foreground uppercase'>{t('applications.myApplications.price')}</p>
-            <p key={price} className='animate-fade-in text-xl font-bold text-gradient'>
+            <p key={price} className='animate-fade-in truncate text-lg font-bold text-gradient'>
               {price ?? t('applications.myApplications.negotiable')}
             </p>
             {hasPrice && isPriceNegotiable && (
@@ -122,37 +127,38 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
             value={currency}
             options={currencySwitchOptions}
             disabled={!isConvertible}
-            className='h-9 short:h-9'
+            className='h-8 short:h-8'
             onValueChange={(value) => onCurrencyChange(id, value)}
           />
         </div>
-        <div aria-hidden='true' className='h-px bg-linear-to-r from-transparent via-border to-transparent' />
-        <div className='grid grid-cols-1 gap-2 xs:grid-cols-2 md:grid-cols-1'>
-          {statusActions.map(({ action, icon: Icon, isEnabled }) => (
-            <Button
-              key={action}
-              variant='ghost'
-              size='sm'
-              disabled={!isEnabled}
-              className={cn(
-                'group/action h-10 w-full justify-start gap-3 border px-2 [&_svg]:size-3.5',
-                statusActionButtonClassNames[action]
-              )}
-              leftIcon={(
-                <span
-                  className={cn(
-                    'flex size-6 shrink-0 items-center justify-center rounded-md transition-[color,box-shadow] duration-200 ease-fluid',
-                    statusActionIconClassNames[action]
-                  )}
-                >
-                  <Icon aria-hidden='true' />
-                </span>
-              )}
-              onClick={() => onStatusAction(id, action)}
-            >
-              <span className='truncate'>{t(`${statusActionTranslations[action]}.label`)}</span>
-            </Button>
-          ))}
+        <div className='flex items-center gap-2'>
+          <Button
+            variant='outline'
+            size='sm'
+            leftIcon={<Pencil aria-hidden='true' />}
+            className='min-w-0 flex-1 px-3'
+            onClick={showEditUnavailable}
+          >
+            <span className='truncate'>{t('applications.myApplications.actions.edit.label')}</span>
+          </Button>
+          {statusActions.map(({ action, icon: Icon, isEnabled }) => {
+            const label = t(`${statusActionTranslations[action]}.label`)
+
+            return (
+              <Button
+                key={action}
+                variant='ghost'
+                size='icon'
+                disabled={!isEnabled}
+                aria-label={label}
+                title={label}
+                className={cn('size-9 border [&_svg]:size-4', statusActionButtonClassNames[action])}
+                onClick={() => onStatusAction(id, action)}
+              >
+                <Icon aria-hidden='true' />
+              </Button>
+            )
+          })}
         </div>
       </div>
     </article>

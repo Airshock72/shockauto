@@ -108,7 +108,7 @@ export interface CreateApplicationData {
 
 export type ApplicationStatus = 'Active' | 'Expired' | 'Disabled' | 'Blocked'
 
-export type ApplicationStatusAction = 'Disable' | 'Block'
+export type ApplicationStatusAction = 'Disable' | 'Delete'
 
 export interface ChangeApplicationStatusParams {
     readonly id: GUID
@@ -146,9 +146,21 @@ export interface ApplicationListItem {
     readonly isPriceNegotiable: boolean | null
 
     readonly dateCreated: string
+    readonly dateExpires: string
 }
+
+export interface GetApplicationsParams {
+    readonly status: ApplicationStatus
+}
+
+export type ApplicationStatusCounts = Record<ApplicationStatus, number>
 
 export interface ApplicationsData {
     readonly data: Array<ApplicationListItem>
+    readonly status: ResponseStatuses
+}
+
+export interface ApplicationStatusCountsData {
+    readonly data: ApplicationStatusCounts
     readonly status: ResponseStatuses
 }

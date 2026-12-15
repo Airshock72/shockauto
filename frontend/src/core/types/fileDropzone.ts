@@ -58,9 +58,15 @@ export interface PhotoTileHandle {
   readonly remove: () => void
 }
 
+export interface PreviewPhoto {
+  readonly id: string
+  readonly src: string
+  readonly alt: string
+}
+
 export interface PhotoPreviewModalProps {
   readonly isOpen: boolean
-  readonly files: ReadonlyArray<DroppedFile>
+  readonly photos: ReadonlyArray<PreviewPhoto>
   readonly index: number
   readonly onIndexChange: (index: number) => void
   readonly onClose: () => void

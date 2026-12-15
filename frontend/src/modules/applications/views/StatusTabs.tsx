@@ -11,12 +11,12 @@ const StatusTabs = ({ value, options, onChange }: StatusTabsProps) => {
   const { containerRef, streamRef } = useStatusTabs(value)
 
   return (
-    <div className='overflow-x-auto border-b [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+    <div className='border-b md:overflow-x-auto md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden'>
       <div
         ref={containerRef}
         role='tablist'
         aria-label={t('applications.myApplications.statusLabel')}
-        className='relative flex w-max min-w-full divide-x'
+        className='relative grid grid-cols-2 md:flex md:w-max md:min-w-full md:divide-x'
       >
         {options.map(({ value: status, label, count }) => {
           const isSelected = value === status
@@ -31,9 +31,10 @@ const StatusTabs = ({ value, options, onChange }: StatusTabsProps) => {
               aria-selected={isSelected}
               onClick={() => onChange(status)}
               className={cn(
-                'group/tab relative flex min-w-44 flex-1 items-center justify-center gap-3 px-4 py-4 text-sm whitespace-nowrap outline-none select-none',
+                'group/tab relative flex min-w-0 flex-1 items-center justify-center gap-2 px-3 py-3 text-sm whitespace-nowrap outline-none select-none md:min-w-44 md:gap-3 md:px-4 md:py-4',
+                'max-md:odd:border-r max-md:nth-[-n+2]:border-b',
                 'transition-colors duration-300 ease-fluid focus-visible:bg-accent/40',
-                isSelected ? 'font-semibold text-foreground' : 'text-muted-foreground hover:bg-accent/30 hover:text-foreground'
+                isSelected ? 'text-foreground' : 'text-muted-foreground hover:bg-accent/30 hover:text-foreground'
               )}
             >
               <span aria-hidden='true' className='pointer-events-none absolute inset-0 overflow-hidden'>
@@ -62,7 +63,10 @@ const StatusTabs = ({ value, options, onChange }: StatusTabsProps) => {
                   <StatusDot status={status} isPulsing={isSelected} />
                 </span>
               </span>
-              <span className='relative'>{t(label)}</span>
+              <span className='relative grid min-w-0'>
+                <span aria-hidden='true' className='invisible col-start-1 row-start-1 truncate font-semibold'>{t(label)}</span>
+                <span className={cn('col-start-1 row-start-1 truncate', isSelected && 'font-semibold')}>{t(label)}</span>
+              </span>
               <span
                 className={cn(
                   'relative min-w-6 rounded-full px-2 text-center text-2xs leading-5 font-semibold tabular-nums transition-colors duration-300',

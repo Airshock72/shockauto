@@ -1,5 +1,12 @@
 import type { GlobalResponse } from 'src/api/types/apiGlobalTypes.ts'
-import type { ApplicationListItem, ApplicationsData, CreateApplicationData, CreatedApplication } from 'src/api/applications/types.ts'
+import type {
+  ApplicationListItem,
+  ApplicationsData,
+  ApplicationStatusCounts,
+  ApplicationStatusCountsData,
+  CreateApplicationData,
+  CreatedApplication
+} from 'src/api/applications/types.ts'
 import { errorObject, throwException } from 'src/core/helpers'
 
 export const parseApplications = (response: GlobalResponse): ApplicationsData => {
@@ -30,13 +37,35 @@ export const parseApplications = (response: GlobalResponse): ApplicationsData =>
         price: application.price ?? 0,
         currencyCode: application.currencyCode ?? '',
         isPriceNegotiable: application.isPriceNegotiable ?? null,
-        dateCreated: application.dateCreated ?? ''
+        dateCreated: application.dateCreated ?? '',
+        dateExpires: application.dateExpires ?? ''
       })),
       status: response.status
     }
   } catch (err) {
     throwException(err)
     return { data: [], status: response.status }
+  }
+}
+
+export const emptyStatusCounts: ApplicationStatusCounts = { Active: 0, Expired: 0, Disabled: 0, Blocked: 0 }
+
+export const parseApplicationStatusCounts = (response: GlobalResponse): ApplicationStatusCountsData => {
+  if (!response.content) return { data: emptyStatusCounts, status: response.status }
+  const content = response.content as Partial<ApplicationStatusCounts>
+  try {
+    return {
+      data: {
+        Active: content.Active ?? 0,
+        Expired: content.Expired ?? 0,
+        Disabled: content.Disabled ?? 0,
+        Blocked: content.Blocked ?? 0
+      },
+      status: response.status
+    }
+  } catch (err) {
+    throwException(err)
+    return { data: emptyStatusCounts, status: response.status }
   }
 }
 

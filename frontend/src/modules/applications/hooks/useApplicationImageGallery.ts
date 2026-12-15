@@ -7,7 +7,7 @@ import type { ApplicationImageGallery } from 'src/modules/applications/types'
 const useApplicationImageGallery = (count: number): ApplicationImageGallery => {
   const { t } = useTranslation()
   const [state, dispatch] = useApplicationImageGalleryReducer()
-  const { dragOffset, isDragging } = state
+  const { dragOffset, isDragging, isViewerOpen } = state
   const containerRef = useRef<HTMLDivElement>(null)
   const pointerIdRef = useRef<number | null>(null)
   const startXRef = useRef(0)
@@ -26,6 +26,10 @@ const useApplicationImageGallery = (count: number): ApplicationImageGallery => {
   const goPrevious = () => goTo(activeIndex - 1)
 
   const goNext = () => goTo(activeIndex + 1)
+
+  const openViewer = () => dispatch({ type: 'OPEN_VIEWER' })
+
+  const closeViewer = () => dispatch({ type: 'CLOSE_VIEWER' })
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!hasMultiple || event.button !== 0) return
@@ -91,12 +95,15 @@ const useApplicationImageGallery = (count: number): ApplicationImageGallery => {
     activeIndex,
     dragOffset,
     isDragging,
+    isViewerOpen,
     hasMultiple,
     isFirst,
     isLast,
     goTo,
     goPrevious,
     goNext,
+    openViewer,
+    closeViewer,
     handlePointerDown,
     handlePointerMove,
     handlePointerUp,

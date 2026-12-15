@@ -11,7 +11,7 @@ const StatusActionAlert = ({ statusChange, isOpen, loading, onConfirm, onClose, 
   return (
     <Alert
       isOpen={isOpen}
-      tone={action === ApplicationStatusAction.Block ? 'destructive' : 'warning'}
+      tone={action === ApplicationStatusAction.Delete ? 'destructive' : 'warning'}
       icon={statusActionIcons[action]}
       title={t(`${translationKey}.alertTitle`)}
       description={t(`${translationKey}.alertDescription`)}

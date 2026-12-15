@@ -42,7 +42,6 @@ const landingHeightRatio = 0.85
 const arcPeak = 4
 
 interface PourElements {
-  readonly container: HTMLElement
   readonly from: HTMLElement
   readonly to: HTMLElement
   readonly stream: SVGPathElement
@@ -53,16 +52,16 @@ const getWater = (tab: HTMLElement): Element | null => tab.querySelector('[data-
 
 const getIcon = (tab: HTMLElement): Element | null => tab.querySelector('[data-status-icon]')
 
-const getPourPath = (container: HTMLElement, from: HTMLElement, to: HTMLElement): string => {
+const getPourPath = (from: HTMLElement, to: HTMLElement): string => {
   const isForward = to.offsetLeft > from.offsetLeft
-  const height = container.offsetHeight
   const startX = from.offsetLeft + from.offsetWidth * (isForward ? 0.85 : 0.15)
-  const startY = height * spoutHeightRatio
+  const startY = from.offsetTop + from.offsetHeight * spoutHeightRatio
   const endX = to.offsetLeft + to.offsetWidth / 2
-  const endY = height * landingHeightRatio
+  const endY = to.offsetTop + to.offsetHeight * landingHeightRatio
   const controlX = (startX + endX) / 2
+  const controlY = Math.min(from.offsetTop, to.offsetTop) + arcPeak
 
-  return `M ${startX} ${startY} Q ${controlX} ${arcPeak} ${endX} ${endY}`
+  return `M ${startX} ${startY} Q ${controlX} ${controlY} ${endX} ${endY}`
 }
 
 export const setStatusWater = (tabs: Array<HTMLElement>, selected: HTMLElement) => {
@@ -72,14 +71,14 @@ export const setStatusWater = (tabs: Array<HTMLElement>, selected: HTMLElement) 
   })
 }
 
-export const animateStatusPour = ({ container, from, to, stream, droplets }: PourElements) => {
+export const animateStatusPour = ({ from, to, stream, droplets }: PourElements) => {
   const fromWater = getWater(from)
   const toWater = getWater(to)
   const icon = getIcon(to)
   const isForward = to.offsetLeft > from.offsetLeft
   const timeline = gsap.timeline()
 
-  stream.setAttribute('d', getPourPath(container, from, to))
+  stream.setAttribute('d', getPourPath(from, to))
   const length = stream.getTotalLength()
   gsap.set(stream, { strokeDasharray: `${length} ${length}`, strokeDashoffset: length, opacity: 1 }).then()
 

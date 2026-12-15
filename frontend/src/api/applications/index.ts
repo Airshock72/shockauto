@@ -1,11 +1,23 @@
 import * as PrivateApi from 'src/api/privateRequest'
 import type { GlobalResponse } from 'src/api/types/apiGlobalTypes.ts'
-import type { ApplicationsData, ChangeApplicationStatusParams, CreateApplicationData, CreateApplicationParams } from 'src/api/applications/types.ts'
-import { parseApplications, parseCreateApplication } from 'src/api/applications/parsers.ts'
+import type {
+  ApplicationsData,
+  ApplicationStatusCountsData,
+  ChangeApplicationStatusParams,
+  CreateApplicationData,
+  CreateApplicationParams,
+  GetApplicationsParams
+} from 'src/api/applications/types.ts'
+import { parseApplications, parseApplicationStatusCounts, parseCreateApplication } from 'src/api/applications/parsers.ts'
 
-export const getApplications = async (): Promise<ApplicationsData> => {
-  const response = await PrivateApi.get('/Application')
+export const getApplications = async (params: GetApplicationsParams): Promise<ApplicationsData> => {
+  const response = await PrivateApi.get('/Application', params)
   return parseApplications(response)
+}
+
+export const getApplicationStatusCounts = async (): Promise<ApplicationStatusCountsData> => {
+  const response = await PrivateApi.get('/Application/GetCounts')
+  return parseApplicationStatusCounts(response)
 }
 
 export const createApplication = async (params: CreateApplicationParams): Promise<CreateApplicationData> => {

@@ -347,7 +347,7 @@ export enum ApplicationStatus {
 
 export enum ApplicationStatusAction {
   Disable = 'Disable',
-  Block = 'Block'
+  Delete = 'Delete'
 }
 
 export interface StatusChange {
@@ -375,6 +375,16 @@ export interface ApplicationCardItem {
   readonly prices: Record<Currency, string | null>
   readonly originalCurrency: Currency
   readonly isPriceNegotiable: boolean
+  readonly lifetime: ApplicationLifetime | null
+}
+
+export interface ApplicationLifetime {
+  readonly daysLeft: number
+  readonly ratio: number
+}
+
+export interface ApplicationLifetimeRingProps {
+  readonly lifetime: ApplicationLifetime
 }
 
 export interface ApplicationCardProps extends ComponentProps<'article'> {
@@ -400,7 +410,8 @@ export interface ApplicationCardHandle {
   readonly hasPrice: boolean
   readonly currencySwitchOptions: Array<SegmentedSwitchOption<Currency>>
   readonly canDisable: boolean
-  readonly canBlock: boolean
+  readonly lifetime: ApplicationLifetime | null
+  readonly showEditUnavailable: () => void
 }
 
 export interface ApplicationImageGalleryProps {
@@ -415,12 +426,15 @@ export interface ApplicationImageGallery {
   readonly activeIndex: number
   readonly dragOffset: number
   readonly isDragging: boolean
+  readonly isViewerOpen: boolean
   readonly hasMultiple: boolean
   readonly isFirst: boolean
   readonly isLast: boolean
   readonly goTo: (index: number) => void
   readonly goPrevious: () => void
   readonly goNext: () => void
+  readonly openViewer: () => void
+  readonly closeViewer: () => void
   readonly handlePointerDown: (event: PointerEvent<HTMLDivElement>) => void
   readonly handlePointerMove: (event: PointerEvent<HTMLDivElement>) => void
   readonly handlePointerUp: (event: PointerEvent<HTMLDivElement>) => void

@@ -11,16 +11,16 @@ const navClassName = cn(
   'focus-visible:ring-4 focus-visible:ring-primary/20 [&_svg]:size-5'
 )
 
-const PhotoPreviewModal = ({ isOpen, files, index, onIndexChange, onClose }: PhotoPreviewModalProps) => {
+const PhotoPreviewModal = ({ isOpen, photos, index, onIndexChange, onClose }: PhotoPreviewModalProps) => {
   const { t } = useTranslation()
-  const { canNavigate, showPrevious, showNext } = usePhotoPreview({ isOpen, index, total: files.length, onIndexChange })
-  const current = files[index]
+  const { canNavigate, showPrevious, showNext } = usePhotoPreview({ isOpen, index, total: photos.length, onIndexChange })
+  const current = photos[index]
 
   return (
     <Modal
       isOpen={isOpen && Boolean(current)}
       title={t('fileDropzone.preview')}
-      description={t('fileDropzone.previewCounter', { index: index + 1, total: files.length })}
+      description={t('fileDropzone.previewCounter', { index: index + 1, total: photos.length })}
       icon={Images}
       onClose={onClose}
       className='h-[calc(100dvh-2rem)] max-h-none max-w-[calc(100vw-2rem)] sm:h-[calc(100dvh-3rem)] sm:max-w-[calc(100vw-3rem)]'
@@ -30,8 +30,8 @@ const PhotoPreviewModal = ({ isOpen, files, index, onIndexChange, onClose }: Pho
           <div className='relative flex min-h-0 flex-1 items-center justify-center'>
             <img
               key={current.id}
-              src={current.previewUrl}
-              alt={current.file.name}
+              src={current.src}
+              alt={current.alt}
               className='max-h-full max-w-full animate-scale-in rounded-xl object-contain shadow-elevated'
             />
             {canNavigate && (
@@ -48,20 +48,20 @@ const PhotoPreviewModal = ({ isOpen, files, index, onIndexChange, onClose }: Pho
 
           {canNavigate && (
             <ul className='flex shrink-0 justify-center gap-2'>
-              {files.map((file, fileIndex) => (
-                <li key={file.id}>
+              {photos.map((photo, photoIndex) => (
+                <li key={photo.id}>
                   <button
                     type='button'
-                    aria-label={t('fileDropzone.previewCounter', { index: fileIndex + 1, total: files.length })}
-                    aria-current={fileIndex === index}
-                    onClick={() => onIndexChange(fileIndex)}
+                    aria-label={t('fileDropzone.previewCounter', { index: photoIndex + 1, total: photos.length })}
+                    aria-current={photoIndex === index}
+                    onClick={() => onIndexChange(photoIndex)}
                     className={cn(
                       'block size-14 overflow-hidden rounded-lg border-2 outline-none transition-[border-color,opacity,scale] duration-300 ease-spring',
                       'focus-visible:ring-4 focus-visible:ring-primary/20',
-                      fileIndex === index ? 'scale-105 border-primary' : 'border-transparent opacity-60 hover:opacity-100'
+                      photoIndex === index ? 'scale-105 border-primary' : 'border-transparent opacity-60 hover:opacity-100'
                     )}
                   >
-                    <img src={file.previewUrl} alt='' className='size-full object-cover' />
+                    <img src={photo.src} alt='' className='size-full object-cover' />
                   </button>
                 </li>
               ))}
