@@ -6,6 +6,7 @@ namespace ShockAuto.Application.Interfaces.Repositories;
 
 public interface IApplicationRepository : IBaseRepository<ApplicationEntity, Guid>
 {
+    public Task<ApplicationEntity?> GetDetails(Guid id, CancellationToken cancellationToken);
     public Task<IEnumerable<ApplicationEntity>> GetUserApplications(Guid userId, ApplicationStatus status, CancellationToken cancellationToken);
     public Task<Dictionary<ApplicationStatus, int>> GetUserApplicationStatusCounts(Guid userId, CancellationToken cancellationToken);
     public Task<int> ExpireApplications(DateTime now, CancellationToken cancellationToken);

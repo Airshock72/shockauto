@@ -9,6 +9,21 @@ namespace ShockAuto.Persistence.Repositories;
 
 internal class ApplicationRepository(AppDbContext context) : BaseRepository<ApplicationEntity, Guid>(context), IApplicationRepository
 {
+    public async Task<ApplicationEntity?> GetDetails(Guid id, CancellationToken cancellationToken)
+    {
+        return await _context.Applications
+            .AsNoTracking()
+            .Where(a => a.Id == id && !a.IsDeleted)
+            .Include(a => a.Manufacturer)
+            .Include(a => a.Model)
+            .Include(a => a.Location)
+            .Include(a => a.Currency)
+            .Include(a => a.User)
+            .Include(a => a.Images.OrderBy(i => i.Order))
+            .AsSplitQuery()
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     public async Task<IEnumerable<ApplicationEntity>> GetUserApplications(Guid userId, ApplicationStatus status, CancellationToken cancellationToken)
     {
         return await _context.Applications

@@ -7,6 +7,7 @@ using ShockAuto.Application.Features.ApplicationHandlers.ChangeApplicationFavour
 using ShockAuto.Application.Features.ApplicationHandlers.ChangeApplicationStatus;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplicationStatusCounts;
 using ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
+using ShockAuto.Application.Features.ApplicationHandlers.GetApplication;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplications;
 using ShockAuto.Application.Features.ApplicationHandlers.GetFavouriteApplications;
 using ShockAuto.Domain.Enums;
@@ -33,6 +34,20 @@ public class ApplicationController : ControllerBase
     public async Task<IActionResult> GetAll([FromQuery] ApplicationStatus status = ApplicationStatus.Active, CancellationToken cancellationToken = default)
     {
         GetApplicationsQuery query = new() { Status = status };
+        User.SetClaims(query);
+
+        Result result = await _sender.Send(query, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(GetApplicationResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Get(Guid id, CancellationToken cancellationToken)
+    {
+        GetApplicationQuery query = new() { Id = id };
         User.SetClaims(query);
 
         Result result = await _sender.Send(query, cancellationToken);
