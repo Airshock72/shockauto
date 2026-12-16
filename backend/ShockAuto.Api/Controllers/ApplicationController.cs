@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShockAuto.Api.Extensions;
 using ShockAuto.Application.Common;
+using ShockAuto.Application.Features.ApplicationHandlers.ChangeApplicationFavourite;
 using ShockAuto.Application.Features.ApplicationHandlers.ChangeApplicationStatus;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplicationStatusCounts;
 using ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplications;
+using ShockAuto.Application.Features.ApplicationHandlers.GetFavouriteApplications;
 using ShockAuto.Domain.Enums;
 
 namespace ShockAuto.Api.Controllers;
@@ -49,6 +51,18 @@ public class ApplicationController : ControllerBase
         return StatusCode(result.StatusCode, result.Data);
     }
 
+    [HttpGet("GetFavourites")]
+    [ProducesResponseType(typeof(GetFavouriteApplicationsResponse[]), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> GetFavourites(CancellationToken cancellationToken)
+    {
+        GetFavouriteApplicationsQuery query = new();
+        User.SetClaims(query);
+
+        Result result = await _sender.Send(query, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
     [HttpPost]
     [RequestSizeLimit(MaxCreateRequestSize)]
     [ProducesResponseType(typeof(CreateApplicationResponse), StatusCodes.Status200OK)]
@@ -68,6 +82,19 @@ public class ApplicationController : ControllerBase
     [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ChangeStatus(ChangeApplicationStatusCommand command, CancellationToken cancellationToken)
+    {
+        User.SetClaims(command);
+
+        Result result = await _sender.Send(command, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
+    [HttpPut("ChangeFavourite")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ChangeFavourite(ChangeApplicationFavouriteCommand command, CancellationToken cancellationToken)
     {
         User.SetClaims(command);
 

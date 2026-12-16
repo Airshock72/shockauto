@@ -11,6 +11,7 @@ internal class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(
 
     public DbSet<Domain.Entities.Application> Applications { get; set; }
     public DbSet<ApplicationImage> ApplicationImages { get; set; }
+    public DbSet<FavouriteApplication> FavouriteApplications { get; set; }
 
     public DbSet<Location> Locations { get; set; }
 
