@@ -1,4 +1,4 @@
-import { Pencil, Tag } from 'lucide-react'
+import { Eye, Pencil, Tag } from 'lucide-react'
 import { cn } from 'src/core/lib/utils'
 import TruncatedText from 'src/core/components/tooltips/TruncatedText.tsx'
 import SegmentedSwitch from 'src/core/components/switchers/SegmentedSwitch.tsx'
@@ -12,6 +12,7 @@ import {
   statusLabels,
   statusTagClassNames
 } from 'src/modules/applications/helpers/myApplications.ts'
+import { viewButtonClassName } from 'src/modules/applications/helpers/applicationView.ts'
 import ApplicationLifetimeRing from 'src/modules/applications/views/ApplicationLifetimeRing.tsx'
 import ApplicationImageGallery from 'src/modules/applications/views/ApplicationImageGallery.tsx'
 import ApplicationStatusBadge from 'src/modules/applications/views/ApplicationStatusBadge.tsx'
@@ -36,6 +37,7 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
     currencySwitchOptions,
     canDisable,
     lifetime,
+    openView,
     showEditUnavailable
   } = useApplicationCard(application, currency)
   const statusTagClassName = statusTagClassNames[status]
@@ -89,14 +91,17 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
           </div>
         </div>
 
-        <dl className='grid grid-cols-1 gap-x-4 gap-y-3 xs:grid-cols-2 lg:grid-cols-3'>
+        <dl className='flex flex-wrap gap-2 md:flex-1'>
           {specs.map(({ key, icon: Icon, label, value, swatch }) => (
-            <div key={key} className='flex min-w-0 items-center gap-2.5'>
-              <span className='flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary [&_svg]:size-4'>
+            <div
+              key={key}
+              className='group/spec flex max-w-full min-w-0 grow items-center gap-2.5 rounded-xl bg-muted/40 py-2 pr-4 pl-2 transition-colors duration-200 hover:bg-primary/8'
+            >
+              <span className='flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors duration-200 group-hover/spec:bg-primary group-hover/spec:text-primary-foreground [&_svg]:size-4'>
                 <Icon aria-hidden='true' />
               </span>
-              <div className='min-w-0 flex-1'>
-                <dt><TruncatedText text={label} className='text-2xs text-muted-foreground' /></dt>
+              <div className='min-w-0'>
+                <dt className='text-2xs whitespace-nowrap text-muted-foreground'>{label}</dt>
                 <dd className='flex items-center gap-1.5 text-sm font-medium'>
                   {swatch && (
                     <span
@@ -145,6 +150,15 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
         </div>
 
         <div className='flex flex-col gap-2'>
+          <Button
+            variant='ghost'
+            size='sm'
+            leftIcon={<Eye aria-hidden='true' />}
+            className={cn('w-full justify-start border px-3 hover:[&_svg]:scale-110 [&_svg]:transition-transform', viewButtonClassName)}
+            onClick={openView}
+          >
+            <span className='truncate'>{t('applications.myApplications.actions.view.label')}</span>
+          </Button>
           <Button
             variant='ghost'
             size='sm'

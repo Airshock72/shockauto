@@ -1,6 +1,5 @@
 import gsap from 'gsap'
 import type { FavouriteApplicationItem } from 'src/api/applications/types.ts'
-import type { Language } from 'src/i18n'
 import { Currency } from 'src/modules/applications/types'
 import { convertPrice } from 'src/modules/applications/helpers'
 import { currencyCodes, formatAmount } from 'src/modules/applications/helpers/myApplications.ts'
@@ -13,17 +12,16 @@ export const favouriteToasts = {
 
 export const transformFavouriteToMiniCardItem = (
   application: FavouriteApplicationItem,
-  usdRate: number | null,
-  language: Language
+  usdRate: number | null
 ): FavouriteMiniCardItem => {
   const originalCurrency = currencyCodes[application.currencyCode] ?? Currency.Gel
 
   const toPrice = (currency: Currency): string | null => {
     if (application.price <= 0) return null
-    if (currency === originalCurrency) return formatAmount(application.price, currency, language)
+    if (currency === originalCurrency) return formatAmount(application.price, currency)
     if (usdRate === null) return null
     const amount = convertPrice(application.price, originalCurrency, currency, usdRate)
-    return amount === null ? null : formatAmount(amount, currency, language)
+    return amount === null ? null : formatAmount(amount, currency)
   }
 
   return {

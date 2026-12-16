@@ -25,7 +25,7 @@ import {
   type StatusTabOption,
   type VehicleColor
 } from 'src/modules/applications/types'
-import { convertPrice, currencySymbols, priceFractionDigits, vehicleColorLabels, vehicleColorSwatches } from 'src/modules/applications/helpers'
+import { convertPrice, currencySymbols, formatPriceNumber, vehicleColorLabels, vehicleColorSwatches } from 'src/modules/applications/helpers'
 import { exteriorColorParams } from 'src/modules/applications/helpers/createApplication.ts'
 
 export const skeletonCardCount = 4
@@ -195,24 +195,23 @@ export const currencyCodes: Record<string, Currency> = {
   USD: Currency.Usd
 }
 
-const exteriorColors = Object.fromEntries(
+export const exteriorColors = Object.fromEntries(
   Object.entries(exteriorColorParams).map(([color, param]) => [param, color])
 ) as Record<ExteriorColor, VehicleColor>
 
-export const formatAmount = (amount: number, currency: Currency, language: Language): string =>
-  `${amount.toLocaleString(language, { maximumFractionDigits: priceFractionDigits })} ${currencySymbols[currency]}`
+export const formatAmount = (amount: number, currency: Currency): string =>
+  `${formatPriceNumber(amount)} ${currencySymbols[currency]}`
 
-const getPrices = (
-  application: ApplicationListItem,
+export const getPrices = (
+  application: Pick<ApplicationListItem, 'price'>,
   originalCurrency: Currency,
-  usdRate: number | null,
-  language: Language
+  usdRate: number | null
 ): Record<Currency, string | null> => {
   const toPrice = (currency: Currency): string | null => {
     if (application.price <= 0) return null
     if (currency !== originalCurrency && usdRate === null) return null
     const amount = usdRate === null ? application.price : convertPrice(application.price, originalCurrency, currency, usdRate)
-    return amount === null ? null : formatAmount(amount, currency, language)
+    return amount === null ? null : formatAmount(amount, currency)
   }
 
   return {
@@ -221,7 +220,7 @@ const getPrices = (
   }
 }
 
-const formatDate = (value: string, t: TFunction): string =>
+export const formatDate = (value: string, t: TFunction): string =>
   formatDisplayDate(value.slice(0, isoDateLength), t('datePicker.monthsShort', { returnObjects: true }) as Array<string>)
 
 const getSpecs = (application: ApplicationListItem, language: Language, t: TFunction): Array<ApplicationCardSpec> => {
@@ -278,7 +277,7 @@ export const transformApplicationToCardItem = (
     year: application.year,
     dealType: t(application.isForSale ? 'applications.myApplications.forSale' : 'applications.myApplications.forRent'),
     specs: getSpecs(application, language, t),
-    prices: getPrices(application, originalCurrency, usdRate, language),
+    prices: getPrices(application, originalCurrency, usdRate),
     originalCurrency,
     isPriceNegotiable: Boolean(application.isPriceNegotiable),
     lifetime: application.status === 'Active' ? getApplicationLifetime(application.dateCreated, application.dateExpires) : null

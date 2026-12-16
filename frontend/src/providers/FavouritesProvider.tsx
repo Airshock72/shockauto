@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ApplicationsApi } from 'src/api'
 import { type GUID, ResponseStatuses } from 'src/api/types/apiGlobalTypes.ts'
-import type { Language } from 'src/i18n'
 import type { Currency } from 'src/modules/applications/types'
 import useExchangeRates from 'src/modules/exchangeRates/hooks/useExchangeRates.ts'
 import { useFavouritesReducer } from 'src/modules/favourites/store/favourites.ts'
@@ -13,15 +12,14 @@ import { FavouritesContext } from 'src/providers/favourites/favouritesContext.ts
 import type { FavouritesContextValue } from 'src/modules/favourites/types'
 
 export const FavouritesProvider = ({ children }: { children: ReactNode }) => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [state, dispatch] = useFavouritesReducer()
   const { items, isLoading, pendingIds, currency } = state
   const { usdRate } = useExchangeRates()
   const isConvertible = usdRate !== null
-  const language = (i18n.resolvedLanguage ?? 'ka') as Language
   const miniCardItems = useMemo(
-    () => items.map((item) => transformFavouriteToMiniCardItem(item, usdRate, language)),
-    [items, usdRate, language]
+    () => items.map((item) => transformFavouriteToMiniCardItem(item, usdRate)),
+    [items, usdRate]
   )
 
   const loadFavourites = useCallback(async () => {

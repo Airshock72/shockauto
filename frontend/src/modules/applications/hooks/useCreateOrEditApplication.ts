@@ -22,7 +22,7 @@ import {
   getStepProgress,
   metallicColors,
   parsePrice,
-  priceFractionDigits,
+  formatPriceNumber,
   requiredFields,
   sectionExpandDuration,
   mileageUnitShortLabels,
@@ -49,7 +49,7 @@ import {
 } from 'src/modules/applications/types'
 
 const useCreateOrEditApplication = (): CreateOrEditApplication => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [state, dispatch] = useCreateOrEditApplicationReducer()
   const {
@@ -82,7 +82,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const priceLabel = values.isPriceNegotiable
     ? t('applications.fields.priceNegotiable')
     : values.price !== null
-      ? `${Number(values.price).toLocaleString(i18n.language, { maximumFractionDigits: priceFractionDigits })} ${currencySymbols[values.currency]}`
+      ? `${formatPriceNumber(Number(values.price))} ${currencySymbols[values.currency]}`
       : null
   const specs = {
     ...preview.specs,

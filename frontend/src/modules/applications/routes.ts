@@ -13,6 +13,16 @@ const routes: Array<RouteType> = [
     element: lazy(() => import('src/modules/applications/views/CreateOrEditApplication.tsx'))
   },
   {
+    path: '/application/:id',
+    isPublic: false,
+    element: lazy(() => import('src/modules/applications/views/ApplicationView.tsx'))
+  },
+  {
+    path: '/application/view/:id',
+    isPublic: false,
+    element: lazy(() => import('src/modules/applications/views/ApplicationView.tsx'))
+  },
+  {
     path: '/applications/:id/edit',
     isPublic: false,
     element: lazy(() => import('src/modules/applications/views/CreateOrEditApplication.tsx'))

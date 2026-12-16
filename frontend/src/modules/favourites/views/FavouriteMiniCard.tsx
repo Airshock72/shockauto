@@ -5,6 +5,7 @@ import { cn } from 'src/core/lib/utils'
 import TruncatedText from 'src/core/components/tooltips/TruncatedText.tsx'
 import useFavouriteMiniCard from 'src/modules/favourites/hooks/useFavouriteMiniCard.ts'
 import { getMiniCardPrices } from 'src/modules/favourites/helpers'
+import { applicationViewPath } from 'src/modules/applications/helpers/applicationView.ts'
 import type { FavouriteMiniCardProps } from 'src/modules/favourites/types'
 
 const FavouriteMiniCard = ({ item, currency, disabled, isMenuItem, onNavigate, onRemove }: FavouriteMiniCardProps) => {
@@ -17,7 +18,7 @@ const FavouriteMiniCard = ({ item, currency, disabled, isMenuItem, onNavigate, o
   return (
     <div ref={rowRef} data-menu-item className='relative flex shrink-0 items-center overflow-hidden rounded-xl transition-colors duration-150 hover:bg-accent'>
       <Link
-        to={`/application/${id}`}
+        to={applicationViewPath(id)}
         role={role}
         onClick={onNavigate}
         className='flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2 pr-10 outline-none focus-visible:bg-accent focus-visible:shadow-[inset_2px_0_0_var(--neon)]'

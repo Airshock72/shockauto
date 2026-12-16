@@ -385,6 +385,12 @@ export interface ApplicationLifetime {
 
 export interface ApplicationLifetimeRingProps {
   readonly lifetime: ApplicationLifetime
+  readonly withTooltip?: boolean
+}
+
+export interface ApplicationLifetimeInfoProps {
+  readonly lifetime: ApplicationLifetime
+  readonly expiresAt: string
 }
 
 export interface ApplicationCardProps extends ComponentProps<'article'> {
@@ -411,6 +417,7 @@ export interface ApplicationCardHandle {
   readonly currencySwitchOptions: Array<SegmentedSwitchOption<Currency>>
   readonly canDisable: boolean
   readonly lifetime: ApplicationLifetime | null
+  readonly openView: () => void
   readonly showEditUnavailable: () => void
 }
 
@@ -510,4 +517,93 @@ export interface StatusActionAlertProps {
   readonly onConfirm: () => void
   readonly onClose: () => void
   readonly onAfterClose: () => void
+}
+
+export interface ApplicationViewSpec extends ApplicationCardSpec {
+  readonly toneClassName: string
+}
+
+export interface ApplicationViewSpecGroup {
+  readonly key: string
+  readonly title: string
+  readonly icon: SpecIcon
+  readonly specs: Array<ApplicationCardSpec>
+}
+
+export interface ApplicationViewFeature {
+  readonly key: VehicleFeature
+  readonly label: string
+  readonly icon: SpecIcon
+}
+
+export interface ApplicationViewItem {
+  readonly id: string
+  readonly status: ApplicationStatus
+  readonly isOwner: boolean
+  readonly category: ApplicationCategory
+  readonly title: string
+  readonly year: number
+  readonly trimLevel: string | null
+  readonly dealType: string
+  readonly imageUrls: Array<string>
+  readonly highlights: Array<ApplicationViewSpec>
+  readonly specGroups: Array<ApplicationViewSpecGroup>
+  readonly features: Array<ApplicationViewFeature>
+  readonly description: string | null
+  readonly location: string
+  readonly isCustomsCleared: boolean | null
+  readonly youtubeVideoId: string | null
+  readonly prices: Record<Currency, string | null>
+  readonly originalCurrency: Currency
+  readonly isPriceNegotiable: boolean
+  readonly contactName: string
+  readonly phone: string
+  readonly maskedPhone: string
+  readonly phoneHref: string
+  readonly publishedAt: string
+  readonly expiresAt: string
+  readonly lifetime: ApplicationLifetime | null
+}
+
+export interface ApplicationView {
+  readonly t: TFunction
+  readonly item: ApplicationViewItem | null
+  readonly isLoading: boolean
+  readonly isNotFound: boolean
+  readonly PlaceholderIcon: LucideIcon
+  readonly currency: Currency
+  readonly price: string | null
+  readonly hasPrice: boolean
+  readonly isConvertible: boolean
+  readonly currencySwitchOptions: Array<SegmentedSwitchOption<Currency>>
+  readonly isPhoneVisible: boolean
+  readonly setCurrency: (currency: Currency) => void
+  readonly showPhone: () => void
+  readonly copyId: () => Promise<void>
+  readonly goBack: () => void
+  readonly openMyApplications: () => void
+}
+
+export interface ApplicationViewGalleryProps {
+  readonly applicationId: string
+  readonly images: Array<string>
+  readonly alt: string
+  readonly dealType: string
+  readonly PlaceholderIcon: LucideIcon
+}
+
+export interface ApplicationViewGallery extends ApplicationImageGallery {
+  readonly thumbnailsRef: RefObject<HTMLDivElement | null>
+}
+
+export interface ApplicationViewTileProps extends ComponentProps<'section'> {
+  readonly icon?: SpecIcon
+  readonly title?: string
+  readonly aside?: ReactNode
+}
+
+export interface ApplicationViewDetailTiles {
+  readonly features: string
+  readonly description: string
+  readonly video: string
 }

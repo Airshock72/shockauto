@@ -1,6 +1,7 @@
 import * as PrivateApi from 'src/api/privateRequest'
-import type { GlobalResponse } from 'src/api/types/apiGlobalTypes.ts'
+import type { GlobalResponse, GUID } from 'src/api/types/apiGlobalTypes.ts'
 import type {
+  ApplicationDetailsData,
   ApplicationsData,
   ApplicationStatusCountsData,
   ChangeApplicationFavouriteParams,
@@ -10,11 +11,16 @@ import type {
   FavouriteApplicationsData,
   GetApplicationsParams
 } from 'src/api/applications/types.ts'
-import { parseApplications, parseApplicationStatusCounts, parseCreateApplication, parseFavouriteApplications } from 'src/api/applications/parsers.ts'
+import { parseApplication, parseApplications, parseApplicationStatusCounts, parseCreateApplication, parseFavouriteApplications } from 'src/api/applications/parsers.ts'
 
 export const getApplications = async (params: GetApplicationsParams): Promise<ApplicationsData> => {
   const response = await PrivateApi.get('/Application', params)
   return parseApplications(response)
+}
+
+export const getApplication = async (id: GUID): Promise<ApplicationDetailsData> => {
+  const response = await PrivateApi.get(`/Application/${encodeURIComponent(id)}`)
+  return parseApplication(response)
 }
 
 export const getApplicationStatusCounts = async (): Promise<ApplicationStatusCountsData> => {

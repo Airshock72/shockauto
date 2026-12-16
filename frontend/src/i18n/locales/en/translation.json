@@ -330,6 +330,9 @@
         "view": "View photo"
       },
       "actions": {
+        "view": {
+          "label": "View"
+        },
         "disable": {
           "label": "Disable",
           "alertTitle": "Disable listing",
@@ -364,6 +367,41 @@
       "expired": "Expired",
       "disabled": "Disabled",
       "blocked": "Blocked"
+    },
+    "view": {
+      "back": "Back",
+      "idLabel": "Application ID",
+      "copyId": "Copy ID",
+      "idCopied": "ID copied",
+      "copyFailed": "Could not copy",
+      "published": "Published {{date}}",
+      "expiresAt": "Expires {{date}}",
+      "noImages": "No photos added",
+      "thumbnails": "Photo thumbnails",
+      "featuresCount_one": "{{count}} feature",
+      "featuresCount_other": "{{count}} features",
+      "noFeatures": "No features specified",
+      "showPhone": "Show number",
+      "call": "Call",
+      "videoTitle": "Application video",
+      "notFound": {
+        "title": "Application not found",
+        "description": "It may have been deleted or is no longer active",
+        "action": "My applications"
+      },
+      "sections": {
+        "specs": "Specifications",
+        "features": "Features",
+        "description": "Description",
+        "video": "Video",
+        "location": "Location",
+        "contact": "Contact"
+      },
+      "specGroups": {
+        "powertrain": "Powertrain",
+        "body": "Body & safety",
+        "appearance": "Colour & interior"
+      }
     }
   },
   "errors": {

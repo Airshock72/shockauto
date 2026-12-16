@@ -183,3 +183,76 @@ export interface FavouriteApplicationsData {
     readonly data: Array<FavouriteApplicationItem>
     readonly status: ResponseStatuses
 }
+
+export type VehicleBody =
+  | 'Sedan'
+  | 'Suv'
+  | 'Coupe'
+  | 'Hatchback'
+  | 'StationWagon'
+  | 'Convertible'
+  | 'Pickup'
+  | 'Minivan'
+  | 'Limousine'
+  | 'Crossover'
+
+export type ApplicationFeatureFlags = { readonly [K in keyof ApplicationFeatureParams]: boolean | null }
+
+export interface ApplicationDetails extends ApplicationFeatureFlags {
+    readonly id: GUID
+    readonly status: ApplicationStatus
+    readonly category: VehicleCategory
+    readonly isForSale: boolean
+    readonly isOwner: boolean
+
+    readonly manufacturerName: string
+    readonly modelName: string
+    readonly year: number
+    readonly trimLevel: string | null
+    readonly fuelType: Fuel
+    readonly fuelTypeNameKa: string
+    readonly fuelTypeNameEn: string
+    readonly bodyType: VehicleBody | null
+    readonly bodyTypeNameKa: string | null
+    readonly bodyTypeNameEn: string | null
+    readonly cylinderCount: number
+    readonly engineDisplacement: number | null
+    readonly hasTurbo: boolean | null
+
+    readonly mileage: number
+    readonly isKm: boolean
+    readonly isLeftSteeringWheel: boolean
+    readonly transmissionType: Transmission
+    readonly driveTrain: DriveTrain
+    readonly doorsCount: number
+    readonly hasThirdRowSeats: boolean | null
+    readonly hasCatalyticConverter: boolean | null
+    readonly hasAirbags: number
+    readonly exteriorColor: ExteriorColor
+    readonly interiorColor: InteriorColor
+    readonly interiorMaterial: InteriorMaterial
+
+    readonly description: string | null
+
+    readonly locationNameKa: string
+    readonly locationNameEn: string
+    readonly isCustomsCleared: boolean | null
+
+    readonly imageUrls: Array<string>
+    readonly youtubeVideoUrl: string | null
+
+    readonly price: number
+    readonly currencyCode: string
+    readonly isPriceNegotiable: boolean | null
+
+    readonly contactName: string
+    readonly mobilePhone: string
+
+    readonly dateCreated: string
+    readonly dateExpires: string
+}
+
+export interface ApplicationDetailsData {
+    readonly data: ApplicationDetails | null
+    readonly status: ResponseStatuses
+}

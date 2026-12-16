@@ -1,5 +1,8 @@
 import type { GlobalResponse } from 'src/api/types/apiGlobalTypes.ts'
 import type {
+  ApplicationDetails,
+  ApplicationDetailsData,
+  ApplicationFeatureFlags,
   ApplicationListItem,
   ApplicationsData,
   ApplicationStatusCounts,
@@ -105,5 +108,94 @@ export const parseFavouriteApplications = (response: GlobalResponse): FavouriteA
   } catch (err) {
     throwException(err)
     return { data: [], status: response.status }
+  }
+}
+
+const featureFlagKeys: Array<keyof ApplicationFeatureFlags> = [
+  'hasPowerSteering',
+  'hasOnBoardComputer',
+  'hasAirConditioning',
+  'hasParkingSensors',
+  'hasRearViewCamera',
+  'hasPowerWindows',
+  'hasClimateControl',
+  'hasCruiseControl',
+  'hasStartStopSystem',
+  'hasSunroof',
+  'hasHeatedSeats',
+  'hasSeatMemory',
+  'hasAbs',
+  'hasTractionControl',
+  'hasCentralLocking',
+  'hasAlarm',
+  'hasFogLights',
+  'hasNavigationSystem',
+  'hasAux',
+  'hasBluetooth',
+  'hasMultifunctionSteeringWheel',
+  'hasAlloyWheels',
+  'hasSpareTire',
+  'isAdaptedForPeopleWithDisabilities'
+]
+
+const parseFeatureFlags = (application: Partial<ApplicationFeatureFlags>): ApplicationFeatureFlags =>
+  Object.fromEntries(featureFlagKeys.map((key) => [key, application[key] ?? null])) as unknown as ApplicationFeatureFlags
+
+export const parseApplication = (response: GlobalResponse): ApplicationDetailsData => {
+  if (!response.content) return { data: null, status: response.status }
+  const application = response.content as ApplicationDetails
+  try {
+    return {
+      data: {
+        ...parseFeatureFlags(application),
+        id: application.id ?? '',
+        status: application.status ?? 'Active',
+        category: application.category ?? 'Automobile',
+        isForSale: application.isForSale ?? true,
+        isOwner: application.isOwner ?? false,
+        manufacturerName: application.manufacturerName ?? '',
+        modelName: application.modelName ?? '',
+        year: application.year ?? 0,
+        trimLevel: application.trimLevel ?? null,
+        fuelType: application.fuelType ?? 'Gasoline',
+        fuelTypeNameKa: application.fuelTypeNameKa ?? '',
+        fuelTypeNameEn: application.fuelTypeNameEn ?? '',
+        bodyType: application.bodyType ?? null,
+        bodyTypeNameKa: application.bodyTypeNameKa ?? null,
+        bodyTypeNameEn: application.bodyTypeNameEn ?? null,
+        cylinderCount: application.cylinderCount ?? 0,
+        engineDisplacement: application.engineDisplacement ?? null,
+        hasTurbo: application.hasTurbo ?? null,
+        mileage: application.mileage ?? 0,
+        isKm: application.isKm ?? true,
+        isLeftSteeringWheel: application.isLeftSteeringWheel ?? true,
+        transmissionType: application.transmissionType ?? 'Manual',
+        driveTrain: application.driveTrain ?? 'FrontWheelDrive',
+        doorsCount: application.doorsCount ?? 0,
+        hasThirdRowSeats: application.hasThirdRowSeats ?? null,
+        hasCatalyticConverter: application.hasCatalyticConverter ?? null,
+        hasAirbags: application.hasAirbags ?? 0,
+        exteriorColor: application.exteriorColor ?? 'White',
+        interiorColor: application.interiorColor ?? 'Black',
+        interiorMaterial: application.interiorMaterial ?? 'Fabric',
+        description: application.description ?? null,
+        locationNameKa: application.locationNameKa ?? '',
+        locationNameEn: application.locationNameEn ?? '',
+        isCustomsCleared: application.isCustomsCleared ?? null,
+        imageUrls: application.imageUrls ?? [],
+        youtubeVideoUrl: application.youtubeVideoUrl ?? null,
+        price: application.price ?? 0,
+        currencyCode: application.currencyCode ?? '',
+        isPriceNegotiable: application.isPriceNegotiable ?? null,
+        contactName: application.contactName ?? '',
+        mobilePhone: application.mobilePhone ?? '',
+        dateCreated: application.dateCreated ?? '',
+        dateExpires: application.dateExpires ?? ''
+      },
+      status: response.status
+    }
+  } catch (err) {
+    throwException(err)
+    return { data: null, status: response.status }
   }
 }

@@ -330,6 +330,9 @@
         "view": "ფოტოს ნახვა"
       },
       "actions": {
+        "view": {
+          "label": "ნახვა"
+        },
         "disable": {
           "label": "გამორთვა",
           "alertTitle": "განცხადების გამორთვა",
@@ -364,6 +367,41 @@
       "expired": "ვადაგასული",
       "disabled": "გამორთული",
       "blocked": "დაბლოკილი"
+    },
+    "view": {
+      "back": "უკან",
+      "idLabel": "განცხადების ID",
+      "copyId": "ID-ის კოპირება",
+      "idCopied": "ID დაკოპირდა",
+      "copyFailed": "კოპირება ვერ მოხერხდა",
+      "published": "გამოქვეყნდა {{date}}",
+      "expiresAt": "ვადა იწურება {{date}}",
+      "noImages": "ფოტოები არ არის დამატებული",
+      "thumbnails": "ფოტოების მინიატურები",
+      "featuresCount_one": "{{count}} პარამეტრი",
+      "featuresCount_other": "{{count}} პარამეტრი",
+      "noFeatures": "დამატებითი პარამეტრები მითითებული არ არის",
+      "showPhone": "ნომრის ნახვა",
+      "call": "დარეკვა",
+      "videoTitle": "განცხადების ვიდეო",
+      "notFound": {
+        "title": "განცხადება ვერ მოიძებნა",
+        "description": "შესაძლოა განცხადება წაშლილია ან აღარ არის აქტიური",
+        "action": "ჩემი განცხადებები"
+      },
+      "sections": {
+        "specs": "ძირითადი მახასიათებლები",
+        "features": "დამატებითი პარამეტრები",
+        "description": "აღწერა",
+        "video": "ვიდეო",
+        "location": "მდებარეობა",
+        "contact": "კონტაქტი"
+      },
+      "specGroups": {
+        "powertrain": "ძრავი და ტრანსმისია",
+        "body": "ძარა და უსაფრთხოება",
+        "appearance": "ფერი და სალონი"
+      }
     }
   },
   "errors": {

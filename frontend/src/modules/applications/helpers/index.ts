@@ -170,6 +170,11 @@ export const priceFractionDigits = 2
 
 const priceFactor = 10 ** priceFractionDigits
 
+const priceGroupSeparator = '\u00a0'
+
+export const formatPriceNumber = (value: number): string =>
+  value.toLocaleString('en-US', { maximumFractionDigits: priceFractionDigits }).replaceAll(',', priceGroupSeparator)
+
 export const toPrice = (value: string): string | null => {
   if (!value) return null
   return Number(value) > maxPrice ? String(maxPrice) : value
