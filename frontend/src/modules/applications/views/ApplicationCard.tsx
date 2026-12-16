@@ -15,6 +15,7 @@ import {
 import ApplicationLifetimeRing from 'src/modules/applications/views/ApplicationLifetimeRing.tsx'
 import ApplicationImageGallery from 'src/modules/applications/views/ApplicationImageGallery.tsx'
 import ApplicationStatusBadge from 'src/modules/applications/views/ApplicationStatusBadge.tsx'
+import FavouriteButton from 'src/modules/favourites/views/FavouriteButton.tsx'
 import { type ApplicationCardProps, ApplicationStatusAction } from 'src/modules/applications/types'
 
 const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusAction, className, ...props }: ApplicationCardProps) => {
@@ -73,6 +74,7 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
             </span>
           )}
         </div>
+        <FavouriteButton applicationId={id} className='absolute bottom-2.5 left-2.5 z-20' />
       </div>
 
       <div className='flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5'>

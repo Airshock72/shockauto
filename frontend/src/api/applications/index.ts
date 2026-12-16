@@ -3,12 +3,14 @@ import type { GlobalResponse } from 'src/api/types/apiGlobalTypes.ts'
 import type {
   ApplicationsData,
   ApplicationStatusCountsData,
+  ChangeApplicationFavouriteParams,
   ChangeApplicationStatusParams,
   CreateApplicationData,
   CreateApplicationParams,
+  FavouriteApplicationsData,
   GetApplicationsParams
 } from 'src/api/applications/types.ts'
-import { parseApplications, parseApplicationStatusCounts, parseCreateApplication } from 'src/api/applications/parsers.ts'
+import { parseApplications, parseApplicationStatusCounts, parseCreateApplication, parseFavouriteApplications } from 'src/api/applications/parsers.ts'
 
 export const getApplications = async (params: GetApplicationsParams): Promise<ApplicationsData> => {
   const response = await PrivateApi.get('/Application', params)
@@ -27,4 +29,13 @@ export const createApplication = async (params: CreateApplicationParams): Promis
 
 export const changeApplicationStatus = (params: ChangeApplicationStatusParams): Promise<GlobalResponse> => {
   return PrivateApi.put('/Application/ChangeStatus', params)
+}
+
+export const getFavouriteApplications = async (): Promise<FavouriteApplicationsData> => {
+  const response = await PrivateApi.get('/Application/GetFavourites')
+  return parseFavouriteApplications(response)
+}
+
+export const changeApplicationFavourite = (params: ChangeApplicationFavouriteParams): Promise<GlobalResponse> => {
+  return PrivateApi.put('/Application/ChangeFavourite', params)
 }

@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { ChevronRight, Globe, LogOut, Palette } from 'lucide-react'
+import { ChevronRight, Globe, Heart, LogOut, Palette } from 'lucide-react'
 import { cn } from 'src/core/lib/utils'
 import UserAvatar from 'src/modules/header/views/UserAvatar.tsx'
 import LanguageSwitcher from 'src/core/components/switchers/LanguageSwitcher.tsx'
@@ -8,9 +8,12 @@ import ThemeSwitcher from 'src/core/components/switchers/ThemeSwitcher.tsx'
 import Button from 'src/core/components/buttons/Button.tsx'
 import useMobileMenu from 'src/modules/header/hooks/useMobileMenu.ts'
 import { userMenuLinks } from 'src/modules/header/helpers'
+import FavouritesList from 'src/modules/favourites/views/FavouritesList.tsx'
+import FavouritesCurrencySwitch from 'src/modules/favourites/views/FavouritesCurrencySwitch.tsx'
+import FavouritesCount from 'src/modules/favourites/views/FavouritesCount.tsx'
 
 const MobileMenu = () => {
-  const { t, user, logout, resolvedTheme, isOpen, panelRef, close, toggle } = useMobileMenu()
+  const { t, user, logout, resolvedTheme, favouritesCount, isOpen, panelRef, close, toggle } = useMobileMenu()
 
   return (
     <>
@@ -76,6 +79,19 @@ const MobileMenu = () => {
                   </li>
                 ))}
               </ul>
+
+              <section data-menu-item aria-labelledby='mobile-favourites-title' className='rounded-2xl border bg-card/60 p-2'>
+                <div className='flex items-center gap-3 px-2 pt-1.5 pb-1'>
+                  <h2 id='mobile-favourites-title' className='flex flex-1 items-center gap-3 text-sm font-semibold'>
+                    <Heart aria-hidden='true' className='size-4.5 fill-primary text-primary' />
+                    <span className='flex-1'>{t('header.favourites')}</span>
+                    <FavouritesCount count={favouritesCount} />
+                  </h2>
+                  <FavouritesCurrencySwitch />
+                </div>
+                <div className='my-2 h-px bg-linear-to-r from-transparent via-border to-transparent' />
+                <FavouritesList isMenuItem={false} onNavigate={close} />
+              </section>
 
               <div data-menu-item className='space-y-3 rounded-2xl border bg-card/60 p-4'>
                 <div className='flex flex-wrap items-center justify-between gap-3'>

@@ -5,7 +5,9 @@ import type {
   ApplicationStatusCounts,
   ApplicationStatusCountsData,
   CreateApplicationData,
-  CreatedApplication
+  CreatedApplication,
+  FavouriteApplicationItem,
+  FavouriteApplicationsData
 } from 'src/api/applications/types.ts'
 import { errorObject, throwException } from 'src/core/helpers'
 
@@ -82,5 +84,26 @@ export const parseCreateApplication = (response: GlobalResponse): CreateApplicat
   } catch (err) {
     throwException(err)
     return errorObject
+  }
+}
+
+export const parseFavouriteApplications = (response: GlobalResponse): FavouriteApplicationsData => {
+  if (!response.content) return { data: [], status: response.status }
+  const content = response.content as Array<FavouriteApplicationItem>
+  try {
+    return {
+      data: content.map((application) => ({
+        id: application.id ?? '',
+        manufacturerName: application.manufacturerName ?? '',
+        modelName: application.modelName ?? '',
+        imageUrl: application.imageUrl ?? null,
+        price: application.price ?? 0,
+        currencyCode: application.currencyCode ?? ''
+      })),
+      status: response.status
+    }
+  } catch (err) {
+    throwException(err)
+    return { data: [], status: response.status }
   }
 }

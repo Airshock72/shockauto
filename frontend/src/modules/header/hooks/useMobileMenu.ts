@@ -5,12 +5,14 @@ import useTheme from 'src/core/hooks/useTheme.ts'
 import useLogout from 'src/modules/header/hooks/useLogout.ts'
 import useMenuReveal from 'src/modules/header/hooks/useMenuReveal.ts'
 import { useMobileMenuReducer } from 'src/modules/header/store/mobileMenu.ts'
+import useFavourites from 'src/modules/favourites/hooks/useFavourites.ts'
 
 const useMobileMenu = () => {
   const { t } = useTranslation()
   const user = useCurrentUser()
   const logout = useLogout()
   const { resolvedTheme } = useTheme()
+  const { items: favourites } = useFavourites()
   const [state, dispatch] = useMobileMenuReducer()
   const { isOpen } = state
   const panelRef = useRef<HTMLElement>(null)
@@ -41,6 +43,7 @@ const useMobileMenu = () => {
     user,
     logout,
     resolvedTheme,
+    favouritesCount: favourites.length,
     isOpen,
     panelRef,
     close,

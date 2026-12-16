@@ -43,6 +43,7 @@ const useDropdown = () => {
       close()
       return
     }
+    if (event.defaultPrevented) return
 
     const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(menuItemSelector))
     const current = items.indexOf(document.activeElement as HTMLElement)

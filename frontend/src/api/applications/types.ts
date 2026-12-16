@@ -164,3 +164,22 @@ export interface ApplicationStatusCountsData {
     readonly data: ApplicationStatusCounts
     readonly status: ResponseStatuses
 }
+
+export interface ChangeApplicationFavouriteParams {
+    readonly id: GUID
+    readonly isFavourite: boolean
+}
+
+export interface FavouriteApplicationItem {
+    readonly id: GUID
+    readonly manufacturerName: string
+    readonly modelName: string
+    readonly imageUrl: string | null
+    readonly price: number
+    readonly currencyCode: string
+}
+
+export interface FavouriteApplicationsData {
+    readonly data: Array<FavouriteApplicationItem>
+    readonly status: ResponseStatuses
+}

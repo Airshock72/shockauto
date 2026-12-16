@@ -52,6 +52,7 @@
     "settings": "Settings",
     "logout": "Log out",
     "language": "Language",
+    "favourites": "Favourites",
     "theme": "Theme",
     "createApplication": "Add listing"
   },
@@ -524,5 +525,12 @@
     "label": "Featured cars",
     "showSlide": "Show slide {{index}}",
     "showSlideWithTitle": "Show slide {{index}}: {{title}}"
+  },
+  "favourites": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "added": "Listing added to favourites",
+    "removed": "Listing removed from favourites",
+    "empty": "You have no favourite listings yet"
   }
 }

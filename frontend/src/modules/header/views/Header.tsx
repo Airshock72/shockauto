@@ -5,6 +5,7 @@ import MobileMenu from 'src/modules/header/views/MobileMenu.tsx'
 import CreateApplicationButton from 'src/modules/header/views/CreateApplicationButton.tsx'
 import LanguageSwitcher from 'src/core/components/switchers/LanguageSwitcher.tsx'
 import ThemeSwitcher from 'src/core/components/switchers/ThemeSwitcher.tsx'
+import FavouritesMenu from 'src/modules/favourites/views/FavouritesMenu.tsx'
 import useMediaQuery from 'src/core/hooks/useMediaQuery.ts'
 import { hasAuthToken } from 'src/core/helpers/auth.ts'
 import useHeaderIntro from 'src/modules/header/hooks/useHeaderIntro.ts'
@@ -34,6 +35,7 @@ const Header = () => {
                 {isLoggedIn && <div data-header-action><CreateApplicationButton /></div>}
                 <div data-header-action><ThemeSwitcher /></div>
                 <div data-header-action><LanguageSwitcher /></div>
+                {isLoggedIn && <div data-header-action><FavouritesMenu /></div>}
                 <span data-header-action aria-hidden='true' className='h-6 w-px bg-border' />
                 <div data-header-action><UserMenu /></div>
               </div>

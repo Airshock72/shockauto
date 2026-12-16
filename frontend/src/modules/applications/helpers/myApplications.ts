@@ -199,7 +199,7 @@ const exteriorColors = Object.fromEntries(
   Object.entries(exteriorColorParams).map(([color, param]) => [param, color])
 ) as Record<ExteriorColor, VehicleColor>
 
-const formatAmount = (amount: number, currency: Currency, language: Language): string =>
+export const formatAmount = (amount: number, currency: Currency, language: Language): string =>
   `${amount.toLocaleString(language, { maximumFractionDigits: priceFractionDigits })} ${currencySymbols[currency]}`
 
 const getPrices = (
