@@ -144,7 +144,7 @@ const FileDropzone = ({
 
       <PhotoPreviewModal
         isOpen={isPreviewOpen}
-        photos={value.map(({ id, file, previewUrl }) => ({ id, src: previewUrl, alt: file.name }))}
+        photos={value.map(({ id, file, previewUrl }) => ({ id, src: previewUrl, alt: file?.name ?? '' }))}
         index={Math.min(previewIndex, Math.max(value.length - 1, 0))}
         onIndexChange={changePreview}
         onClose={closePreview}

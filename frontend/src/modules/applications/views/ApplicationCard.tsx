@@ -38,7 +38,7 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
     canDisable,
     lifetime,
     openView,
-    showEditUnavailable
+    openEdit
   } = useApplicationCard(application, currency)
   const statusTagClassName = statusTagClassNames[status]
   const statusActions = [
@@ -164,7 +164,7 @@ const ApplicationCard = ({ application, currency, onCurrencyChange, onStatusActi
             size='sm'
             leftIcon={<Pencil aria-hidden='true' />}
             className={cn('w-full justify-start border px-3 hover:[&_svg]:scale-110 [&_svg]:transition-transform', editButtonClassName)}
-            onClick={showEditUnavailable}
+            onClick={openEdit}
           >
             <span className='truncate'>{t('applications.myApplications.actions.edit.label')}</span>
           </Button>

@@ -216,6 +216,8 @@ export interface CreateOrEditApplication {
   readonly errors: ApplicationFormErrors
   readonly stepProgress: Record<ApplicationStep, StepProgress>
   readonly isPublishing: boolean
+  readonly isEdit: boolean
+  readonly isLoading: boolean
   readonly manufacturers: Manufacturers
   readonly models: Models
   readonly gasolineTypes: GasolineTypes
@@ -418,7 +420,7 @@ export interface ApplicationCardHandle {
   readonly canDisable: boolean
   readonly lifetime: ApplicationLifetime | null
   readonly openView: () => void
-  readonly showEditUnavailable: () => void
+  readonly openEdit: () => void
 }
 
 export interface ApplicationImageGalleryProps {
@@ -582,6 +584,7 @@ export interface ApplicationView {
   readonly copyId: () => Promise<void>
   readonly goBack: () => void
   readonly openMyApplications: () => void
+  readonly openEdit: () => void
 }
 
 export interface ApplicationViewGalleryProps {

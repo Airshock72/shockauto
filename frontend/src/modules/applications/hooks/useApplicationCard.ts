@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { categoryPlaceholderIcons, currencyOptions } from 'src/modules/applications/helpers'
-import { applicationViewPath } from 'src/modules/applications/helpers/applicationView.ts'
+import { applicationEditPath, applicationViewPath } from 'src/modules/applications/helpers/applicationView.ts'
 import { type ApplicationCardHandle, type ApplicationCardItem, ApplicationStatus, type Currency } from 'src/modules/applications/types'
 
 const useApplicationCard = (application: ApplicationCardItem, currency: Currency): ApplicationCardHandle => {
@@ -18,7 +17,7 @@ const useApplicationCard = (application: ApplicationCardItem, currency: Currency
 
   const openView = () => navigate(applicationViewPath(id))
 
-  const showEditUnavailable = () => toast.info(t('applications.myApplications.actions.edit.unavailable'))
+  const openEdit = () => navigate(applicationEditPath(id))
 
   return {
     t,
@@ -38,7 +37,7 @@ const useApplicationCard = (application: ApplicationCardItem, currency: Currency
     canDisable,
     lifetime,
     openView,
-    showEditUnavailable
+    openEdit
   }
 }
 

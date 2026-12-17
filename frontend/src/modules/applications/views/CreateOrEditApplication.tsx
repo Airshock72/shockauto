@@ -30,6 +30,8 @@ const CreateOrEditApplication = () => {
     errors,
     stepProgress,
     isPublishing,
+    isEdit,
+    isLoading,
     manufacturers,
     models,
     gasolineTypes,
@@ -42,6 +44,7 @@ const CreateOrEditApplication = () => {
     publish
   } = useCreateOrEditApplication()
   const { containerRef, asideRef, liquidRef, turbulenceRef, isDocked } = useDockedCards()
+  const isDisabled = isPublishing || isLoading
 
   return (
     <main className='container flex-1 py-8 md:py-12'>
@@ -80,12 +83,12 @@ const CreateOrEditApplication = () => {
               <FilePlus2 aria-hidden='true' />
             </span>
             <div className='space-y-1'>
-              <h1 className='text-display-sm font-bold'>{t('applications.title')}</h1>
+              <h1 className='text-display-sm font-bold'>{t(isEdit ? 'applications.editTitle' : 'applications.title')}</h1>
               <p className='text-sm text-muted-foreground'>{t('applications.subtitle')}</p>
             </div>
           </header>
 
-          <CategoryTabs value={category} disabled={isPublishing} onChange={changeCategory} />
+          <CategoryTabs value={category} disabled={isDisabled} onChange={changeCategory} />
 
           <Divider className='my-6' />
 
@@ -108,21 +111,21 @@ const CreateOrEditApplication = () => {
                     models={models}
                     gasolineTypes={gasolineTypes}
                     carCategories={carCategories}
-                    disabled={isPublishing}
+                    disabled={isDisabled}
                     onValueChange={handleValueChange}
                   />
                 )}
                 {step.value === ApplicationStep.Location && (
-                  <LocationFields values={values} errors={errors} locations={locations} disabled={isPublishing} onValueChange={handleValueChange} />
+                  <LocationFields values={values} errors={errors} locations={locations} disabled={isDisabled} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Media && (
-                  <MediaFields values={values} errors={errors} disabled={isPublishing} onValueChange={handleValueChange} />
+                  <MediaFields values={values} errors={errors} disabled={isDisabled} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Price && (
-                  <PriceFields values={values} errors={errors} disabled={isPublishing} onValueChange={handleValueChange} />
+                  <PriceFields values={values} errors={errors} disabled={isDisabled} onValueChange={handleValueChange} />
                 )}
                 {step.value === ApplicationStep.Contact && (
-                  <ContactFields values={values} errors={errors} disabled={isPublishing} onValueChange={handleValueChange} />
+                  <ContactFields values={values} errors={errors} disabled={isDisabled} onValueChange={handleValueChange} />
                 )}
               </ExpandableSection>
             ))}
@@ -134,10 +137,11 @@ const CreateOrEditApplication = () => {
               shimmer
               leftIcon={<Send />}
               className='w-full sm:w-auto sm:min-w-48'
+              disabled={isLoading}
               loading={isPublishing}
               onClick={publish}
             >
-              {t('applications.publish')}
+              {t(isEdit ? 'applications.edit' : 'applications.publish')}
             </Button>
           </div>
         </Card>

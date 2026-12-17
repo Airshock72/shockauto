@@ -1,5 +1,6 @@
 import { type Dispatch, useReducer } from 'react'
 import type { ID } from 'src/api/types/apiGlobalTypes.ts'
+import type { ApplicationDetails } from 'src/api/applications/types.ts'
 import type { DroppedFile } from 'src/core/types/fileDropzone.ts'
 import {
   ApplicationCategory,
@@ -62,6 +63,13 @@ export interface CreateOrEditApplicationStore {
   readonly values: ApplicationFormValues
   readonly isSubmitted: boolean
   readonly isPublishing: boolean
+  readonly application: ApplicationDetails | null
+  readonly isLoading: boolean
+}
+
+export interface ApplicationPrefill {
+  readonly category: ApplicationCategory
+  readonly values: ApplicationFormValues
 }
 
 export type SET_CATEGORY = 'SET_CATEGORY'
@@ -71,6 +79,8 @@ export type SET_VALUES = 'SET_VALUES'
 export type PREFILL_CONTACT = 'PREFILL_CONTACT'
 export type SET_SUBMITTED = 'SET_SUBMITTED'
 export type SET_PUBLISHING = 'SET_PUBLISHING'
+export type SET_APPLICATION = 'SET_APPLICATION'
+export type PREFILL_APPLICATION = 'PREFILL_APPLICATION'
 
 export type CreateOrEditApplicationActions =
   | { type: SET_CATEGORY, readonly payload: ApplicationCategory }
@@ -80,6 +90,8 @@ export type CreateOrEditApplicationActions =
   | { type: PREFILL_CONTACT, readonly payload: ContactPrefill }
   | { type: SET_SUBMITTED, readonly payload: boolean }
   | { type: SET_PUBLISHING, readonly payload: boolean }
+  | { type: SET_APPLICATION, readonly payload: ApplicationDetails }
+  | { type: PREFILL_APPLICATION, readonly payload: ApplicationPrefill }
 
 const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
   category: ApplicationCategory.Car,
@@ -127,11 +139,13 @@ const initialCreateOrEditApplicationStore: CreateOrEditApplicationStore = {
     contactPhone: null
   },
   isSubmitted: false,
-  isPublishing: false
+  isPublishing: false,
+  application: null,
+  isLoading: false
 }
 
-export const useCreateOrEditApplicationReducer = (): [CreateOrEditApplicationStore, Dispatch<CreateOrEditApplicationActions>] => {
-  return useReducer(createOrEditApplicationReducer, initialCreateOrEditApplicationStore)
+export const useCreateOrEditApplicationReducer = (isEdit: boolean): [CreateOrEditApplicationStore, Dispatch<CreateOrEditApplicationActions>] => {
+  return useReducer(createOrEditApplicationReducer, { ...initialCreateOrEditApplicationStore, isLoading: isEdit })
 }
 
 export const createOrEditApplicationReducer = (
@@ -183,6 +197,18 @@ export const createOrEditApplicationReducer = (
     return {
       ...state,
       isPublishing: action.payload
+    }
+  case 'SET_APPLICATION':
+    return {
+      ...state,
+      application: action.payload
+    }
+  case 'PREFILL_APPLICATION':
+    return {
+      ...state,
+      category: action.payload.category,
+      values: action.payload.values,
+      isLoading: false
     }
   default:
     return state

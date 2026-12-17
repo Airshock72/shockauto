@@ -38,7 +38,9 @@ import {
   transmissionLabels
 } from 'src/modules/applications/helpers/myApplications.ts'
 
-export const applicationViewPath = (id: string): string => `/application/view/${encodeURIComponent(id)}`
+export const applicationViewPath = (id: string): string => `/applications/view/${encodeURIComponent(id)}`
+
+export const applicationEditPath = (id: string): string => `/applications/edit/${encodeURIComponent(id)}`
 
 export const viewButtonClassName = 'border-info/25 bg-info/5 text-info hover:border-info/50 hover:bg-info/10 hover:text-info'
 

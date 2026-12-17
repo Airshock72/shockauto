@@ -41,7 +41,7 @@ const ApplicationViewGallery = ({ applicationId, images, alt, dealType, Placehol
 
   return (
     <div className='flex flex-col gap-3'>
-      <div className='relative aspect-[4/3] overflow-hidden rounded-xl bg-muted sm:aspect-video'>
+      <div className='relative aspect-4/3 overflow-hidden rounded-xl bg-muted sm:aspect-video'>
         {hasImages
           ? (
             <div
@@ -158,7 +158,7 @@ const ApplicationViewGallery = ({ applicationId, images, alt, dealType, Placehol
           ref={thumbnailsRef}
           role='group'
           aria-label={t('applications.view.thumbnails')}
-          className='flex snap-x gap-2.5 overflow-x-auto scroll-smooth px-0.5 py-1 [scrollbar-width:thin]'
+          className='flex snap-x gap-2.5 overflow-x-auto scroll-smooth px-0.5 py-1 scrollbar-thin'
         >
           {images.map((src, index) => {
             const isActive = index === activeIndex
@@ -171,7 +171,7 @@ const ApplicationViewGallery = ({ applicationId, images, alt, dealType, Placehol
                 aria-label={t('applications.myApplications.gallery.showImage', { index: index + 1 })}
                 aria-current={isActive || undefined}
                 className={cn(
-                  'group/thumb relative aspect-[4/3] w-24 shrink-0 snap-center overflow-hidden rounded-xl outline-none sm:w-28',
+                  'group/thumb relative aspect-4/3 w-24 shrink-0 snap-center overflow-hidden rounded-xl outline-none sm:w-28',
                   'ring-offset-2 ring-offset-background transition-[opacity,box-shadow,scale,translate] duration-300 ease-fluid',
                   'focus-visible:ring-2 focus-visible:ring-ring active:scale-95',
                   isActive
@@ -187,7 +187,7 @@ const ApplicationViewGallery = ({ applicationId, images, alt, dealType, Placehol
                   draggable={false}
                   className={cn(
                     'size-full object-cover transition-[scale,filter] duration-500 ease-fluid',
-                    isActive ? 'scale-105' : 'grayscale-[35%] group-hover/thumb:scale-110 group-hover/thumb:grayscale-0'
+                    isActive ? 'scale-105' : 'grayscale-35 group-hover/thumb:scale-110 group-hover/thumb:grayscale-0'
                   )}
                 />
                 {isActive && (

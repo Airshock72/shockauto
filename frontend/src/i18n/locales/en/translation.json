@@ -110,9 +110,12 @@
   },
   "applications": {
     "title": "Create application",
+    "editTitle": "Edit application",
     "subtitle": "Fill in the details and publish your listing",
     "publish": "Publish",
     "publishSuccess": "Your application was published successfully",
+    "edit": "Edit",
+    "editSuccess": "Your application was updated successfully",
     "categoryLabel": "Vehicle type",
     "categoryUnavailable": "This feature is unavailable in demo mode. Please contact the developer for more information.",
     "stepsLabel": "Application steps",
@@ -346,8 +349,7 @@
           "success": "Listing deleted successfully"
         },
         "edit": {
-          "label": "Edit",
-          "unavailable": "Editing isn't available in the demo version yet. It's coming soon."
+          "label": "Edit"
         }
       },
       "limit": {

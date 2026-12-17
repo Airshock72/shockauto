@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarDays, Copy, Eye, FileText, Hash, ListChecks, MapPin, Phone, PhoneCall, SearchX, ShieldCheck, ShieldX, Tag, UserRound } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Copy, Eye, FileText, Hash, ListChecks, MapPin, Pencil, Phone, PhoneCall, SearchX, ShieldCheck, ShieldX, Tag, UserRound } from 'lucide-react'
 import { cn } from 'src/core/lib/utils'
 import Card from 'src/core/components/cards/Card.tsx'
 import Button from 'src/core/components/buttons/Button.tsx'
@@ -17,6 +17,7 @@ import ApplicationViewTile from 'src/modules/applications/views/ApplicationViewT
 import ApplicationViewSkeleton from 'src/modules/applications/views/ApplicationViewSkeleton.tsx'
 import ApplicationLifetimeInfo from 'src/modules/applications/views/ApplicationLifetimeInfo.tsx'
 import ApplicationStatusBadge from 'src/modules/applications/views/ApplicationStatusBadge.tsx'
+import { editButtonClassName } from 'src/modules/applications/helpers/myApplications.ts'
 
 const ApplicationView = () => {
   const {
@@ -35,7 +36,8 @@ const ApplicationView = () => {
     showPhone,
     copyId,
     goBack,
-    openMyApplications
+    openMyApplications,
+    openEdit
   } = useApplicationView()
   const isLastInfoTileWide = item !== null && (item.highlights.length + (item.isCustomsCleared === null ? 0 : 1)) % 2 === 1
   const detailTiles = item && getDetailTileClassNames(Boolean(item.description), Boolean(item.youtubeVideoId))
@@ -86,6 +88,17 @@ const ApplicationView = () => {
                   <span className='shrink-0 rounded-lg bg-primary/10 px-2.5 py-0.5 text-sm font-semibold text-primary tabular-nums'>{item.year}</span>
                   {item.trimLevel && (
                     <span className='shrink-0 rounded-lg border bg-card/70 px-2.5 py-0.5 text-sm font-medium text-muted-foreground'>{item.trimLevel}</span>
+                  )}
+                  {item.isOwner && (
+                    <Button
+                      variant='ghost'
+                      size='sm'
+                      leftIcon={<Pencil aria-hidden='true' />}
+                      className={cn('shrink-0 border px-3 hover:[&_svg]:scale-110 [&_svg]:transition-transform', editButtonClassName)}
+                      onClick={openEdit}
+                    >
+                      {t('applications.myApplications.actions.edit.label')}
+                    </Button>
                   )}
                 </div>
                 <div className='flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground'>

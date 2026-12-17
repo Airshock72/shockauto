@@ -19,9 +19,9 @@ const ApplicationPreviewCard = ({ category, preview, showroom, isVertical }: App
 
   return (
     <Card className={cn('flex h-full animate-fade-up flex-col overflow-hidden p-0 sm:p-0', !isVertical && 'sm:flex-row')} style={{ animationDelay: '200ms' }}>
-      <div className={cn('relative aspect-video shrink-0 overflow-hidden bg-muted', !isVertical && 'sm:aspect-auto sm:w-2/5')}>
+      <div className={cn('relative aspect-video shrink-0 overflow-hidden bg-muted', !isVertical && 'sm:aspect-auto sm:w-1/3')}>
         {imageUrl
-          ? <img key={imageUrl} src={imageUrl} alt={title ?? ''} className='size-full animate-fade-in object-cover' />
+          ? <img key={imageUrl} src={imageUrl} alt={title ?? ''} className='absolute inset-0 size-full animate-fade-in object-cover' />
           : (
             <div className='relative flex size-full items-center justify-center bg-linear-to-br from-primary/15 via-transparent to-neon/15'>
               {hasShowroom
@@ -61,7 +61,7 @@ const ApplicationPreviewCard = ({ category, preview, showroom, isVertical }: App
             : <Skeleton className='h-7 w-1/4 shrink-0 rounded-lg' />}
         </div>
 
-        <div className={cn('grid rounded-xl border bg-card/60 shadow-soft', isVertical ? 'grid-cols-1 gap-2 p-3' : 'grid-cols-2 gap-1.5 p-2 xl:grid-cols-4')}>
+        <div className={cn('grid rounded-xl border bg-card/60 shadow-soft', isVertical ? 'grid-cols-1 gap-2 p-3' : 'grid-cols-2 gap-x-3 gap-y-1 p-2')}>
           {specOptions.map(({ value, label, icon: Icon }, index) => (
             <div
               key={value}

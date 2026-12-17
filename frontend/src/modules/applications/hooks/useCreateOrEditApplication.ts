@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { AccountApi, ApplicationsApi } from 'src/api'
 import { ResponseStatuses } from 'src/api/types/apiGlobalTypes.ts'
@@ -35,13 +35,15 @@ import {
   vehicleColorSwatches,
   validateApplication
 } from 'src/modules/applications/helpers'
-import { toCreateApplicationParams } from 'src/modules/applications/helpers/createApplication.ts'
+import { toApplicationCategory, toApplicationFormValues, toCreateApplicationParams } from 'src/modules/applications/helpers/createApplication.ts'
+import { applicationViewPath } from 'src/modules/applications/helpers/applicationView.ts'
+import { currencyCodes } from 'src/modules/applications/helpers/myApplications.ts'
 import {
   type ApplicationCategory,
   ApplicationSpec,
+  Currency,
   type ApplicationStep,
   type ApplicationValueChange,
-  type Currency,
   type CreateOrEditApplication,
   type EnteredPrice,
   type ShowroomConfig,
@@ -51,7 +53,9 @@ import {
 const useCreateOrEditApplication = (): CreateOrEditApplication => {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [state, dispatch] = useCreateOrEditApplicationReducer()
+  const { id } = useParams<{ id: string }>()
+  const isEdit = Boolean(id)
+  const [state, dispatch] = useCreateOrEditApplicationReducer(isEdit)
   const {
     category,
     activeStep,
@@ -59,7 +63,9 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     preview,
     values,
     isSubmitted,
-    isPublishing
+    isPublishing,
+    application,
+    isLoading
   } = state
   const manufacturers = useManufacturers()
   const models = useModels(values.manufacturerId)
@@ -110,6 +116,48 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     hasThirdRowSeats: values.hasThirdRowSeats === true
   }
   useEffect(() => {
+    if (!id) return
+    let isActive = true
+
+    const loadApplication = async () => {
+      const response = await ApplicationsApi.getApplication(id)
+      if (!isActive) return
+
+      if (response.status !== ResponseStatuses.SUCCESS || !response.data) {
+        navigate('/applications', { replace: true })
+        return
+      }
+      if (!response.data.isOwner) {
+        navigate(applicationViewPath(id), { replace: true })
+        return
+      }
+      dispatch({ type: 'SET_APPLICATION', payload: response.data })
+    }
+
+    loadApplication().then()
+    return () => {
+      isActive = false
+    }
+  }, [id, navigate, dispatch])
+
+  useEffect(() => {
+    if (!application || !isLoading || gasolineTypes.isLoading || carCategories.isLoading) return
+
+    dispatch({
+      type: 'PREFILL_APPLICATION',
+      payload: {
+        category: toApplicationCategory(application.category),
+        values: toApplicationFormValues(application, {
+          gasolineTypeId: gasolineTypes.items.find(({ key }) => key === application.fuelType)?.id ?? null,
+          carCategoryId: carCategories.items.find(({ key }) => key === application.bodyType)?.id ?? null,
+          currency: currencyCodes[application.currencyCode] ?? Currency.Gel
+        })
+      }
+    })
+  }, [application, isLoading, gasolineTypes.isLoading, gasolineTypes.items, carCategories.isLoading, carCategories.items, dispatch])
+
+  useEffect(() => {
+    if (isEdit) return
     let isActive = true
 
     const loadContact = async () => {
@@ -123,7 +171,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     return () => {
       isActive = false
     }
-  }, [dispatch])
+  }, [isEdit, dispatch])
 
   const errors = isSubmitted ? validateApplication(values) : {}
   const stepProgress = Object.fromEntries(
@@ -174,6 +222,15 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
         fuelType: gasolineTypes.items.find(({ id }) => id === values.gasolineTypeId)?.key ?? null,
         bodyType: carCategories.items.find(({ id }) => id === values.carCategoryId)?.key ?? null
       })
+      if (id) {
+        const response = await ApplicationsApi.updateApplication({ ...params, id })
+        if (response.status !== ResponseStatuses.SUCCESS) return
+
+        toast.success(t('applications.editSuccess'))
+        navigate(applicationViewPath(id))
+        return
+      }
+
       const response = await ApplicationsApi.createApplication(params)
       if (response.status !== ResponseStatuses.SUCCESS) return
 
@@ -185,7 +242,7 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
   }
 
   const publish = async () => {
-    if (isPublishing) return
+    if (isPublishing || isLoading) return
     dispatch({ type: 'SET_SUBMITTED', payload: true })
 
     const validationErrors = validateApplication(values)
@@ -214,6 +271,8 @@ const useCreateOrEditApplication = (): CreateOrEditApplication => {
     errors,
     stepProgress,
     isPublishing,
+    isEdit,
+    isLoading,
     manufacturers,
     models,
     gasolineTypes,

@@ -97,6 +97,10 @@ export interface CreateApplicationParams extends ApplicationFeatureParams {
     readonly mobilePhone: string
 }
 
+export interface UpdateApplicationParams extends CreateApplicationParams {
+    readonly id: GUID
+}
+
 export interface CreatedApplication {
     readonly id: GUID
 }
@@ -205,7 +209,9 @@ export interface ApplicationDetails extends ApplicationFeatureFlags {
     readonly isForSale: boolean
     readonly isOwner: boolean
 
+    readonly manufacturerId: ID
     readonly manufacturerName: string
+    readonly modelId: ID
     readonly modelName: string
     readonly year: number
     readonly trimLevel: string | null
@@ -234,6 +240,7 @@ export interface ApplicationDetails extends ApplicationFeatureFlags {
 
     readonly description: string | null
 
+    readonly locationId: ID
     readonly locationNameKa: string
     readonly locationNameEn: string
     readonly isCustomsCleared: boolean | null

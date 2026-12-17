@@ -2,7 +2,7 @@ import type { ChangeEvent, DragEvent, RefObject } from 'react'
 
 export interface DroppedFile {
   readonly id: string
-  readonly file: File
+  readonly file: File | null
   readonly previewUrl: string
 }
 

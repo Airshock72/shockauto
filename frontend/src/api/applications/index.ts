@@ -9,7 +9,8 @@ import type {
   CreateApplicationData,
   CreateApplicationParams,
   FavouriteApplicationsData,
-  GetApplicationsParams
+  GetApplicationsParams,
+  UpdateApplicationParams
 } from 'src/api/applications/types.ts'
 import { parseApplication, parseApplications, parseApplicationStatusCounts, parseCreateApplication, parseFavouriteApplications } from 'src/api/applications/parsers.ts'
 
@@ -31,6 +32,10 @@ export const getApplicationStatusCounts = async (): Promise<ApplicationStatusCou
 export const createApplication = async (params: CreateApplicationParams): Promise<CreateApplicationData> => {
   const response = await PrivateApi.post('/Application', params)
   return parseCreateApplication(response)
+}
+
+export const updateApplication = (params: UpdateApplicationParams): Promise<GlobalResponse> => {
+  return PrivateApi.put('/Application', params)
 }
 
 export const changeApplicationStatus = (params: ChangeApplicationStatusParams): Promise<GlobalResponse> => {

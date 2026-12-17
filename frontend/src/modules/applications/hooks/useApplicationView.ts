@@ -7,7 +7,7 @@ import { ResponseStatuses } from 'src/api/types/apiGlobalTypes.ts'
 import type { Language } from 'src/i18n'
 import useExchangeRates from 'src/modules/exchangeRates/hooks/useExchangeRates.ts'
 import { useApplicationViewReducer } from 'src/modules/applications/store/applicationView.ts'
-import { transformApplicationToViewItem } from 'src/modules/applications/helpers/applicationView.ts'
+import { applicationEditPath, transformApplicationToViewItem } from 'src/modules/applications/helpers/applicationView.ts'
 import { categoryPlaceholderIcons, currencyOptions } from 'src/modules/applications/helpers'
 import { ApplicationCategory, type ApplicationView, Currency } from 'src/modules/applications/types'
 
@@ -70,6 +70,8 @@ const useApplicationView = (): ApplicationView => {
 
   const openMyApplications = () => navigate('/applications')
 
+  const openEdit = () => navigate(applicationEditPath(id))
+
   return {
     t,
     item,
@@ -86,7 +88,8 @@ const useApplicationView = (): ApplicationView => {
     showPhone,
     copyId,
     goBack,
-    openMyApplications
+    openMyApplications,
+    openEdit
   }
 }
 

@@ -1,5 +1,6 @@
 import type { ID } from 'src/api/types/apiGlobalTypes.ts'
 import type {
+  ApplicationDetails,
   ApplicationFeatureParams,
   CreateApplicationParams,
   DriveTrain,
@@ -18,6 +19,7 @@ import {
   MileageUnit,
   SteeringSide,
   TransmissionType,
+  type InteriorMaterial,
   VehicleColor,
   VehicleFeature
 } from 'src/modules/applications/types'
@@ -25,6 +27,12 @@ import {
 export interface CreateApplicationLookups {
   readonly fuelType: string | null
   readonly bodyType: string | null
+}
+
+export interface ApplicationFormLookups {
+  readonly gasolineTypeId: ID | null
+  readonly carCategoryId: ID | null
+  readonly currency: Currency
 }
 
 export const vehicleCategoryParams: Record<ApplicationCategory, VehicleCategory> = {
@@ -133,8 +141,8 @@ const toFeatureParams = (features: ReadonlyArray<VehicleFeature>): ApplicationFe
 const toSafeFileName = (name: string): string => name.replace(/[;,]/g, '_')
 
 // Produces "filename=photo.png;data:image/png;base64,iVBORw0KGgo..." (the format IFileStorageService expects).
-export const toBase64Image = ({ file }: DroppedFile): Promise<string> =>
-  new Promise((resolve, reject) => {
+export const toImageParam = ({ file, previewUrl }: DroppedFile): Promise<string> =>
+  !file ? Promise.resolve(previewUrl) : new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(`filename=${toSafeFileName(file.name)};${reader.result as string}`)
     reader.onerror = () => reject(reader.error)
@@ -181,7 +189,7 @@ export const toCreateApplicationParams = async (
     locationId: requireValue(values.locationId, 'locationId'),
     isCustomsCleared: values.isCustomsCleared,
 
-    images: await Promise.all(values.photos.map(toBase64Image)),
+    images: await Promise.all(values.photos.map(toImageParam)),
     youtubeVideoUrl: toNullableText(values.videoUrl),
 
     price: values.price ? Number(values.price) : 0,
@@ -191,3 +199,50 @@ export const toCreateApplicationParams = async (
     mobilePhone: requireValue(values.contactPhone, 'contactPhone')
   }
 }
+
+const findKey = <K extends string, V>(record: Partial<Record<K, V>>, value: V): K | null =>
+  (Object.keys(record) as Array<K>).find((key) => record[key] === value) ?? null
+
+const toDoorCount = (doorsCount: number): DoorCount =>
+  doorsCount <= 3 ? DoorCount.TwoThree : doorsCount <= 5 ? DoorCount.FourFive : DoorCount.MoreThanFive
+
+const toFeatures = (application: ApplicationDetails): Array<VehicleFeature> =>
+  Object.values(VehicleFeature).filter((feature) => application[featureParams[feature]] === true)
+
+export const toApplicationCategory = (category: VehicleCategory): ApplicationCategory =>
+  findKey(vehicleCategoryParams, category) ?? ApplicationCategory.Car
+
+export const toApplicationFormValues = (application: ApplicationDetails, lookups: ApplicationFormLookups): ApplicationFormValues => ({
+  manufacturerId: application.manufacturerId || null,
+  modelId: application.modelId || null,
+  year: application.year || null,
+  gasolineTypeId: lookups.gasolineTypeId,
+  carCategoryId: lookups.carCategoryId,
+  cylinders: application.cylinderCount || null,
+  engineVolume: application.engineDisplacement,
+  isTurbo: application.hasTurbo === true,
+  mileage: application.mileage,
+  mileageUnit: application.isKm ? MileageUnit.Kilometer : MileageUnit.Mile,
+  steeringSide: application.isLeftSteeringWheel ? SteeringSide.Left : SteeringSide.Right,
+  transmission: findKey(transmissionParams, application.transmissionType),
+  driveType: findKey(driveTrainParams, application.driveTrain),
+  doorCount: toDoorCount(application.doorsCount),
+  hasThirdRowSeats: application.hasThirdRowSeats,
+  hasCatalyst: application.hasCatalyticConverter,
+  airbags: application.hasAirbags,
+  exteriorColor: findKey(exteriorColorParams, application.exteriorColor),
+  interiorMaterial: application.interiorMaterial as InteriorMaterial,
+  interiorColor: findKey(interiorColorParams, application.interiorColor),
+  features: toFeatures(application),
+  comment: application.description ?? '',
+  trim: application.trimLevel ?? '',
+  locationId: application.locationId || null,
+  isCustomsCleared: application.isCustomsCleared === true,
+  photos: application.imageUrls.map((url) => ({ id: url, file: null, previewUrl: url })),
+  videoUrl: application.youtubeVideoUrl ?? '',
+  price: application.price ? String(application.price) : null,
+  currency: lookups.currency,
+  isPriceNegotiable: application.isPriceNegotiable === true,
+  contactName: application.contactName || null,
+  contactPhone: application.mobilePhone || null
+})
