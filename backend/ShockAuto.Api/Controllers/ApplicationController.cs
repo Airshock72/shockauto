@@ -10,6 +10,7 @@ using ShockAuto.Application.Features.ApplicationHandlers.CreateApplication;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplication;
 using ShockAuto.Application.Features.ApplicationHandlers.GetApplications;
 using ShockAuto.Application.Features.ApplicationHandlers.GetFavouriteApplications;
+using ShockAuto.Application.Features.ApplicationHandlers.UpdateApplication;
 using ShockAuto.Domain.Enums;
 
 namespace ShockAuto.Api.Controllers;
@@ -84,6 +85,20 @@ public class ApplicationController : ControllerBase
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> Create(CreateApplicationCommand command, CancellationToken cancellationToken)
+    {
+        User.SetClaims(command);
+
+        Result result = await _sender.Send(command, cancellationToken);
+        return StatusCode(result.StatusCode, result.Data);
+    }
+
+    [HttpPut]
+    [RequestSizeLimit(MaxCreateRequestSize)]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update(UpdateApplicationCommand command, CancellationToken cancellationToken)
     {
         User.SetClaims(command);
 

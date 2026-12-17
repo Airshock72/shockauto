@@ -49,7 +49,9 @@ public class GetApplicationQueryHandler : IRequestHandler<GetApplicationQuery, R
         IsInsured = application.IsInsured,
         ForTaxi = application.ForTaxi,
 
+        ManufacturerId = application.ManufacturerId,
         ManufacturerName = application.Manufacturer.Name,
+        ModelId = application.ModelId,
         ModelName = application.Model.Name,
         Year = application.Year,
         TrimLevel = application.TrimLevel,
@@ -103,6 +105,7 @@ public class GetApplicationQueryHandler : IRequestHandler<GetApplicationQuery, R
 
         Description = application.Description,
 
+        LocationId = application.LocationId,
         LocationNameKa = application.Location.NameKa,
         LocationNameEn = application.Location.NameEn,
         IsCustomsCleared = application.IsCustomsCleared,

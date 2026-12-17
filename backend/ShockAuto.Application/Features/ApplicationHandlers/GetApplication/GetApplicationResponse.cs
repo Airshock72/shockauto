@@ -17,7 +17,9 @@ public record GetApplicationResponse
     public bool? ForTaxi { get; init; }
 
     // ძირითადი მახასიათებლები
+    public required int ManufacturerId { get; init; }
     public required string ManufacturerName { get; init; }
+    public required int ModelId { get; init; }
     public required string ModelName { get; init; }
     public required int Year { get; init; }
     public string? TrimLevel { get; init; }
@@ -72,6 +74,7 @@ public record GetApplicationResponse
     public string? Description { get; init; }
 
     // მდებარეობა და განბაჟება
+    public required int LocationId { get; init; }
     public required string LocationNameKa { get; init; }
     public required string LocationNameEn { get; init; }
     public bool? IsCustomsCleared { get; init; }

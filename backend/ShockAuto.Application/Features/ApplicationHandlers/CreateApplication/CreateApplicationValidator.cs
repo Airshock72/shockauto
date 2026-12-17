@@ -96,7 +96,7 @@ public class CreateApplicationValidator : AbstractValidator<CreateApplicationCom
     }
 
     // Expected format: "filename=1.png;data:image/png;base64,iVBORw0KGgo..."
-    private static bool IsValidImage(string image)
+    internal static bool IsValidImage(string image)
     {
         if (string.IsNullOrWhiteSpace(image))
             return false;
