@@ -6,7 +6,7 @@ import { ApplicationCategory } from 'src/modules/applications/types'
 import useCategoryTabs from 'src/modules/applications/hooks/useCategoryTabs.ts'
 import type { CategoryTabsProps } from 'src/modules/applications/types'
 
-const CategoryTabs = ({ value, disabled, onChange }: CategoryTabsProps) => {
+const CategoryTabs = ({ value, disabled, options = categoryOptions, onChange }: CategoryTabsProps) => {
   const { t } = useTranslation()
   const { containerRef, thumbRef } = useCategoryTabs(value)
 
@@ -15,7 +15,8 @@ const CategoryTabs = ({ value, disabled, onChange }: CategoryTabsProps) => {
       ref={containerRef}
       role='tablist'
       aria-label={t('applications.categoryLabel')}
-      className='relative grid grid-cols-3 gap-1 rounded-xl border border-input bg-card p-1 shadow-soft'
+      className='relative grid gap-1 rounded-xl border border-input bg-card p-1 shadow-soft'
+      style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
     >
       <span
         ref={thumbRef}
@@ -23,7 +24,7 @@ const CategoryTabs = ({ value, disabled, onChange }: CategoryTabsProps) => {
         className='absolute inset-y-1 left-0 rounded-lg bg-linear-to-br from-primary to-neon opacity-0 shadow-glow will-change-transform'
       />
 
-      {categoryOptions.map(({ value: optionValue, label, icon: Icon }) => {
+      {options.map(({ value: optionValue, label, icon: Icon }) => {
         const isSelected = value === optionValue
 
         return (

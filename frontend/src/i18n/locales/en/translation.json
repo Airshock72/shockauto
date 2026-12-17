@@ -65,7 +65,52 @@
   "dashboard": {
     "welcome": "Welcome back, {{name}}",
     "subtitle": "Here's an overview of your account",
-    "createApplication": "Create listing"
+    "createApplication": "Create listing",
+    "services": {
+      "title": "Services",
+      "customsClearance": {
+        "title": "Customs clearance",
+        "description": "Clear your imported vehicle through customs"
+      }
+    }
+  },
+  "customsClearance": {
+    "title": "Customs clearance",
+    "back": "Go back",
+    "fields": {
+      "fuelType": "Vehicle type",
+      "steeringSide": "Steering wheel",
+      "registrationType": "Registration",
+      "year": "Year",
+      "yearPlaceholder": "Select year",
+      "engineVolume": "Engine capacity",
+      "engineVolumePlaceholder": "Select capacity"
+    },
+    "fuelTypes": {
+      "petrolDiesel": "Petrol / Diesel",
+      "electric": "Electric",
+      "hybrid": "Hybrid"
+    },
+    "registrationTypes": {
+      "single": "Single",
+      "double": "Double"
+    },
+    "notices": {
+      "importDuty": "A customs service fee of a fixed 150 GEL and an import duty are added to this amount (the service fee also covers filling in the declaration, so you pay nothing extra for it). To calculate the import duty, the engine capacity is multiplied by 0.05, and the product of the vehicle's age, engine capacity and 0.0025 is added to the result. That is: import duty = (capacity × 0.05) + (capacity × age × 0.0025).",
+      "registration": "The fee for the vehicle's technical passport, technical inspection and license plates is also added. It is a fixed 200 GEL for cars and 140 GEL for motorcycles."
+    },
+    "costs": {
+      "total": "Total clearance cost",
+      "incomplete": "Select a year and engine capacity to calculate the cost",
+      "unavailable": "Could not load the customs tariff. Please try again later.",
+      "excise": "Excise",
+      "customsService": "Customs service fee",
+      "registration": "Registration",
+      "importDuty": "Import duty",
+      "expertAssessment": "Expert assessment",
+      "customsDeclaration": "Customs declaration",
+      "internalTransit": "Internal transit (up to 60 days)"
+    }
   },
   "profile": {
     "title": "Personal information",

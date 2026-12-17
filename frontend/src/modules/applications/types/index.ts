@@ -322,6 +322,7 @@ export interface MaterialSwatchProps {
 export interface CategoryTabsProps {
   readonly value: ApplicationCategory
   readonly disabled: boolean
+  readonly options?: ReadonlyArray<CategoryOption>
   readonly onChange: (category: ApplicationCategory) => void
 }
 

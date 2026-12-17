@@ -1,4 +1,6 @@
 import gsap from 'gsap'
+import { Stamp } from 'lucide-react'
+import type { DashboardService } from 'src/modules/dashboard/types'
 
 export const nameToken = '%%name%%'
 
@@ -19,3 +21,13 @@ export const animateHeroIntro = () => {
       '-=0.5'
     )
 }
+
+export const dashboardServices: Array<DashboardService> = [
+  {
+    key: 'customsClearance',
+    path: '/customs-clearance',
+    icon: Stamp,
+    title: 'dashboard.services.customsClearance.title',
+    description: 'dashboard.services.customsClearance.description'
+  }
+]

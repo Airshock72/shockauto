@@ -6,7 +6,9 @@ import useCurrentUser from 'src/core/hooks/useCurrentUser.ts'
 import useWelcomeHero from 'src/modules/dashboard/hooks/useWelcomeHero.ts'
 import Words from 'src/modules/dashboard/views/Words.tsx'
 import ParticleOrb from 'src/modules/dashboard/views/ParticleOrb.tsx'
+import ServicesPanel from 'src/modules/dashboard/views/ServicesPanel.tsx'
 import { nameToken, splitGreeting } from 'src/modules/dashboard/helpers'
+import { cn } from 'src/core/lib/utils'
 
 const IndexPage = () => {
   const { t } = useTranslation()
@@ -17,15 +19,22 @@ const IndexPage = () => {
   const { sectionRef, glowRef } = useWelcomeHero(greeting)
 
   return (
-    <main className='container flex flex-1 items-center justify-center py-8 md:py-12'>
-      <section ref={sectionRef} className='relative isolate flex w-full max-w-3xl flex-col items-center text-center'>
+    <main
+      className={cn(
+        'container flex flex-col gap-4 overflow-hidden py-4 md:py-6',
+        'h-[calc(100dvh-var(--spacing-header-mobile)-env(safe-area-inset-top))] md:h-[calc(100dvh-var(--spacing-header)-env(safe-area-inset-top))]'
+      )}
+    >
+      <ServicesPanel />
+
+      <section ref={sectionRef} className='relative isolate mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col items-center justify-center text-center'>
         <span
           ref={glowRef}
           aria-hidden='true'
           className='pointer-events-none absolute top-0 left-0 -z-10 size-96 rounded-full bg-neon/10 opacity-0 blur-3xl'
         />
 
-        <ParticleOrb className='-my-10 size-[25rem] max-w-full sm:size-[28rem] lg:size-[33rem]' />
+        <ParticleOrb className='-my-[4dvh] size-[clamp(12rem,46dvh,33rem)] max-w-full shrink' />
 
         <h1 aria-label={t('dashboard.welcome', { name: user.name })} className='mt-2 text-display-md font-bold'>
           <span aria-hidden='true'>

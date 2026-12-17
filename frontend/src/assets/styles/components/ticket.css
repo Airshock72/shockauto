@@ -1,0 +1,45 @@
+.ticket {
+  --ticket-notch: 0.875rem;
+}
+
+.ticket-top {
+  mask:
+    radial-gradient(circle at 0 100%, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) right / 51% 100% no-repeat;
+}
+
+.ticket-bottom {
+  mask:
+    radial-gradient(circle at 0 0, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--ticket-notch), #000 calc(var(--ticket-notch) + 0.5px)) right / 51% 100% no-repeat;
+}
+
+.ticket-bottom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--ticket-notch) + 0.5rem);
+  right: calc(var(--ticket-notch) + 0.5rem);
+  border-top: 2px dashed color-mix(in oklch, var(--primary) 35%, transparent);
+}
+
+.ticket-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 0.22) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: ticket-shine 5s ease-in-out infinite;
+}
+
+@keyframes ticket-shine {
+  0%, 60% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-top::after {
+    animation: none;
+  }
+}

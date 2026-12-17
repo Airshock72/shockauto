@@ -6,6 +6,7 @@ import ScrollRail from 'src/core/components/scrollbars/ScrollRail.tsx'
 import BackToTopButton from 'src/core/components/buttons/BackToTopButton.tsx'
 import { ExchangeRatesProvider } from 'src/providers/ExchangeRatesProvider.tsx'
 import { FavouritesProvider } from 'src/providers/FavouritesProvider.tsx'
+import { CustomsTariffProvider } from 'src/providers/CustomsTariffProvider.tsx'
 
 const PrivateLayout = () => {
   const authRedirect = useRequireAuth()
@@ -14,15 +15,17 @@ const PrivateLayout = () => {
 
   return (
     <ExchangeRatesProvider>
-      <FavouritesProvider>
-        <div className='relative isolate flex min-h-dvh flex-col'>
-          <AnimatedBackdrop />
-          <Header />
-          <Outlet />
-          <ScrollRail />
-          <BackToTopButton />
-        </div>
-      </FavouritesProvider>
+      <CustomsTariffProvider>
+        <FavouritesProvider>
+          <div className='relative isolate flex min-h-dvh flex-col'>
+            <AnimatedBackdrop />
+            <Header />
+            <Outlet />
+            <ScrollRail />
+            <BackToTopButton />
+          </div>
+        </FavouritesProvider>
+      </CustomsTariffProvider>
     </ExchangeRatesProvider>
   )
 }

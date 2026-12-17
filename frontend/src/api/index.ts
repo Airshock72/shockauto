@@ -7,6 +7,7 @@ import * as CarCategoriesApi from 'src/api/lists/carCategories'
 import * as LocationsApi from 'src/api/lists/locations'
 import * as ExchangeRatesApi from 'src/api/exchangeRates'
 import * as ApplicationsApi from 'src/api/applications'
+import * as CustomsTariffApi from 'src/api/customsTariff'
 
 export {
   AuthApi,
@@ -17,5 +18,6 @@ export {
   CarCategoriesApi,
   LocationsApi,
   ExchangeRatesApi,
-  ApplicationsApi
+  ApplicationsApi,
+  CustomsTariffApi
 }
