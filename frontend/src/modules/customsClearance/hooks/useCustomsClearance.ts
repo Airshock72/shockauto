@@ -9,7 +9,6 @@ import {
   calculateVehicleCost,
   convertFromGel,
   costComponentOrder,
-  formatMoney,
   getCurrentYear,
   sumAmounts,
   toCostInput
@@ -39,9 +38,9 @@ const useCustomsClearance = (): CustomsClearance => {
       rows: costComponentOrder.map((key, index) => ({
         key,
         label: t(`customsClearance.costs.${key}`),
-        amount: formatMoney(amounts[index])
+        amount: amounts[index]
       })),
-      total: formatMoney(sumAmounts(amounts)),
+      total: sumAmounts(amounts),
       symbol: currencySymbols[currency]
     }
   }, [tariff, state.values, currency, usdRate, t])

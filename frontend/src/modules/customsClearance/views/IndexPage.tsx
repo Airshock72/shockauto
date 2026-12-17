@@ -35,10 +35,10 @@ const IndexPage = () => {
             </span>
             <h1 className='min-w-0 flex-1 truncate text-display-sm font-bold'>{t('customsClearance.title')}</h1>
             <Button
-              variant='ghost'
-              size='sm'
+              variant='outline'
+              size='md'
               leftIcon={<ArrowLeft aria-hidden='true' />}
-              className='shrink-0 text-muted-foreground hover:[&_svg]:-translate-x-0.5 [&_svg]:transition-transform'
+              className='shrink-0 self-center font-semibold hover:[&_svg]:-translate-x-0.5 [&_svg]:transition-transform'
               onClick={goBack}
             >
               {t('customsClearance.back')}

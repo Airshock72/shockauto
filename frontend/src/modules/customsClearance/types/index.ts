@@ -91,12 +91,17 @@ export interface VehicleCost {
 export interface CostRow {
   readonly key: CostComponent
   readonly label: string
-  readonly amount: string
+  readonly amount: number
 }
 
 export interface CustomsCostSummary {
   readonly rows: ReadonlyArray<CostRow>
-  readonly total: string
+  readonly total: number
+  readonly symbol: string
+}
+
+export interface AnimatedMoneyProps {
+  readonly value: number
   readonly symbol: string
 }
 

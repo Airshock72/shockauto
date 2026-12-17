@@ -4,6 +4,7 @@ import { Skeleton } from 'src/core/components/ui/skeleton.tsx'
 import { currencyOptions } from 'src/modules/applications/helpers'
 import { costComponentOrder } from 'src/modules/customsClearance/helpers'
 import type { CustomsCostCardProps } from 'src/modules/customsClearance/types'
+import AnimatedMoney from 'src/modules/customsClearance/views/AnimatedMoney.tsx'
 
 const CustomsCostCard = ({
   currency,
@@ -39,7 +40,7 @@ const CustomsCostCard = ({
         {summary.rows.map(({ key, label, amount }) => (
           <div key={key} className='flex items-center justify-between gap-4 py-3.5 first:pt-0 last:pb-0'>
             <dt className='text-muted-foreground'>{label}</dt>
-            <dd className='shrink-0 font-semibold tabular-nums'>{`${amount} ${summary.symbol}`}</dd>
+            <dd className='shrink-0 font-semibold tabular-nums'><AnimatedMoney value={amount} symbol={summary.symbol} /></dd>
           </div>
         ))}
       </dl>
@@ -63,7 +64,7 @@ const CustomsCostCard = ({
             ? <Skeleton className='mt-1 h-12 w-48 bg-primary-foreground/25' />
             : (
               <p aria-live='polite' className='text-display-md font-bold tabular-nums drop-shadow-[0_2px_12px_oklch(0_0_0/0.25)]'>
-                {summary ? `${summary.total} ${summary.symbol}` : '—'}
+                {summary ? <AnimatedMoney value={summary.total} symbol={summary.symbol} /> : '—'}
               </p>
             )
           }
