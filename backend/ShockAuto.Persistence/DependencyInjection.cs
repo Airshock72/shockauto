@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<ILocationRepository, LocationRepository>();
 
         services.AddScoped<IExchangeRateRepository, ExchangeRateRepository>();
+        services.AddScoped<ICustomsTariffRepository, CustomsTariffRepository>();
 
         services.AddScoped<IApplicationRepository, ApplicationRepository>();
         services.AddScoped<IFavouriteApplicationRepository, FavouriteApplicationRepository>();

@@ -348,6 +348,119 @@ namespace ShockAuto.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ShockAuto.Domain.Entities.CustomsTariff", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("CustomsDeclarationFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("CustomsServiceFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("DoubleRegistrationMultiplier")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("ExciseAgedRate")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("ExciseBaseRate")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<int>("ExciseBaseRateMaxAge")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ExciseClassicMinAge")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ExciseClassicRate")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("ExciseElectricRightHandAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ExciseHybridMaxAge")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("ExciseHybridRateFactor")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("ExciseRightHandFactor")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("ExpertAssessmentFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ImportDutyAgeRate")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("ImportDutyBaseRate")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<decimal>("InternalTransitFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("RegistrationFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("SingleRegistrationMultiplier")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<DateOnly>("ValidFrom")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ValidFrom")
+                        .IsUnique();
+
+                    b.ToTable("CustomsTariffs");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CustomsDeclarationFee = 50m,
+                            CustomsServiceFee = 150m,
+                            DoubleRegistrationMultiplier = 2m,
+                            ExciseAgedRate = 4.5m,
+                            ExciseBaseRate = 1.5m,
+                            ExciseBaseRateMaxAge = 6,
+                            ExciseClassicMinAge = 31,
+                            ExciseClassicRate = 1m,
+                            ExciseElectricRightHandAmount = 3000m,
+                            ExciseHybridMaxAge = 6,
+                            ExciseHybridRateFactor = 0.4m,
+                            ExciseRightHandFactor = 3m,
+                            ExpertAssessmentFee = 30m,
+                            ImportDutyAgeRate = 0.0025m,
+                            ImportDutyBaseRate = 0.05m,
+                            InternalTransitFee = 50m,
+                            RegistrationFee = 200m,
+                            SingleRegistrationMultiplier = 1m,
+                            ValidFrom = new DateOnly(2026, 1, 1)
+                        });
+                });
+
             modelBuilder.Entity("ShockAuto.Domain.Entities.ExchangeRate", b =>
                 {
                     b.Property<int>("Id")

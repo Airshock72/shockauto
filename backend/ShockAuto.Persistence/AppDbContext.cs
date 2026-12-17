@@ -17,6 +17,8 @@ internal class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(
 
     public DbSet<ExchangeRate> ExchangeRates { get; set; }
 
+    public DbSet<CustomsTariff> CustomsTariffs { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseLazyLoadingProxies();
